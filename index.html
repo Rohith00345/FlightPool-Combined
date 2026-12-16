@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>FlightPool — Mumbai Airport Cab Sharing (BOM)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --ink:#102A43;--muted:#5B7186;--blue:#1E88E5;--pale:#E3F0FB;--orange:#FF7A1A;
+ --green:#1FA97A;--greenbg:#E6F7EE;--amber:#F5A623;--pink:#E91E63;--border:#D6E6F2;
+ --card:rgba(255,255,255,.92);--card2:#fff;--input:#fff;--nav:rgba(255,255,255,.88);
+ --sky1:#7FB8E8;--sky2:#BFE0F5;--sky3:#EAF6FF;--shadow:0 10px 30px rgba(16,60,110,.14);
+}
+[data-theme="dark"]{--ink:#EAF4FF;--muted:#A9C2D8;--pale:#17344F;--border:#24455F;--card:rgba(16,38,59,.94);--card2:#122B44;--input:#0E2438;--nav:rgba(13,32,50,.92);--sky1:#0B2A47;--sky2:#123A5E;--sky3:#1B4A73;--greenbg:#0F3A2C;--shadow:0 10px 30px rgba(0,0,0,.4)}
+[data-theme="amoled"]{--ink:#F2F8FF;--muted:#9FB4C7;--pale:#101820;--border:#1E2A36;--card:rgba(5,8,12,.97);--card2:#090E14;--input:#05080C;--nav:rgba(0,0,0,.94);--sky1:#000;--sky2:#02060A;--sky3:#06101A;--greenbg:#06231A;--shadow:0 10px 30px rgba(0,0,0,.7)}
+html,body{margin:0;padding:0}
+body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);
+ background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--sky3) 100%);min-height:100dvh;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;border-radius:999px;background:rgba(255,255,255,.55);filter:blur(28px);pointer-events:none;z-index:0}
+body::before{width:340px;height:90px;top:9%;left:6%}
+body::after{width:420px;height:110px;top:58%;right:4%}
+button,input,select{font-family:inherit}
+button{cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(30,136,229,.55);outline-offset:2px}
+.layout{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:56px;min-height:100dvh;padding:24px}
+.pitch{display:none;max-width:460px}
+@media(min-width:1020px){.pitch{display:block}}
+.pitch .tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.75);border:1px solid var(--border);
+ padding:7px 14px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.14em}
+.pitch h1{font-size:64px;line-height:1.02;margin:22px 0 16px;font-weight:900;letter-spacing:-.02em}
+.pitch h1 .w{color:#fff}
+.pitch p{font-size:17px;line-height:1.55;color:#24455F;font-weight:700}
+[data-theme="dark"] .pitch p,[data-theme="amoled"] .pitch p{color:var(--muted)}
+.pitch ul{list-style:none;padding:0;margin:22px 0;font-weight:800;line-height:2.1;font-size:15px}
+.pitch .small{font-size:13px;color:var(--muted)}
+.phone{width:min(480px,100vw);height:100dvh;display:flex;flex-direction:column;position:relative;
+ background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05));overflow:hidden}
+@media(min-width:1020px){.phone{height:min(920px,94dvh);border-radius:40px;border:8px solid rgba(255,255,255,.85);box-shadow:0 40px 90px rgba(10,50,100,.35)}}
+@media(max-width:1019px){.layout{padding:0}}
+#screen{flex:1;overflow-y:auto;padding:18px 18px 26px;scrollbar-width:none}
+#screen::-webkit-scrollbar{display:none}
+.card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px;backdrop-filter:blur(8px)}
+.card.flat{box-shadow:none}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h2.title{font-size:27px;font-weight:900;margin:4px 0 6px;letter-spacing:-.01em;line-height:1.15}
+.sub{color:var(--muted);font-weight:700;font-size:14px;line-height:1.5}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1}.between{justify-content:space-between}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:18px;
+ background:var(--orange);color:#fff;font-weight:900;font-size:16px;box-shadow:0 12px 24px rgba(255,122,26,.35);padding:12px 18px}
+.btn:active{transform:scale(.985)}
+.btn.navy{background:#102A43;box-shadow:0 12px 24px rgba(16,42,67,.3)}
+[data-theme="dark"] .btn.navy,[data-theme="amoled"] .btn.navy{background:var(--blue)}
+.btn.blue{background:var(--blue);box-shadow:0 12px 24px rgba(30,136,229,.35)}
+.btn.ghost{background:var(--card2);color:var(--ink);border:1.5px solid var(--border);box-shadow:none}
+.btn.green{background:var(--green);box-shadow:0 12px 24px rgba(31,169,122,.3)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.sm{min-height:44px;font-size:14px;border-radius:14px;width:auto;padding:10px 16px}
+.sticky-cta{position:sticky;bottom:0;padding:12px 0 4px;background:linear-gradient(180deg,transparent,var(--sky3) 35%);z-index:5}
+[data-theme="dark"] .sticky-cta{background:linear-gradient(180deg,transparent,#123A5E 35%)}
+[data-theme="amoled"] .sticky-cta{background:linear-gradient(180deg,transparent,#000 35%)}
+.seg{display:flex;background:rgba(255,255,255,.55);border:1px solid var(--border);border-radius:999px;padding:4px;gap:4px}
+[data-theme="dark"] .seg,[data-theme="amoled"] .seg{background:rgba(255,255,255,.07)}
+.seg button{flex:1;min-height:42px;border-radius:999px;font-weight:900;font-size:14px;color:var(--muted);padding:8px 6px}
+.seg button.on{background:var(--card2);color:var(--ink);box-shadow:0 4px 14px rgba(16,60,110,.16)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:9px 15px;border-radius:999px;background:var(--card2);border:1.5px solid var(--border);font-weight:800;font-size:13.5px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.pink.on{background:var(--pink);border-color:var(--pink)}
+input[type=text],input[type=tel],input[type=time],select{width:100%;min-height:52px;border-radius:16px;border:1.5px solid var(--border);
+ background:var(--input);color:var(--ink);padding:12px 15px;font-size:16px;font-weight:800}
+input::placeholder{color:var(--muted);font-weight:700}
+label.f{display:block;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 7px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:.04em}
+.b-green{background:var(--greenbg);color:var(--green)} .b-blue{background:var(--pale);color:var(--blue)}
+.b-orange{background:#FFF0E2;color:#D95F02} .b-pink{background:#FDE7F1;color:var(--pink)}
+.b-amber{background:#FFF6E0;color:#B97A06} .b-grey{background:var(--pale);color:var(--muted)}
+[data-theme="dark"] .b-orange,[data-theme="amoled"] .b-orange{background:#3A2410;color:#FFB27A}
+[data-theme="dark"] .b-pink,[data-theme="amoled"] .b-pink{background:#3A1224}
+[data-theme="dark"] .b-amber,[data-theme="amoled"] .b-amber{background:#38290A;color:#FFCE6B}
+.price{font-weight:900;color:var(--orange)} .strike{text-decoration:line-through;color:var(--muted);font-weight:800}
+.avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px;flex:none;border:2.5px solid #fff;box-shadow:0 4px 12px rgba(16,60,110,.2)}
+.avatar.sm{width:34px;height:34px;font-size:12px}
+.stack{display:flex}.stack .avatar{margin-left:-11px}.stack .avatar:first-child{margin-left:0}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--green);position:relative;flex:none}
+.pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--green);animation:ping 1.6s infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.25);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* bottom nav */
+#tabbar{display:flex;background:var(--nav);backdrop-filter:blur(14px);border-top:1px solid var(--border);
+ padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#tabbar button{flex:1;min-height:52px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:900;font-size:12px;color:var(--muted)}
+#tabbar button .ic{font-size:19px;line-height:1}
+#tabbar button.on{background:#102A43;color:#fff}
+[data-theme="dark"] #tabbar button.on,[data-theme="amoled"] #tabbar button.on{background:var(--blue)}
+/* progress */
+.steps{display:flex;align-items:flex-start;margin:2px 2px 16px}
+.step{flex:1;text-align:center;position:relative;font-size:10.5px;font-weight:900;color:var(--muted);letter-spacing:.03em}
+.step .dot{width:26px;height:26px;margin:0 auto 4px;border-radius:50%;background:var(--card2);border:2px solid var(--border);
+ display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;z-index:1}
+.step::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:var(--border);border-radius:3px}
+.step:first-child::before{display:none}
+.step.done{color:var(--green)} .step.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.step.done::before{background:var(--green)}
+.step.now{color:var(--orange)} .step.now .dot{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 6px 16px rgba(255,122,26,.45)}
+/* boarding pass */
+.pass{background:var(--card2);border:1px solid var(--border);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}
+.pass .top{padding:18px}
+.perf{border-top:2.5px dashed var(--border);position:relative;margin:0 6px}
+.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--sky2)}
+.perf::before{left:-18px}.perf::after{right:-18px}
+.route{display:flex;align-items:center;gap:10px;margin:12px 0}
+.route .code{font-size:30px;font-weight:900;letter-spacing:-.01em}
+.route .line{flex:1;border-top:3px dotted var(--blue);position:relative;text-align:center}
+.route .line span{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--card2);padding:0 7px;color:var(--blue);font-size:17px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.kv .k{font-size:10.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.kv .v{font-weight:900;font-size:15.5px;margin-top:2px}
+.selectable{cursor:pointer;border:2px solid var(--border);transition:border-color .15s,transform .15s;text-align:left;width:100%;color:inherit}
+.selectable.sel{border-color:var(--blue);background:var(--pale)}
+[data-theme="dark"] .selectable.sel,[data-theme="amoled"] .selectable.sel{background:#14314D}
+.skel{border-radius:24px;background:linear-gradient(100deg,rgba(255,255,255,.5) 40%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.5) 60%);
+ background-size:200% 100%;animation:shim 1.1s infinite;height:110px;margin-bottom:14px;border:1px solid var(--border)}
+@keyframes shim{to{background-position:-200% 0}}
+.switch{position:relative;width:56px;height:32px;flex:none;border-radius:999px;background:var(--border);transition:background .2s;min-height:32px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:left .2s}
+.switch.on{background:var(--green)} .switch.on::after{left:27px}
+.switch.pink.on{background:var(--pink)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:42px;height:42px;border-radius:50%;background:var(--pale);color:var(--blue);font-size:21px;font-weight:900}
+input[type=range]{width:100%;accent-color:var(--orange);height:36px}
+.otp{display:flex;gap:10px}.otp input{flex:1;text-align:center;font-size:24px;font-weight:900;padding:10px 0}
+.radar{width:190px;height:190px;margin:10px auto;border-radius:50%;position:relative;
+ background:radial-gradient(circle,var(--pale) 0 32%,transparent 33%),radial-gradient(circle,transparent 0 58%,var(--pale) 59% 60%,transparent 61%),radial-gradient(circle,transparent 0 84%,var(--pale) 85% 86%,transparent 87%)}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;
+ background:conic-gradient(from 0deg,rgba(30,136,229,.45),transparent 70deg);animation:spin 2.2s linear infinite}
+.radar .core{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px}
+.radar .blip{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--orange);border:2.5px solid #fff;box-shadow:0 0 0 5px rgba(255,122,26,.25)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.qr{display:grid;grid-template-columns:repeat(15,1fr);gap:1.5px;width:150px;height:150px;margin:0 auto;background:#fff;padding:10px;border-radius:16px;border:1px solid var(--border)}
+.qr i{background:#102A43;border-radius:1px}.qr i.o{background:transparent}
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--border)}
+.tl .it{position:relative;padding:9px 0}
+.tl .it::before{content:"";position:absolute;left:-29px;top:13px;width:15px;height:15px;border-radius:50%;background:var(--card2);border:3.5px solid var(--border);z-index:1}
+.tl .it.done::before{background:var(--green);border-color:var(--green)}
+.tl .it.now::before{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 5px rgba(255,122,26,.25)}
+.bar{height:11px;border-radius:999px;background:var(--pale);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .5s}
+#toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,20px);background:#102A43;color:#fff;font-weight:800;
+ padding:13px 20px;border-radius:999px;box-shadow:0 16px 36px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:88%;text-align:center;font-size:14px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-bg{position:absolute;inset:0;background:rgba(10,35,60,.55);backdrop-filter:blur(3px);z-index:50;display:flex;align-items:flex-end}
+.sheet{background:var(--card2);width:100%;border-radius:30px 30px 0 0;padding:24px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:88%;overflow-y:auto;animation:up .28s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.menu-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:15px 2px;border-bottom:1px solid var(--border);font-weight:800;font-size:15.5px;min-height:56px}
+.menu-row:last-child{border-bottom:none}
+.menu-row .ic{width:42px;height:42px;border-radius:14px;background:var(--pale);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+details{border-bottom:1px solid var(--border);padding:6px 0}
+details:last-child{border-bottom:none}
+summary{font-weight:900;padding:12px 0;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details p{margin:0 0 14px;color:var(--muted);font-weight:700;line-height:1.55;font-size:14.5px}
+.stars{display:flex;gap:8px;justify-content:center}
+.stars button{font-size:38px;color:var(--border);min-width:48px;min-height:52px}
+.stars button.on{color:var(--amber)}
+.back{min-height:44px;font-weight:900;color:var(--blue);font-size:15px;padding:8px 4px}
+.icon-btn{width:46px;height:46px;border-radius:50%;background:var(--card2);border:1.5px solid var(--border);font-size:20px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat-num{font-size:32px;font-weight:900;line-height:1.05}
+.err{background:#FDECEC;border:1.5px solid #F5B5B5;color:#9B2226;border-radius:18px;padding:15px 17px;font-weight:800;margin-bottom:14px;line-height:1.45}
+[data-theme="dark"] .err,[data-theme="amoled"] .err{background:#3A1418;border-color:#6B2530;color:#FFB3B3}
+.onb-dots{display:flex;gap:7px}.onb-dots i{width:26px;height:6px;border-radius:6px;background:rgba(255,255,255,.55)}
+.onb-dots i.on{background:#fff;width:38px}
+.mini-pass{background:rgba(255,255,255,.92);border-radius:17px;padding:12px 15px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 28px rgba(10,60,120,.22);color:#102A43}
+.splash-logo{width:104px;height:104px;border-radius:32px;background:#102A43;color:#fff;display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 24px 50px rgba(16,42,67,.4)}
+.fare-row{display:flex;justify-content:space-between;padding:9px 0;font-weight:800;font-size:15px}
+.fare-row.total{border-top:2px dashed var(--border);font-size:18px;font-weight:900;padding-top:14px}
+</style>
+</head>
+<body>
+<div class="layout">
+ <aside class="pitch" aria-hidden="true">
+  <span class="tag"><span class="pulse"></span> WORKING DEMO · MUMBAI BOM</span>
+  <h1>Landed?<br>Don't ride<br><span class="w">alone.</span></h1>
+  <p>FlightPool matches you with verified co-passengers from your flight heading the same way across Mumbai, pools up to 4 into one cab and splits the fare — guaranteed, no surge.</p>
+  <ul>
+   <li>✈&nbsp; Flight number → matched pools in seconds</li>
+   <li>₹&nbsp; Guaranteed per-person fare, save up to 50%</li>
+   <li>●&nbsp; Boarding-pass verify, meet point, ride pass</li>
+  </ul>
+  <p class="small">Best on your phone: open this link and tap <b>Add to Home Screen</b>.<br>Built by Rohith Yadav Nambaru.</p>
+ </aside>
+ <div class="phone" id="phone">
+  <main id="screen" aria-live="polite"></main>
+  <nav id="tabbar" aria-label="Main"></nav>
+  <div id="overlay"></div>
+  <div id="toast" role="status"></div>
+ </div>
+</div>
+<script>
+"use strict";
+/* ---------- data ---------- */
+var CORRIDORS=[
+ {id:'thane',name:'Thane',fare:336,solo:671,km:'28 km',mins:'55–70 min',drops:['Viviana Mall','Thane Station','Ghodbunder Road']},
+ {id:'powai',name:'Powai',fare:264,solo:528,km:'12 km',mins:'30–40 min',drops:['Hiranandani Gardens','IIT Bombay','Powai Lake']},
+ {id:'bandra',name:'Bandra',fare:218,solo:436,km:'11 km',mins:'25–35 min',drops:['Bandra Station','Linking Road','BKC']},
+ {id:'mulund',name:'Mulund',fare:312,solo:625,km:'22 km',mins:'45–60 min',drops:['Mulund Station','LBS Marg']},
+ {id:'navi',name:'Navi Mumbai',fare:398,solo:796,km:'34 km',mins:'60–80 min',drops:['Vashi','Nerul','Kharghar']},
+ {id:'andheri',name:'Andheri',fare:176,solo:352,km:'6 km',mins:'15–25 min',drops:['Andheri Station','Lokhandwala','MIDC']}
+];
+var FLIGHTS=[
+ {no:'6E-204',airline:'IndiGo',from:'DEL',fromCity:'Delhi',term:'T2',time:'09:40',status:'Landed',looking:14},
+ {no:'AI-865',airline:'Air India',from:'BLR',fromCity:'Bengaluru',term:'T2',time:'10:05',status:'On time',looking:11},
+ {no:'6E-902',airline:'IndiGo',from:'HYD',fromCity:'Hyderabad',term:'T1',time:'10:20',status:'Boarding done',looking:9},
+ {no:'QP-1412',airline:'Akasa Air',from:'PNQ',fromCity:'Pune',term:'T1',time:'10:45',status:'On time',looking:7},
+ {no:'UK-955',airline:'Vistara',from:'MAA',fromCity:'Chennai',term:'T2',time:'11:10',status:'Delayed 15m',looking:12},
+ {no:'SG-447',airline:'SpiceJet',from:'GOI',fromCity:'Goa',term:'T1',time:'11:35',status:'On time',looking:6}
+];
+var PEOPLE=[
+ {name:'Priya Sharma',flight:'6E-204',seat:'14A',color:'#1E88E5',bags:1},
+ {name:'Rahul Mehta',flight:'6E-204',seat:'16C',color:'#FF7A1A',bags:2},
+ {name:'Ananya Kulkarni',flight:'AI-865',seat:'9F',color:'#1FA97A',bags:1},
+ {name:'Sneha Patil',flight:'6E-902',seat:'11B',color:'#E91E63',bags:1},
+ {name:'Vikram Nair',flight:'QP-1412',seat:'7D',color:'#7B5EA7',bags:0},
+ {name:'Kavita Rao',flight:'UK-955',seat:'18A',color:'#F5A623',bags:2}
+];
+var TRIVIA=[
+ {q:'Which terminal at BOM handles most international flights?',opts:['Terminal 1','Terminal 2','Terminal 3'],a:1},
+ {q:'Thane is best reached from BOM via which expressway?',opts:['Eastern Express Highway','Western Express Highway','Sion–Panvel Highway'],a:0},
+ {q:'What does the IATA code BOM stand for?',opts:['Bombay (Mumbai)','Bengaluru','Bhopal'],a:0},
+ {q:'Powai Lake sits next to which famous institute?',opts:['IIT Bombay','TIFR','NMIMS'],a:0},
+ {q:'Bandra–Worli Sea Link connects Bandra to…',opts:['Worli','Dadar','Colaba'],a:0}
+];
+var I18N={
+ en:{find:'Find',rewards:'Rewards',trips:'Trips',about:'About',hero:'Landing at BOM? Share a cab home and save up to 50%',where:'Where are you headed?',pools:'Pools forming',profile:'Profile',how:'How FlightPool works'},
+ hi:{find:'खोजें',rewards:'रिवॉर्ड',trips:'यात्राएँ',about:'जानकारी',hero:'BOM पर उतरे? कैब साझा करें और 50% तक बचाएँ',where:'आप कहाँ जा रहे हैं?',pools:'पूल बन रहे हैं',profile:'प्रोफ़ाइल',how:'FlightPool कैसे काम करता है'},
+ mr:{find:'शोधा',rewards:'रिवॉर्ड',trips:'प्रवास',about:'माहिती',hero:'BOM वर उतरलात? कॅब शेअर करा आणि 50% पर्यंत बचत करा',where:'तुम्ही कुठे जात आहात?',pools:'पूल तयार होत आहेत',profile:'प्रोफाइल',how:'FlightPool कसे काम करते'}
+};
+/* ---------- state (in-memory demo) ---------- */
+function freshState(){return{
+ screen:'onboard',onb:0,tab:'find',lang:'en',theme:'light',
+ name:'',mobile:'',gender:'',homeCorridor:'thane',emergency:'',notif:{pools:true,offers:false,safety:true},
+ flightInput:'6E-204',mode:'flight',terminal:'T2',landTime:'10:30',flight:null,flightErr:'',
+ verified:false,pnr:'',corridor:'thane',drop:'Viviana Mall',wait:15,womenOnly:false,bags:1,when:'now',vibe:'chatty',
+ pool:null,custom:{size:3,wait:15,women:false,meet:'',bags:1},
+ otpSent:false,miles:1250,referral:'ROHITH-FP50',triviaIdx:0,triviaDone:false,
+ rideStep:0,rating:0,checkedIn:{},completed:false,poolsToday:38,
+ trips:[
+  {route:'BOM T2 → Thane · Viviana Mall',date:'12 Dec',fare:336,saved:335,flight:'6E-204'},
+  {route:'BOM T1 → Powai · Hiranandani Gardens',date:'28 Nov',fare:264,saved:264,flight:'AI-865'}
+ ],
+ redeemed:[]
+};}
+var S=freshState();
+var timers=[];
+function later(fn,ms){var id=setTimeout(fn,ms);timers.push(id);return id;}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function t(k){return (I18N[S.lang]&&I18N[S.lang][k])||I18N.en[k]||k;}
+function corridor(){return CORRIDORS.filter(function(c){return c.id===S.corridor;})[0]||CORRIDORS[0];}
+function fareFor(c,wait){var f=c.fare*(1-(wait-15)*0.006);return Math.max(Math.round(f),Math.round(c.solo*0.32));}
+function initials(n){return (n||'You').trim().split(/\s+/).map(function(w){return w[0];}).join('').slice(0,2).toUpperCase()||'YO';}
+function avatar(name,color,sm){return '<span class="avatar'+(sm?' sm':'')+'" style="background:'+(color||'#1E88E5')+'" aria-hidden="true">'+initials(name)+'</span>';}
+function toast(msg){var el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(el._h);el._h=setTimeout(function(){el.classList.remove('show');},2800);}
+function copyText(txt,msg){
+ function done(){toast(msg||'Copied ✓');}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback();});}
+ else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(e){toast(txt);}ta.remove();}
+}
+function meetPoint(term){return term==='T1'?'T1 Arrivals · FlightPool Bay A2':'T2 Arrivals · FlightPool Bay P4';}
+function greeting(){var h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening';}
+function todayStr(){return new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});}
+function steps(now){
+ var labels=['Flight','Verify','Corridor','Pool','Ride'],h='<div class="steps" aria-label="Step '+now+' of 5">';
+ labels.forEach(function(l,i){var n=i+1,cls=n<now?'done':n===now?'now':'';
+  h+='<div class="step '+cls+'"><div class="dot">'+(n<now?'✓':n)+'</div>'+l+'</div>';});
+ return h+'</div>';
+}
+function header(showBack){
+ var name=S.name||'Traveller';
+ return '<div class="row between" style="margin-bottom:16px">'
+  +(showBack?'<button class="back" onclick="goBack()">‹ Back</button>'
+    :'<div><div class="eyebrow">'+todayStr()+' · Mumbai BOM</div><div style="font-size:23px;font-weight:900">'+greeting()+(S.name?', '+esc(S.name.split(' ')[0]):'')+'</div></div>')
+  +'<div class="row"><button class="icon-btn" aria-label="Safety Shield" onclick="openSafety()">🛡️</button>'
+  +'<button aria-label="Profile" onclick="go(\'profile\')" style="padding:0">'+avatar(name,'#FF7A1A')+'</button></div></div>';
+}
+function poolsFor(){
+ var c=corridor(),term=S.flight?S.flight.term:'T2',f=fareFor(c,S.wait);
+ var mk=function(id,people,waitMins,extra){return{id:id,people:people,wait:waitMins,meet:meetPoint(term),fare:f,extra:extra||[]};};
+ var all=[
+  mk('FP-'+c.id.toUpperCase().slice(0,3)+'-482',[PEOPLE[0],PEOPLE[1]],8,['verified','almost']),
+  mk('FP-'+c.id.toUpperCase().slice(0,3)+'-517',[PEOPLE[2],PEOPLE[3]],14,['verified','women']),
+  mk('FP-'+c.id.toUpperCase().slice(0,3)+'-559',[PEOPLE[4]],20,['verified'])
+ ];
+ if(S.womenOnly)all=all.filter(function(p){return p.extra.indexOf('women')>-1;});
+ return all;
+}
+/* ---------- screens: onboarding + find ---------- */
+var ONB=[
+ {title:'Land. Match. Go.',body:'Enter your flight number. We find people landing around the same time, heading your way across Mumbai.',
+  art:'<div style="display:grid;gap:10px;width:100%">'
+   +'<div class="mini-pass">'+avatar('Priya Sharma','#1E88E5',1)+'<div class="grow"><div style="font-size:11px;font-weight:900;letter-spacing:.1em;color:#5B7186">6E-204 · BOM T2</div><b>→ Thane · Viviana Mall</b></div><span style="color:#1FA97A;font-weight:900">✓</span></div>'
+   +'<div class="mini-pass">'+avatar('Rahul Mehta','#FF7A1A',1)+'<div class="grow"><div style="font-size:11px;font-weight:900;letter-spacing:.1em;color:#5B7186">AI-865 · BOM T2</div><b>→ Powai · Hiranandani</b></div><span style="color:#1FA97A;font-weight:900">✓</span></div>'
+   +'<div class="mini-pass">'+avatar('Ananya Kulkarni','#1FA97A',1)+'<div class="grow"><div style="font-size:11px;font-weight:900;letter-spacing:.1em;color:#5B7186">6E-902 · BOM T1</div><b>→ Bandra · BKC</b></div><span style="color:#1FA97A;font-weight:900">✓</span></div></div>'},
+ {title:'Split the fare, live.',body:'Pools of up to 4 split one cab. Your per-person fare is guaranteed before you join — no surge, ever.',
+  art:'<div class="mini-pass" style="flex-direction:column;align-items:stretch;gap:6px"><div class="eyebrow">Thane / Powai preview</div>'
+   +'<div class="row between"><span><span class="price" style="font-size:34px">₹336</span> <span class="strike">₹671 solo</span></span><span class="badge b-green">SAVE 50%</span></div>'
+   +'<div style="font-weight:800;color:#5B7186;font-size:13.5px">Meter fare + ₹40 service fee, split between riders.</div></div>'},
+ {title:'Verified. Safe. Simple.',body:'Boarding-pass verification, women-only pools, a Safety Shield and a ride pass with your meet point.',
+  art:'<div style="display:grid;gap:10px;width:100%">'
+   +'<div class="mini-pass"><span style="font-size:22px">🛡️</span><div class="grow"><b>Safety Shield</b><div style="color:#5B7186;font-weight:700;font-size:13px">Share live trip · 112 · report</div></div></div>'
+   +'<div class="mini-pass"><span style="font-size:22px">🎫</span><div class="grow"><b>Ride pass</b><div style="color:#5B7186;font-weight:700;font-size:13px">Pool code · meet point · co-passengers</div></div></div></div>'}
+];
+function scrOnboard(){
+ if(S.onb===0){
+  return '<div style="min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:30px 6px">'
+   +'<div class="splash-logo">✈</div><div><div style="font-size:40px;font-weight:900;letter-spacing:-.02em">FlightPool</div>'
+   +'<div class="sub" style="font-size:16px">Mumbai Airport cab sharing · BOM T1 / T2</div></div>'
+   +'<span class="badge b-green">● DEMO · NO REAL BOOKINGS</span>'
+   +'<div style="width:100%;max-width:340px;display:grid;gap:11px;margin-top:8px">'
+   +'<button class="btn navy" onclick="S.onb=1;render()">Get started</button>'
+   +'<button class="btn ghost" onclick="skipOnb()">Skip — try the demo</button></div></div>';
+ }
+ if(S.onb<=3){
+  var s=ONB[S.onb-1];
+  return '<div style="min-height:100%;display:flex;flex-direction:column;padding-top:6px">'
+   +'<div class="row between"><div class="onb-dots">'+[1,2,3].map(function(i){return '<i class="'+(i===S.onb?'on':'')+'"></i>';}).join('')+'</div>'
+   +'<button class="back" style="color:var(--ink)" onclick="skipOnb()">Skip</button></div>'
+   +'<div style="flex:1;display:flex;align-items:center;padding:34px 2px">'+s.art+'</div>'
+   +'<div class="eyebrow">0'+S.onb+' / 03</div><h2 class="title" style="font-size:34px">'+s.title+'</h2>'
+   +'<p class="sub" style="font-size:16px;margin:0 0 22px">'+s.body+'</p>'
+   +'<button class="btn navy" onclick="S.onb++;render()">Continue</button></div>';
+ }
+ return '<div style="padding-top:10px"><div class="eyebrow">Almost there</div>'
+  +'<h2 class="title" style="font-size:32px">What should co-passengers call you?</h2>'
+  +'<p class="sub">Shown on your pool and ride pass. Kept only in this demo session.</p>'
+  +'<label class="f" for="onbName">Your name</label>'
+  +'<input type="text" id="onbName" placeholder="e.g. Rohith Yadav" value="'+esc(S.name)+'" autocomplete="name">'
+  +'<div style="display:grid;gap:11px;margin-top:22px"><button class="btn" onclick="finishOnb()">Start pooling →</button>'
+  +'<button class="btn ghost" onclick="skipOnb()">Skip for now</button></div></div>';
+}
+function skipOnb(){S.screen='find';S.tab='find';render();toast('Demo mode — no real bookings');}
+function finishOnb(){S.name=($('onbName').value||'').trim();S.screen='find';S.tab='find';render();
+ toast(S.name?'Welcome, '+S.name.split(' ')[0]+' 👋':'Welcome to FlightPool');}
+
+function scrFind(){
+ var c=CORRIDORS[0];
+ var h=header(false);
+ h+='<div class="card" style="background:linear-gradient(135deg,var(--card2),var(--pale))">'
+  +'<div class="row between"><span class="badge b-orange">✦ Mumbai Airport Shared Cabs</span>'
+  +'<button class="back" style="color:var(--orange)" onclick="tryDemo()">Try demo ⚡</button></div>'
+  +'<h2 class="title" style="margin-top:12px">'+t('hero')+'</h2>'
+  +'<div style="color:var(--green);font-weight:900;font-size:14px">Mumbai Airport Cab Sharing • T1 / T2</div>'
+  +'<p class="sub" style="margin:8px 0 0">Pair with verified co-passengers on your flight heading to Thane, Powai, Bandra, Mulund &amp; Navi Mumbai.</p></div>';
+ h+='<div class="seg" role="tablist" style="margin-bottom:14px">'
+  +'<button class="'+(S.mode==='flight'?'on':'')+'" onclick="S.mode=\'flight\';render()">Flight number</button>'
+  +'<button class="'+(S.mode==='airport'?'on':'')+'" onclick="S.mode=\'airport\';render()">Airport &amp; time</button></div>';
+ if(S.flightErr)h+='<div class="err">'+esc(S.flightErr)+'<div style="margin-top:10px"><button class="btn sm ghost" onclick="S.flightErr=\'\';S.flightInput=\'6E-204\';render()">Retry with demo flight 6E-204</button></div></div>';
+ if(S.mode==='flight'){
+  h+='<div class="card"><label class="f" style="margin-top:0" for="flightNo">Flight no.</label>'
+   +'<div class="row"><input type="text" id="flightNo" class="grow" style="text-transform:uppercase;font-size:20px;letter-spacing:.04em" value="'+esc(S.flightInput)+'" placeholder="e.g. 6E-204" oninput="S.flightInput=this.value">'
+   +'<button class="btn sm" style="min-height:52px" onclick="searchFlight()">See my fare</button></div>'
+   +'<p class="sub" style="margin:10px 0 12px">Type your flight, or tap one from today\'s demo schedule.</p>'
+   +'<div class="chips">'+FLIGHTS.slice(0,4).map(function(f){
+      return '<button class="chip'+(S.flightInput.toUpperCase()===f.no?' on':'')+'" onclick="S.flightInput=\''+f.no+'\';render()">'+f.no+' · '+f.from+'→BOM</button>';}).join('')+'</div></div>';
+ }else{
+  h+='<div class="card"><label class="f" style="margin-top:0">Airport &amp; terminal</label>'
+   +'<div class="seg"><button class="'+(S.terminal==='T1'?'on':'')+'" onclick="S.terminal=\'T1\';render()">BOM · T1</button>'
+   +'<button class="'+(S.terminal==='T2'?'on':'')+'" onclick="S.terminal=\'T2\';render()">BOM · T2</button></div>'
+   +'<label class="f" for="landTime">Landing time</label>'
+   +'<input type="time" id="landTime" value="'+S.landTime+'" onchange="S.landTime=this.value">'
+   +'<p class="sub" style="margin:10px 0 14px">We match pools landing within ±75 minutes of you.</p>'
+   +'<button class="btn blue" onclick="searchAirport()">Find pools near '+S.landTime+'</button></div>';
+ }
+ h+='<div class="card flat" id="farePreview"><div class="row between"><div><div class="eyebrow">Thane / Powai preview</div>'
+  +'<div style="margin-top:5px"><span class="price" style="font-size:30px">₹'+c.fare+'</span> <span class="strike">₹'+c.solo+' solo</span></div></div>'
+  +'<span class="badge b-green" style="font-size:13px;padding:8px 14px">SAVE 50%</span></div>'
+  +'<div class="sub" style="margin-top:6px">Guaranteed per-person fare · no surge · includes ₹40 service fee split</div></div>';
+ h+='<div class="grid2"><div class="card flat"><div class="row"><span class="pulse"></span><span class="eyebrow" style="color:var(--green)">Live</span></div>'
+  +'<div class="stat-num" style="margin-top:8px" id="poolsToday">'+S.poolsToday+'</div><div class="sub">pools forming at BOM today</div></div>'
+  +'<div class="card flat"><div class="eyebrow">Typical save</div><div class="stat-num" style="margin-top:8px;color:var(--green)">~50%</div>'
+  +'<div class="sub">vs a solo cab, 3 riders</div></div></div>';
+ h+='<div class="card"><div class="row between"><b style="font-size:16.5px">'+t('where')+'</b><span class="badge b-blue">6 corridors</span></div>'
+  +'<div style="display:grid;gap:4px;margin-top:8px">'
+  +CORRIDORS.map(function(x){return '<button class="menu-row" onclick="pickCorridorHome(\''+x.id+'\')"><span class="ic">📍</span>'
+    +'<span class="grow">'+x.name+'<div class="sub" style="font-size:12.5px">'+x.km+' · '+x.mins+'</div></span>'
+    +'<span class="price">₹'+x.fare+'</span><span class="strike" style="font-size:13px">₹'+x.solo+'</span></button>';}).join('')
+  +'</div></div>';
+ h+='<div class="card flat" style="background:var(--greenbg);border-color:transparent"><div class="row"><span style="font-size:24px">🛡️</span>'
+  +'<div class="grow"><b>Verified co-passengers only</b><div class="sub">Boarding-pass check · women-only pools · Safety Shield</div></div>'
+  +'<button class="btn sm green" onclick="openSafety()">Safety</button></div></div>';
+ return h;
+}
+function pickCorridorHome(id){S.corridor=id;var c=corridor();S.drop=c.drops[0];
+ toast(c.name+' selected — ₹'+c.fare+' guaranteed');searchFlight();}
+function tryDemo(){S.flightInput='6E-204';S.corridor='thane';S.drop='Viviana Mall';searchFlight();}
+function searchAirport(){
+ S.flight=FLIGHTS.filter(function(f){return f.term===S.terminal;})[0]||FLIGHTS[0];
+ S.flightInput=S.flight.no;S.screen='flights';render();
+ toast('Showing demo flights landing at BOM '+S.terminal+' around '+S.landTime);
+}
+function searchFlight(){
+ var q=(S.flightInput||'').trim().toUpperCase().replace(/\s+/g,'');
+ var match=FLIGHTS.filter(function(f){return f.no.replace('-','')===q.replace('-','');})[0];
+ if(!q||q.length<4){S.flightErr='That flight number looks too short. Try a demo flight like 6E-204, or tap a chip below.';render();return;}
+ if(!match){
+  S.flight={no:q.indexOf('-')>-1?q:q.slice(0,2)+'-'+q.slice(2),airline:'Demo Airline',from:'DEL',fromCity:'Delhi',term:'T2',time:'10:15',status:'On time',looking:8};
+  toast('Demo schedule: added '+S.flight.no+' → BOM');
+ }else S.flight=match;
+ S.flightErr='';S.screen='flights';render();
+}
+/* ---------- confirm flight + boarding pass ---------- */
+var loading=false;
+function scrFlights(){
+ var h=header(true)+steps(1);
+ h+='<div class="eyebrow">Confirm your flight</div><h2 class="title">Landing at BOM today</h2>'
+  +'<p class="sub" style="margin:0 0 16px">Demo schedule · tap your flight. Co-passengers landing within ±75 min can pool with you.</p>';
+ if(loading)return h+'<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+ var list=FLIGHTS.slice();
+ if(S.flight&&!list.some(function(f){return f.no===S.flight.no;}))list.unshift(S.flight);
+ h+=list.map(function(f){
+  var sel=S.flight&&S.flight.no===f.no;
+  return '<button class="card selectable'+(sel?' sel':'')+'" onclick="selectFlight(\''+f.no+'\')" aria-pressed="'+!!sel+'">'
+   +'<div class="row between"><div class="row"><span class="avatar sm" style="background:'+(sel?'#FF7A1A':'#1E88E5')+'">✈</span>'
+   +'<div><b style="font-size:17px">'+f.no+'</b> <span class="sub">· '+f.airline+'</span>'
+   +'<div class="sub" style="font-size:13px">'+f.fromCity+' '+f.from+' → Mumbai BOM</div></div></div>'
+   +'<span class="badge '+(f.term==='T2'?'b-blue':'b-amber')+'">'+f.term+'</span></div>'
+   +'<div class="row between" style="margin-top:12px"><span class="badge '+(f.status==='Landed'?'b-green':f.status.indexOf('Delayed')>-1?'b-amber':'b-grey')+'">● '+f.status+'</span>'
+   +'<span class="sub" style="font-size:13px">Lands <b style="color:var(--ink)">'+f.time+'</b> · <b style="color:var(--green)" data-looking="'+f.no+'">'+f.looking+'</b> passengers looking</span>'
+   +(sel?'<span style="color:var(--blue);font-weight:900;font-size:19px">✓</span>':'')+'</div></button>';
+ }).join('');
+ h+='<div class="sticky-cta"><button class="btn" '+(S.flight?'':'disabled')+' onclick="go(\'boarding\')">Confirm '+(S.flight?S.flight.no:'flight')+' →</button></div>';
+ return h;
+}
+function selectFlight(no){
+ var f=FLIGHTS.filter(function(x){return x.no===no;})[0];
+ if(f)S.flight=f; else if(S.flight&&S.flight.no===no){/* keep */}
+ render();
+}
+function scrBoarding(){
+ var f=S.flight||FLIGHTS[0],name=S.name||'Rohith Yadav Nambaru';
+ var h=header(true)+steps(2);
+ h+='<div class="eyebrow">Boarding-pass verification</div><h2 class="title">Prove you\'re on '+f.no+'</h2>'
+  +'<p class="sub" style="margin:0 0 16px">Verified pools only — this keeps co-passengers real and the cab safe.</p>';
+ h+='<div class="pass"><div class="top"><div class="row between"><span class="eyebrow">Boarding pass · '+f.airline+'</span>'
+  +(S.verified?'<span class="badge b-green">✓ VERIFIED</span>':'<span class="badge b-amber">NOT VERIFIED</span>')+'</div>'
+  +'<div class="route"><span class="code">'+f.from+'</span><span class="line"><span>✈</span></span><span class="code">BOM</span></div>'
+  +'<div class="kv"><div><div class="k">Passenger</div><div class="v">'+esc(S.verified?name:'— — —')+'</div></div>'
+  +'<div><div class="k">Flight</div><div class="v">'+f.no+'</div></div>'
+  +'<div><div class="k">Seat</div><div class="v">'+(S.verified?'14A':'—')+'</div></div>'
+  +'<div><div class="k">Terminal · Lands</div><div class="v">'+f.term+' · '+f.time+'</div></div></div></div>'
+  +'<div class="perf"></div><div class="top" style="padding-top:14px"><div class="row between"><span class="sub">Meet point after landing</span><b>'+meetPoint(f.term)+'</b></div></div></div>';
+ if(!S.verified){
+  h+='<button class="btn blue" onclick="demoVerify()">📷 Demo verify boarding pass</button>'
+   +'<div class="card" style="margin-top:14px"><label class="f" style="margin-top:0" for="pnr">Or enter PNR manually</label>'
+   +'<div class="row"><input type="text" id="pnr" class="grow" maxlength="6" placeholder="e.g. FP7K2Q" style="text-transform:uppercase;letter-spacing:.18em" value="'+esc(S.pnr)+'" oninput="S.pnr=this.value">'
+   +'<button class="btn sm navy" style="min-height:52px" onclick="pnrVerify()">Verify</button></div>'
+   +'<p class="sub" style="margin:10px 0 0">Any 6-character demo PNR works. Nothing leaves this page.</p></div>';
+ }else{
+  h+='<div class="card flat" style="background:var(--greenbg);border-color:transparent"><div class="row"><span style="font-size:26px">✅</span>'
+   +'<div><b>Verified — welcome aboard, '+esc(name.split(' ')[0])+'</b><div class="sub">Seat 14A · '+f.no+' · '+f.from+' → BOM '+f.term+'</div></div></div></div>';
+ }
+ h+='<div class="sticky-cta"><button class="btn" '+(S.verified?'':'disabled')+' onclick="go(\'corridor\')">'
+  +(S.verified?'Choose your corridor →':'Verify to continue')+'</button></div>';
+ return h;
+}
+function demoVerify(){S.verified=true;if(!S.name)S.name='Rohith Yadav Nambaru';render();toast('Boarding pass verified ✓ Seat 14A');}
+function pnrVerify(){
+ if((S.pnr||'').trim().length<6){toast('Enter a 6-character PNR (demo: FP7K2Q)');return;}
+ demoVerify();
+}
+/* ---------- corridor picker ---------- */
+function scrCorridor(){
+ var c=corridor(),f=fareFor(c,S.wait),save=Math.round((1-f/c.solo)*100);
+ var h=header(true)+steps(3);
+ h+='<div class="eyebrow">'+t('where')+'</div><h2 class="title">Pick your corridor</h2>'
+  +'<p class="sub" style="margin:0 0 16px">Guaranteed per-person fare from BOM '+(S.flight?S.flight.term:'T2')+' — locked before you join, no surge.</p>';
+ h+=CORRIDORS.map(function(x){
+  var sel=x.id===S.corridor,xf=fareFor(x,S.wait);
+  return '<button class="card selectable'+(sel?' sel':'')+'" onclick="pickCorridor(\''+x.id+'\')" aria-pressed="'+sel+'">'
+   +'<div class="row between"><div><b style="font-size:18px">📍 '+x.name+'</b>'
+   +'<div class="sub" style="font-size:13px">'+x.km+' · '+x.mins+' from BOM</div></div>'
+   +'<div style="text-align:right"><span class="price" style="font-size:23px">₹'+xf+'</span> <span class="strike">₹'+x.solo+'</span>'
+   +'<div><span class="badge b-green">SAVE '+Math.round((1-xf/x.solo)*100)+'%</span></div></div></div></button>';
+ }).join('');
+ h+='<div class="card"><b style="font-size:16.5px">Drop point in '+c.name+'</b>'
+  +'<div class="chips" style="margin-top:12px">'+c.drops.map(function(d){
+    return '<button class="chip'+(S.drop===d?' on':'')+'" onclick="S.drop=\''+d.replace(/'/g,"\\'")+'\';render()">'+d+'</button>';}).join('')+'</div>'
+  +'<label class="f" for="waitRange">Wait vs save — max wait <span id="waitLbl" style="color:var(--orange)">'+S.wait+' min</span></label>'
+  +'<input type="range" id="waitRange" min="5" max="30" step="5" value="'+S.wait+'" oninput="setWait(this.value)">'
+  +'<div class="row between"><span class="sub" style="font-size:13px">Faster cab · higher fare</span><span class="sub" style="font-size:13px">Wait longer · save more</span></div>'
+  +'<div class="row between" style="margin-top:10px;background:var(--pale);border-radius:16px;padding:13px 16px">'
+  +'<span style="font-weight:800">Your guaranteed fare</span><span><span class="price" style="font-size:24px" id="waitFare">₹'+f+'</span> '
+  +'<span class="badge b-green" id="waitSave">SAVE '+save+'%</span></span></div></div>';
+ h+='<div class="card"><div class="row between"><div class="row"><span style="font-size:22px">👩</span><div><b>Women-only pool</b>'
+  +'<div class="sub" style="font-size:13px">'+(S.gender==='male'?'Unavailable — profile gender is set to male':'Only verified women co-passengers')+'</div></div></div>'
+  +'<button class="switch pink'+(S.womenOnly?' on':'')+'" role="switch" aria-checked="'+S.womenOnly+'" aria-label="Women-only pool" onclick="toggleWomen()"></button></div>'
+  +'<div class="row between" style="margin-top:18px"><div><b>Bags</b><div class="sub" style="font-size:13px">Checked + cabin</div></div>'
+  +'<div class="stepper"><button aria-label="Fewer bags" onclick="S.bags=Math.max(0,S.bags-1);render()">−</button><b style="font-size:19px;min-width:22px;text-align:center">'+S.bags+'</b>'
+  +'<button aria-label="More bags" onclick="S.bags=Math.min(4,S.bags+1);render()">+</button></div></div>'
+  +'<label class="f">When do you land?</label><div class="seg">'
+  +'<button class="'+(S.when==='now'?'on':'')+'" onclick="S.when=\'now\';render()">Landed now</button>'
+  +'<button class="'+(S.when==='later'?'on':'')+'" onclick="S.when=\'later\';render()">Landing later</button></div>'
+  +'<label class="f">Ride vibe</label><div class="chips">'
+  +'<button class="chip'+(S.vibe==='quiet'?' on':'')+'" onclick="S.vibe=\'quiet\';render()">🤫 Quiet ride</button>'
+  +'<button class="chip'+(S.vibe==='chatty'?' on':'')+'" onclick="S.vibe=\'chatty\';render()">💬 Chatty</button>'
+  +'<button class="chip'+(S.vibe==='work'?' on':'')+'" onclick="S.vibe=\'work\';render()">💻 Work calls</button></div></div>';
+ h+='<div class="sticky-cta"><button class="btn" onclick="goPools()">See pools to '+c.name+' · ₹'+f+' →</button></div>';
+ return h;
+}
+function pickCorridor(id){S.corridor=id;S.drop=corridor().drops[0];render();}
+function setWait(v){S.wait=+v;var c=corridor(),f=fareFor(c,S.wait);
+ var a=$('waitLbl'),b=$('waitFare'),d=$('waitSave');
+ if(a)a.textContent=S.wait+' min';if(b)b.textContent='₹'+f;
+ if(d)d.textContent='SAVE '+Math.round((1-f/c.solo)*100)+'%';}
+function toggleWomen(){
+ if(S.gender==='male'){toast('Women-only pools are for women riders — update gender in Profile if this is wrong');return;}
+ S.womenOnly=!S.womenOnly;render();
+ toast(S.womenOnly?'Women-only pool on 👩':'Women-only pool off');
+}
+function goPools(){loading=true;S.screen='pools';render();
+ later(function(){loading=false;if(S.screen==='pools')render();},750);}
+/* ---------- pools ---------- */
+function poolBadges(p){
+ var h='<span class="badge b-green">✓ Verified</span> ';
+ if(p.extra.indexOf('women')>-1)h+='<span class="badge b-pink">👩 Women-only</span> ';
+ if(p.extra.indexOf('almost')>-1)h+='<span class="badge b-amber">🔥 Almost full</span> ';
+ if(p.custom)h+='<span class="badge b-blue">Your pool</span> ';
+ return h;
+}
+function scrPools(){
+ var c=corridor();
+ var h=header(true)+steps(4);
+ h+='<div class="row"><span class="pulse"></span><span class="eyebrow" style="color:var(--green)">Live</span></div>'
+  +'<h2 class="title">'+t('pools')+' to '+c.name+'</h2>'
+  +'<p class="sub" style="margin:0 0 16px">'+(S.flight?S.flight.no+' · BOM '+S.flight.term+' · ':'')+'Drop: '+esc(S.drop)+' · max wait '+S.wait+' min'+(S.womenOnly?' · women-only':'')+'</p>';
+ if(loading)return h+'<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+ var list=poolsFor();
+ if(!list.length)h+='<div class="card" style="text-align:center;padding:30px 20px"><div style="font-size:42px">🌤️</div>'
+  +'<b style="font-size:18px">No women-only pools yet</b><p class="sub">Start your own below — other verified women landing near you can join.</p></div>';
+ h+=list.map(function(p,i){
+  var spots=4-p.people.length-1;
+  return '<div class="card"><div class="row between"><div class="stack">'
+   +p.people.map(function(x){return avatar(x.name,x.color);}).join('')
+   +'<span class="avatar" style="background:var(--pale);color:var(--blue);border-style:dashed">+</span></div>'
+   +'<div style="text-align:right"><span class="price" style="font-size:25px">₹'+p.fare+'</span> <span class="strike">₹'+c.solo+'</span>'
+   +'<div><span class="badge b-green">SAVE '+Math.round((1-p.fare/c.solo)*100)+'%</span></div></div></div>'
+   +'<div style="font-weight:900;font-size:16.5px;margin-top:12px">'
+   +p.people.map(function(x){return esc(x.name.split(' ')[0]);}).join(', ')+' + you</div>'
+   +'<div class="sub" style="font-size:13.5px">📍 '+p.meet+' · ⏱ cab in ~'+p.wait+' min · '+(spots>0?spots+' spot'+(spots>1?'s':'')+' left':'last spot is yours')+'</div>'
+   +'<div style="margin:11px 0 14px">'+poolBadges(p)+'</div>'
+   +'<button class="btn '+(i===0?'':'blue')+'" onclick="openPool('+i+')">Preview pool '+p.id+'</button></div>';
+ }).join('');
+ h+='<div class="card flat" style="border-style:dashed;border-width:2px;text-align:center;padding:24px 18px">'
+  +'<div style="font-size:34px">➕</div><b style="font-size:17.5px">Start your own pool</b>'
+  +'<p class="sub" style="margin:6px 0 15px">Set the size and wait — we invite verified co-passengers heading to '+c.name+'.</p>'
+  +'<button class="btn ghost" onclick="go(\'startpool\')">Create a pool</button></div>';
+ return h;
+}
+function openPool(i){S.pool=poolsFor()[i];S.screen='pooldetail';render();}
+function fareBreakdown(fare,c){
+ var split=fare-10;
+ return '<div class="fare-row"><span class="sub">Solo cab to '+c.name+'</span><span class="strike">₹'+c.solo+'</span></div>'
+  +'<div class="fare-row"><span class="sub">Your split of meter fare</span><span>₹'+split+'</span></div>'
+  +'<div class="fare-row"><span class="sub">Service fee (₹40 split)</span><span>₹10</span></div>'
+  +'<div class="fare-row total"><span>You pay</span><span class="price">₹'+fare+'</span></div>'
+  +'<div class="row between" style="background:var(--greenbg);border-radius:15px;padding:12px 15px;margin-top:12px">'
+  +'<b style="color:var(--green)">🎉 You save ₹'+(c.solo-fare)+'</b><span class="badge b-green">SAVE '+Math.round((1-fare/c.solo)*100)+'%</span></div>'
+  +'<p class="sub" style="font-size:13px;margin:10px 0 0">Guaranteed fare — locked now, no surge even if traffic builds.</p>';
+}
+function scrPoolDetail(){
+ var p=S.pool||poolsFor()[0],c=corridor(),f=S.flight||FLIGHTS[0];
+ var h=header(true)+steps(4);
+ h+='<div class="pass"><div class="top"><div class="row between"><span class="eyebrow">Pool '+p.id+'</span><span>'+poolBadges(p)+'</span></div>'
+  +'<div class="route"><span class="code">BOM</span><span class="line"><span>🚕</span></span><span class="code" style="font-size:24px">'+c.name+'</span></div>'
+  +'<div class="kv"><div><div class="k">Drop point</div><div class="v">'+esc(S.drop)+'</div></div>'
+  +'<div><div class="k">Cab in</div><div class="v">~'+p.wait+' min</div></div>'
+  +'<div><div class="k">Your flight</div><div class="v">'+f.no+' · '+f.term+'</div></div>'
+  +'<div><div class="k">Ride vibe</div><div class="v" style="text-transform:capitalize">'+S.vibe+'</div></div></div></div>'
+  +'<div class="perf"></div><div class="top" style="padding-top:14px"><div class="row between"><span class="sub">📍 Meet point</span><b>'+p.meet+'</b></div></div></div>';
+ h+='<div class="card"><b style="font-size:16.5px">Fare breakdown</b><div style="margin-top:6px">'+fareBreakdown(p.fare,c)+'</div></div>';
+ h+='<div class="card"><b style="font-size:16.5px">Co-passengers</b>'
+  +p.people.map(function(x){return '<div class="menu-row">'+avatar(x.name,x.color)
+    +'<span class="grow">'+esc(x.name)+'<div class="sub" style="font-size:12.5px">'+x.flight+' · seat '+x.seat+' · '+x.bags+' bag'+(x.bags===1?'':'s')+'</div></span>'
+    +'<span class="badge b-green">✓ Verified</span></div>';}).join('')
+  +'<div class="menu-row">'+avatar(S.name||'You','#FF7A1A')+'<span class="grow">'+esc(S.name||'You')+' (you)'
+  +'<div class="sub" style="font-size:12.5px">'+f.no+' · seat 14A · '+S.bags+' bag'+(S.bags===1?'':'s')+'</div></span>'
+  +'<span class="badge b-orange">Joining</span></div></div>';
+ h+='<div class="sticky-cta"><button class="btn" onclick="go(\'identity\')">Join pool · pay ₹'+p.fare+' at ride →</button></div>';
+ return h;
+}
+function scrStartPool(){
+ var c=corridor(),cu=S.custom,term=S.flight?S.flight.term:'T2';
+ if(!cu.meet)cu.meet=meetPoint(term);
+ var fare=fareFor(c,cu.wait)-(cu.size===4?18:0);
+ var h=header(true)+steps(4);
+ h+='<div class="eyebrow">Start your own pool</div><h2 class="title">BOM → '+c.name+'</h2>'
+  +'<p class="sub" style="margin:0 0 16px">You set the rules. Verified co-passengers landing within ±75 min can join.</p>';
+ h+='<div class="card"><label class="f" style="margin-top:0">Pool size (including you)</label>'
+  +'<div class="seg"><button class="'+(cu.size===3?'on':'')+'" onclick="S.custom.size=3;render()">3 riders</button>'
+  +'<button class="'+(cu.size===4?'on':'')+'" onclick="S.custom.size=4;render()">4 riders · cheaper</button></div>'
+  +'<label class="f" for="cuWait">Max wait — <span style="color:var(--orange)">'+cu.wait+' min</span></label>'
+  +'<input type="range" id="cuWait" min="5" max="30" step="5" value="'+cu.wait+'" oninput="S.custom.wait=+this.value;render()">'
+  +'<div class="row between" style="margin-top:8px"><div><b>Women-only</b><div class="sub" style="font-size:13px">Verified women co-passengers</div></div>'
+  +'<button class="switch pink'+(cu.women?' on':'')+'" role="switch" aria-checked="'+cu.women+'" aria-label="Women-only pool" onclick="toggleCustomWomen()"></button></div>'
+  +'<label class="f" for="cuMeet">Meet point</label><select id="cuMeet" onchange="S.custom.meet=this.value">'
+  +[meetPoint('T2'),meetPoint('T1'),'T2 Arrivals · Gate 4 coffee point'].map(function(m){
+     return '<option '+(cu.meet===m?'selected':'')+'>'+m+'</option>';}).join('')+'</select>'
+  +'<div class="row between" style="margin-top:18px"><div><b>Your bags</b></div>'
+  +'<div class="stepper"><button aria-label="Fewer bags" onclick="S.custom.bags=Math.max(0,S.custom.bags-1);render()">−</button>'
+  +'<b style="font-size:19px;min-width:22px;text-align:center">'+cu.bags+'</b>'
+  +'<button aria-label="More bags" onclick="S.custom.bags=Math.min(4,S.custom.bags+1);render()">+</button></div></div></div>';
+ h+='<div class="card flat" style="background:var(--pale);border-color:transparent"><div class="row between">'
+  +'<div><div class="eyebrow">Live fare preview</div><div class="sub" style="font-size:13px">'+cu.size+' riders · wait '+cu.wait+' min</div></div>'
+  +'<div style="text-align:right"><span class="price" style="font-size:28px">₹'+fare+'</span> <span class="strike">₹'+c.solo+'</span>'
+  +'<div><span class="badge b-green">SAVE '+Math.round((1-fare/c.solo)*100)+'%</span></div></div></div></div>';
+ h+='<div class="sticky-cta"><button class="btn" onclick="createPool('+fare+')">Create pool · ₹'+fare+' guaranteed →</button></div>';
+ return h;
+}
+function toggleCustomWomen(){
+ if(S.gender==='male'){toast('Women-only pools are for women riders');return;}
+ S.custom.women=!S.custom.women;render();
+}
+function createPool(fare){
+ var cu=S.custom;
+ S.pool={id:'FP-YOU-'+Math.floor(100+Math.random()*900),people:[PEOPLE[2]],wait:cu.wait,
+  meet:cu.meet,fare:fare,extra:cu.women?['verified','women']:['verified'],custom:true};
+ S.screen='identity';render();toast('Pool created — inviting co-passengers…');
+}
+/* ---------- identity + dispatch ---------- */
+function scrIdentity(){
+ var p=S.pool||poolsFor()[0],c=corridor();
+ var h=header(true)+steps(5);
+ h+='<div class="eyebrow">Identity verification</div><h2 class="title">One quick check</h2>'
+  +'<p class="sub" style="margin:0 0 16px">Pool '+p.id+' · BOM → '+c.name+' · <b class="price">₹'+p.fare+'</b> guaranteed. Demo OTP — no SMS is sent.</p>';
+ h+='<div class="card"><label class="f" style="margin-top:0" for="idName">Full name</label>'
+  +'<input type="text" id="idName" value="'+esc(S.name)+'" placeholder="Your name" autocomplete="name" oninput="S.name=this.value">'
+  +'<label class="f" for="idMobile">Mobile number</label>'
+  +'<input type="tel" id="idMobile" value="'+esc(S.mobile)+'" placeholder="10-digit mobile" maxlength="10" inputmode="numeric" autocomplete="tel" oninput="S.mobile=this.value.replace(/[^0-9]/g,\'\')">'
+  +(!S.otpSent?'<button class="btn blue" style="margin-top:18px" onclick="sendOtp()">Send demo OTP</button>'
+   :'<label class="f">Enter OTP</label><div class="otp">'
+    +[0,1,2,3].map(function(i){return '<input type="tel" maxlength="1" inputmode="numeric" aria-label="OTP digit '+(i+1)+'" id="otp'+i+'" oninput="otpNext(this,'+i+')">';}).join('')
+    +'</div><p class="sub" style="margin:12px 0 0">💡 Demo OTP is <b style="color:var(--orange)">1 2 3 4</b> · '
+    +'<button class="back" style="min-height:36px;padding:4px" onclick="sendOtp()">Resend</button></p>')+'</div>';
+ h+='<div class="sticky-cta"><button class="btn" '+(S.otpSent?'':'disabled')+' onclick="confirmDispatch()">Confirm &amp; dispatch cab →</button></div>';
+ return h;
+}
+function sendOtp(){
+ if(!S.name.trim()){toast('Add your name first');return;}
+ if(S.mobile.length!==10){toast('Enter a 10-digit mobile number');return;}
+ S.otpSent=true;render();toast('Demo OTP sent — use 1234');
+ var el=$('otp0');if(el)el.focus();
+}
+function otpNext(el,i){el.value=el.value.replace(/[^0-9]/g,'');
+ if(el.value&&i<3){var n=$('otp'+(i+1));if(n)n.focus();}}
+function confirmDispatch(){
+ var code=[0,1,2,3].map(function(i){var e=$('otp'+i);return e?e.value:'';}).join('');
+ if(code!=='1234'){toast('Wrong OTP — demo OTP is 1234');return;}
+ S.screen='dispatch';S.triviaDone=false;render();startDispatch();
+}
+var dispatchCount=2;
+function startDispatch(){
+ clearTimers();dispatchCount=2;
+ later(function(){if(S.screen==='dispatch'){dispatchCount=3;var e=$('scanCount');if(e)e.textContent=dispatchCount;}},2600);
+ later(function(){
+  if(S.screen!=='dispatch')return;
+  S.screen='pass';S.rideStep=0;S.completed=false;S.rating=0;S.checkedIn={};
+  render();toast('🎉 Pool matched! Your ride pass is ready');
+ },7500);
+}
+function scrDispatch(){
+ var p=S.pool||poolsFor()[0],c=corridor(),f=S.flight||FLIGHTS[0],q=TRIVIA[S.triviaIdx%TRIVIA.length];
+ var h=header(false)+steps(5);
+ h+='<div style="text-align:center"><div class="eyebrow">Dispatch scanning</div>'
+  +'<h2 class="title">Finding your cab…</h2>'
+  +'<p class="sub" style="margin:0">BOM '+f.term+' → '+c.name+' · '+esc(S.drop)+'<br>Meet: '+p.meet+'</p>'
+  +'<div class="radar" aria-hidden="true"><span class="blip" style="top:26%;left:64%"></span>'
+  +'<span class="blip" style="top:66%;left:24%;background:var(--green)"></span>'
+  +'<span class="blip" style="top:52%;left:78%;background:var(--blue)"></span><span class="core">🚕</span></div>'
+  +'<div class="row" style="justify-content:center"><span class="pulse"></span>'
+  +'<b><span id="scanCount">'+dispatchCount+'</span> co-passengers confirmed</b></div>'
+  +'<div class="bar" style="margin:16px 6px 4px"><i style="width:72%"></i></div>'
+  +'<p class="sub" style="font-size:13px">Guaranteed fare <b class="price">₹'+p.fare+'</b> locked · demo match in a few seconds</p></div>';
+ h+='<div class="card" style="margin-top:16px"><div class="row between"><b style="font-size:16.5px">🎮 Gate Trivia</b>'
+  +'<span class="badge b-amber">+25 Miles / correct</span></div>'
+  +'<p style="font-weight:800;line-height:1.5;margin:12px 0">'+q.q+'</p>'
+  +'<div style="display:grid;gap:9px">'+q.opts.map(function(o,i){
+    return '<button class="btn ghost" style="justify-content:flex-start;min-height:50px" onclick="answerTrivia('+i+')">'+o+'</button>';}).join('')+'</div>'
+  +'<div class="sub" style="margin-top:10px;font-size:13px">Miles balance: <b style="color:var(--orange)">'+S.miles.toLocaleString('en-IN')+'</b></div></div>';
+ h+='<div class="grid2"><button class="btn ghost" onclick="refreshDispatch()">↻ Refresh scan</button>'
+  +'<button class="btn ghost" style="color:#D64545" onclick="cancelDispatch()">Cancel</button></div>';
+ return h;
+}
+function answerTrivia(i){
+ var q=TRIVIA[S.triviaIdx%TRIVIA.length];
+ if(i===q.a){S.miles+=25;toast('Correct! +25 Miles 🎉');}
+ else toast('Not quite — answer: '+q.opts[q.a]);
+ S.triviaIdx++;if(S.screen==='dispatch')render();
+}
+function refreshDispatch(){render();startDispatch();toast('Scan refreshed — still matching…');}
+function cancelDispatch(){clearTimers();S.screen='pools';render();toast('Dispatch cancelled — no charge (demo)');}
+/* ---------- ride pass + live pool ---------- */
+function qrHtml(seed){
+ var h='<div class="qr" aria-label="Demo QR-style ride pass code">',x=seed||7;
+ for(var i=0;i<225;i++){x=(x*9301+49297)%233280;var on=(x/233280)>.52;
+  var r=Math.floor(i/15),col=i%15;
+  if((r<4&&col<4)||(r<4&&col>10)||(r>10&&col<4))on=(r===0||r===3||col===0||col===3||col===11||col===14||(r>0&&r<3&&col>0&&col<3)||(r>0&&r<3&&col>11&&col<14)||(r>11&&r<14&&col>0&&col<3));
+  h+='<i class="'+(on?'':'o')+'"></i>';}
+ return h+'</div>';
+}
+function scrPass(){
+ var p=S.pool||poolsFor()[0],c=corridor(),f=S.flight||FLIGHTS[0];
+ var stages=['Pool forming','Cab booked','Driver assigned','On trip','Complete'];
+ var h=header(false)+steps(5);
+ h+='<div style="text-align:center;margin-bottom:16px"><div style="font-size:46px">'+(S.completed?'🏁':'🎉')+'</div>'
+  +'<h2 class="title">'+(S.completed?'Trip complete!':'You\'re pooled!')+'</h2>'
+  +'<p class="sub" style="margin:0">Show this pass at <b>'+p.meet+'</b></p></div>';
+ h+='<div class="pass"><div class="top" style="text-align:center">'+qrHtml(p.id.length*13)
+  +'<div style="font-weight:900;font-size:20px;letter-spacing:.14em;margin-top:13px">'+p.id+'</div>'
+  +'<span class="badge b-green">✓ VERIFIED POOL · DEMO PASS</span></div>'
+  +'<div class="perf"></div><div class="top" style="padding-top:16px">'
+  +'<div class="route"><span class="code">BOM</span><span class="line"><span>🚕</span></span><span class="code" style="font-size:24px">'+c.name+'</span></div>'
+  +'<div class="kv"><div><div class="k">Passenger</div><div class="v">'+esc(S.name||'You')+'</div></div>'
+  +'<div><div class="k">Flight</div><div class="v">'+f.no+' · '+f.term+'</div></div>'
+  +'<div><div class="k">Meet point</div><div class="v">'+p.meet+'</div></div>'
+  +'<div><div class="k">Drop</div><div class="v">'+esc(S.drop)+'</div></div>'
+  +'<div><div class="k">Co-passengers</div><div class="v">'+p.people.map(function(x){return esc(x.name.split(' ')[0]);}).join(', ')+'</div></div>'
+  +'<div><div class="k">You pay</div><div class="v price" style="font-size:19px">₹'+p.fare+' <span class="strike" style="font-size:13px">₹'+c.solo+'</span></div></div></div>'
+  +'<div class="grid2" style="margin-top:16px"><button class="btn sm blue" style="min-height:48px" onclick="sharePass()">Share pass</button>'
+  +'<button class="btn sm ghost" style="min-height:48px" onclick="copyText(\''+p.id+'\',\'Pool code copied ✓\')">Copy code</button></div></div></div>';
+ h+='<div class="card"><b style="font-size:16.5px">Live pool</b><div class="tl" style="margin-top:8px">'
+  +stages.map(function(s,i){
+    var cls=S.completed||i<S.rideStep?'done':i===S.rideStep?'now':'';
+    var note=['Co-passengers confirmed','Cab reserved at '+p.meet,'Driver on the way to the bay','Heading to '+c.name,'Saved ₹'+(c.solo-p.fare)+' vs solo'][i];
+    return '<div class="it '+cls+'"><b>'+s+'</b><div class="sub" style="font-size:13px">'+note+'</div></div>';}).join('')
+  +'</div>';
+ if(S.rideStep>=2&&!S.completed)
+  h+='<div class="row" style="background:var(--pale);border-radius:18px;padding:14px 16px;margin-top:8px">'
+   +avatar('Ramesh Yadav','#102A43')+'<div class="grow"><b>Ramesh Yadav</b> <span class="badge b-amber">★ 4.9</span>'
+   +'<div class="sub" style="font-size:13px">Maruti Ertiga · MH-02-FP-4821 (mock driver)</div></div>'
+   +'<button class="icon-btn" aria-label="Call driver (demo)" onclick="toast(\'Demo: driver calling is simulated\')">📞</button></div>';
+ h+='<div style="margin-top:14px"><b>Co-passenger check-ins</b>'
+  +p.people.map(function(x,i){
+    var done=S.checkedIn[i];
+    return '<div class="menu-row">'+avatar(x.name,x.color,1)+'<span class="grow">'+esc(x.name)+'</span>'
+     +(done?'<span class="badge b-green">✓ At meet point</span>'
+       :'<button class="btn sm ghost" onclick="checkIn('+i+')">Check in</button>')+'</div>';}).join('')+'</div></div>';
+ if(S.completed){
+  h+='<div class="card" style="text-align:center"><b style="font-size:17px">Rate your pool</b>'
+   +'<div class="stars">'+[1,2,3,4,5].map(function(n){
+      return '<button class="'+(n<=S.rating?'on':'')+'" aria-label="'+n+' stars" onclick="rate('+n+')">★</button>';}).join('')+'</div>'
+   +(S.rating?'<p class="sub">Thanks for rating '+S.rating+'★ — +50 Miles added</p>':'<p class="sub">Tap a star</p>')
+   +'<button class="btn" style="margin-top:8px" onclick="goTab(\'trips\')">View in Trips</button>'
+   +'<button class="btn ghost" style="margin-top:10px" onclick="goTab(\'find\')">Pool another ride</button></div>';
+ }else{
+  h+='<button class="btn blue" onclick="advanceRide()">'
+   +['Confirm cab booking (demo)','Assign driver (demo)','Start trip (demo)','Mark complete (demo)'][Math.min(S.rideStep,3)]+'</button>'
+   +'<button class="btn ghost" style="margin-top:11px;color:#D64545" onclick="confirmLeave()">Leave pool</button>';
+ }
+ return h;
+}
+function sharePass(){
+ var p=S.pool||poolsFor()[0],c=corridor();
+ var txt='FlightPool '+p.id+': BOM → '+c.name+', meet at '+p.meet+', fare ₹'+p.fare+' (demo)';
+ if(navigator.share){navigator.share({title:'FlightPool ride pass',text:txt}).catch(function(){});}
+ else copyText(txt,'Ride pass copied — share it anywhere ✓');
+}
+function checkIn(i){S.checkedIn[i]=true;render();toast('Checked in at the meet point ✓');}
+function advanceRide(){
+ var p=S.pool||poolsFor()[0],c=corridor();
+ if(S.rideStep<3){S.rideStep++;render();
+  toast(['Cab booked 🚕','Driver assigned — Ramesh, Ertiga','Trip started — enjoy the ride'][S.rideStep-1]);return;}
+ S.rideStep=4;S.completed=true;S.miles+=100;
+ S.trips.unshift({route:'BOM '+(S.flight?S.flight.term:'T2')+' → '+c.name+' · '+S.drop,date:'Today',fare:p.fare,saved:c.solo-p.fare,flight:S.flight?S.flight.no:'6E-204'});
+ render();toast('🏁 Complete! You saved ₹'+(c.solo-p.fare)+' + earned 100 Miles');
+}
+function rate(n){if(!S.rating)S.miles+=50;S.rating=n;render();toast('Rated '+n+'★ — thanks!');}
+function confirmLeave(){
+ openSheet('<h2 class="title" style="font-size:23px">Leave this pool?</h2>'
+  +'<p class="sub">Your spot opens for another co-passenger. No charge in this demo, and your guaranteed fare is released.</p>'
+  +'<div style="display:grid;gap:10px;margin-top:18px"><button class="btn" style="background:#D64545;box-shadow:none" onclick="leavePool()">Yes, leave pool</button>'
+  +'<button class="btn ghost" onclick="closeSheet()">Stay in pool</button></div>');
+}
+function leavePool(){closeSheet();S.pool=null;S.screen='pools';render();toast('You left the pool');}
+/* ---------- rewards / trips / about / profile ---------- */
+function scrRewards(){
+ var tier=S.miles>=2000?'Gold':S.miles>=1000?'Silver':'Bronze';
+ var next=S.miles>=2000?3000:S.miles>=1000?2000:1000;
+ var pct=Math.min(100,Math.round(S.miles/next*100));
+ var h=header(false);
+ h+='<div class="eyebrow">'+t('rewards')+'</div><h2 class="title">FlightPool Miles</h2>';
+ h+='<div class="card" style="background:linear-gradient(135deg,#102A43,#1E88E5);color:#fff;border:none">'
+  +'<div class="row between"><span style="font-weight:900;letter-spacing:.12em;font-size:12px">MILES BALANCE</span><span class="badge b-amber">★ '+tier.toUpperCase()+'</span></div>'
+  +'<div style="font-size:46px;font-weight:900;margin:8px 0 2px">'+S.miles.toLocaleString('en-IN')+'</div>'
+  +'<div style="opacity:.85;font-weight:700;font-size:14px">'+(next-S.miles).toLocaleString('en-IN')+' Miles to '+(tier==='Silver'?'Gold':tier==='Bronze'?'Silver':'Platinum')+'</div>'
+  +'<div class="bar" style="background:rgba(255,255,255,.25);margin-top:14px"><i style="width:'+pct+'%;background:linear-gradient(90deg,#FF7A1A,#F5A623)"></i></div></div>';
+ h+='<div class="card"><b style="font-size:16.5px">Earn Miles</b>'
+  +[['🚕','Complete a pooled ride','+100'],['🎮','Gate Trivia correct answer','+25'],['⭐','Rate your pool','+50'],['👥','Refer a friend who rides','+250']]
+   .map(function(r){return '<div class="menu-row"><span class="ic">'+r[0]+'</span><span class="grow">'+r[1]+'</span><b class="price">'+r[2]+'</b></div>';}).join('')+'</div>';
+ var cat=[['₹50 off next pool',500,'🎟️'],['Free service fee (₹40)',400,'🧾'],['Priority matching',800,'⚡'],['Airport coffee voucher',650,'☕']];
+ h+='<div class="card"><b style="font-size:16.5px">Redeem</b>'
+  +cat.map(function(r,i){
+    var done=S.redeemed.indexOf(i)>-1;
+    return '<div class="menu-row"><span class="ic">'+r[2]+'</span><span class="grow">'+r[0]
+     +'<div class="sub" style="font-size:12.5px">'+r[1]+' Miles</div></span>'
+     +(done?'<span class="badge b-green">✓ Redeemed</span>'
+       :'<button class="btn sm '+(S.miles>=r[1]?'':'ghost')+'" onclick="redeem('+i+','+r[1]+')">Redeem</button>')+'</div>';}).join('')+'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">Refer &amp; earn</b>'
+  +'<p class="sub" style="margin:6px 0 13px">Friends get ₹50 off their first pool; you get 250 Miles.</p>'
+  +'<div class="row"><div class="grow" style="background:var(--pale);border-radius:15px;padding:14px;text-align:center;font-weight:900;letter-spacing:.12em">'+S.referral+'</div>'
+  +'<button class="btn sm blue" style="min-height:50px" onclick="copyText(\''+S.referral+'\',\'Referral code copied ✓\')">Copy</button>'
+  +'<button class="btn sm" style="min-height:50px" onclick="shareReferral()">Share</button></div></div>';
+ h+='<div class="card"><b style="font-size:16.5px">Badges</b><div class="chips" style="margin-top:12px">'
+  +['🌱 First pool','🔥 3-ride streak','👩 Safe rider','🧠 Trivia pro','🌍 CO₂ saver','⭐ 5-star passenger']
+   .map(function(b){return '<span class="chip" style="cursor:default">'+b+'</span>';}).join('')+'</div></div>';
+ var board=[['Priya S.',4820],['Rahul M.',3910],['You',S.miles],['Ananya K.',980],['Vikram N.',760]]
+  .sort(function(a,b){return b[1]-a[1];});
+ h+='<div class="card"><b style="font-size:16.5px">🏆 BOM leaderboard</b>'
+  +board.map(function(r,i){return '<div class="menu-row"><b style="width:30px;color:'+(i===0?'var(--amber)':'var(--muted)')+'">#'+(i+1)+'</b>'
+    +avatar(r[0]==='You'?(S.name||'You'):r[0],r[0]==='You'?'#FF7A1A':'#1E88E5',1)
+    +'<span class="grow">'+(r[0]==='You'?'You':r[0])+'</span><b>'+r[1].toLocaleString('en-IN')+' mi</b></div>';}).join('')+'</div>';
+ return h;
+}
+function redeem(i,cost){
+ if(S.miles<cost){toast('Need '+(cost-S.miles)+' more Miles for this reward');return;}
+ S.miles-=cost;S.redeemed.push(i);render();toast('Redeemed ✓ Applied to your next pool (demo)');
+}
+function shareReferral(){
+ var txt='Pool your Mumbai airport cab with FlightPool — use my code '+S.referral+' for ₹50 off (demo)';
+ if(navigator.share)navigator.share({title:'FlightPool',text:txt}).catch(function(){});
+ else copyText(txt,'Referral invite copied ✓');
+}
+function scrTrips(){
+ var saved=S.trips.reduce(function(a,x){return a+x.saved;},0);
+ var h=header(false);
+ h+='<div class="eyebrow">'+t('trips')+'</div><h2 class="title">Your trips</h2>';
+ if(S.pool&&!S.completed&&S.screen!=='pass'){
+  var c=corridor();
+  h+='<div class="card" style="border-color:var(--orange);border-width:2px"><span class="badge b-orange">● ACTIVE POOL</span>'
+   +'<div style="font-weight:900;font-size:17px;margin-top:9px">BOM → '+c.name+' · '+esc(S.drop)+'</div>'
+   +'<div class="sub">Pool '+S.pool.id+' · meet at '+S.pool.meet+'</div>'
+   +'<button class="btn" style="margin-top:14px" onclick="go(\'pass\')">Open ride pass</button></div>';
+ }
+ h+='<div class="grid2">'
+  +'<div class="card flat" style="text-align:center"><div class="stat-num">'+S.trips.length+'</div><div class="sub">pooled trips</div></div>'
+  +'<div class="card flat" style="text-align:center"><div class="stat-num" style="color:var(--green)">₹'+saved.toLocaleString('en-IN')+'</div><div class="sub">total saved</div></div>'
+  +'<div class="card flat" style="text-align:center"><div class="stat-num" style="color:var(--blue)">'+(S.trips.length*4.2).toFixed(1)+' kg</div><div class="sub">CO₂ avoided</div></div>'
+  +'<div class="card flat" style="text-align:center"><div class="stat-num" style="color:var(--orange)">'+S.miles.toLocaleString('en-IN')+'</div><div class="sub">Miles balance</div></div></div>';
+ if(!S.trips.length){
+  h+='<div class="card" style="text-align:center;padding:34px 20px"><div style="font-size:46px">🧳</div>'
+   +'<b style="font-size:18px">No trips yet</b><p class="sub">Your pooled rides and savings will show up here.</p>'
+   +'<button class="btn" onclick="goTab(\'find\')">Find your first pool</button></div>';
+ }else{
+  h+='<div class="card"><b style="font-size:16.5px">Past &amp; recent</b>'
+   +S.trips.map(function(x){return '<div class="menu-row"><span class="ic">🚕</span>'
+     +'<span class="grow">'+esc(x.route)+'<div class="sub" style="font-size:12.5px">'+x.date+' · '+x.flight+'</div></span>'
+     +'<span style="text-align:right"><b>₹'+x.fare+'</b><div class="badge b-green">saved ₹'+x.saved+'</div></span></div>';}).join('')+'</div>';
+ }
+ return h;
+}
+function scrAbout(){
+ var h=header(false);
+ h+='<div class="eyebrow">'+t('about')+'</div><h2 class="title">'+t('how')+'</h2>'
+  +'<p class="sub" style="margin:0 0 16px">Built for Mumbai Airport (BOM) by <b style="color:var(--ink)">Rohith Yadav Nambaru</b>.</p>';
+ h+='<div class="card">'
+  +[['✈','1 · Enter your flight','We find verified co-passengers landing within ±75 minutes of you at T1/T2.'],
+    ['📍','2 · Pick a corridor','Thane, Powai, Bandra, Mulund, Navi Mumbai or Andheri — with a landmark drop point.'],
+    ['👥','3 · Join or start a pool','Up to 4 riders share one cab from a marked FlightPool bay.'],
+    ['🎫','4 · Ride & save','Show your ride pass, meet your pool, pay the guaranteed fare.']]
+   .map(function(r){return '<div class="menu-row"><span class="ic">'+r[0]+'</span><span class="grow"><b>'+r[1]+'</b>'
+     +'<div class="sub" style="font-size:13.5px">'+r[2]+'</div></span></div>';}).join('')+'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">💸 How fares work</b>'
+  +'<p class="sub" style="margin:8px 0 0">Meter fare for the corridor + a flat ₹40 service fee, split between riders. '
+  +'Matching window is ±75 minutes around your landing. Your per-person fare is <b style="color:var(--ink)">guaranteed before you join — no surge</b>, '
+  +'even if traffic builds. Waiting a little longer can lower your fare further.</p></div>';
+ h+='<div class="card"><b style="font-size:16.5px">🛡️ Safety first</b>'
+  +'<p class="sub" style="margin:8px 0 13px">Boarding-pass verification for every rider, women-only pool option, '
+  +'marked meet points inside the terminal, and a Safety Shield with live-trip sharing and 112.</p>'
+  +'<button class="btn green" onclick="openSafety()">Open Safety Shield</button></div>';
+ var faqs=[
+  ['What if my flight is delayed?','Your pool window shifts with your flight — matching uses actual landing time within ±75 minutes, and your guaranteed fare does not change.'],
+  ['Where do we meet?','At the marked FlightPool bay: T2 Arrivals Bay P4 or T1 Arrivals Bay A2. Your ride pass shows the exact point.'],
+  ['How do I pay?','In the full product, by UPI/card at ride end. This demo uses a mock payment — nothing is charged.'],
+  ['Can I choose women-only?','Yes — toggle it in the corridor step or when starting a pool. Only verified women co-passengers can join.'],
+  ['What if no pool forms?','You can start your own pool, widen your wait, or take a solo cab at the standard fare — you never pay the pool fare without a pool.']
+ ];
+ h+='<div class="card"><b style="font-size:16.5px">Frequently asked</b>'
+  +faqs.map(function(f){return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>';}).join('')+'</div>';
+ h+='<div class="card flat" style="background:var(--pale);border-color:transparent"><b>Honest demo note</b>'
+  +'<p class="sub" style="margin:7px 0 0">This is a working demo with sample flights, pools, driver and payments. '
+  +'No real bookings, SMS or charges happen, and your entries stay in this session only.</p></div>';
+ return h;
+}
+function scrProfile(){
+ var h=header(true);
+ h+='<div style="text-align:center;margin-bottom:16px">'+avatar(S.name||'Traveller','#FF7A1A')
+  +'<div style="font-size:22px;font-weight:900;margin-top:9px">'+esc(S.name||'Traveller')+'</div>'
+  +'<div class="sub">'+(S.mobile?'+91 '+esc(S.mobile):'Add your mobile below')+' · '+S.miles.toLocaleString('en-IN')+' Miles</div></div>';
+ h+='<div class="card"><b style="font-size:16.5px">'+t('profile')+'</b>'
+  +'<label class="f" for="pfName">Name</label><input type="text" id="pfName" value="'+esc(S.name)+'" oninput="S.name=this.value">'
+  +'<label class="f" for="pfMobile">Mobile</label><input type="tel" id="pfMobile" maxlength="10" value="'+esc(S.mobile)+'" oninput="S.mobile=this.value.replace(/[^0-9]/g,\'\')">'
+  +'<label class="f">Gender (gates women-only pools)</label><div class="chips">'
+  +[['female','👩 Female'],['male','👨 Male'],['other','🧑 Other / prefer not to say']].map(function(g){
+     return '<button class="chip'+(S.gender===g[0]?' on':'')+'" onclick="setGender(\''+g[0]+'\')">'+g[1]+'</button>';}).join('')+'</div>'
+  +'<label class="f" for="pfHome">Home corridor</label><select id="pfHome" onchange="S.homeCorridor=this.value;toast(\'Home corridor saved\')">'
+  +CORRIDORS.map(function(c){return '<option value="'+c.id+'" '+(S.homeCorridor===c.id?'selected':'')+'>'+c.name+' · ₹'+c.fare+'</option>';}).join('')+'</select>'
+  +'<label class="f" for="pfEmergency">Emergency contact</label>'
+  +'<input type="tel" id="pfEmergency" placeholder="Family member\'s mobile" value="'+esc(S.emergency)+'" oninput="S.emergency=this.value">'
+  +'<button class="btn blue" style="margin-top:18px" onclick="toast(\'Profile saved for this demo session ✓\');render()">Save profile</button></div>';
+ h+='<div class="card"><b style="font-size:16.5px">Notifications</b>'
+  +[['pools','Pool matches & driver updates'],['safety','Safety check-ins'],['offers','Offers & Miles updates']]
+   .map(function(n){return '<div class="row between" style="padding:13px 0;border-bottom:1px solid var(--border)">'
+     +'<span style="font-weight:800">'+n[1]+'</span>'
+     +'<button class="switch'+(S.notif[n[0]]?' on':'')+'" role="switch" aria-checked="'+S.notif[n[0]]+'" aria-label="'+n[1]+'" onclick="S.notif.'+n[0]+'=!S.notif.'+n[0]+';render()"></button></div>';}).join('')
+  +'</div>';
+ h+='<div class="card"><label class="f" style="margin-top:0">Theme</label><div class="seg">'
+  +[['light','☀️ Light'],['dark','🌙 Dark'],['amoled','⬛ AMOLED']].map(function(th){
+     return '<button class="'+(S.theme===th[0]?'on':'')+'" onclick="setTheme(\''+th[0]+'\')">'+th[1]+'</button>';}).join('')+'</div>'
+  +'<label class="f">Language</label><div class="seg">'
+  +[['en','EN'],['hi','हिन्दी'],['mr','मराठी']].map(function(l){
+     return '<button class="'+(S.lang===l[0]?'on':'')+'" onclick="S.lang=\''+l[0]+'\';render();toast(\'Language updated\')">'+l[1]+'</button>';}).join('')+'</div></div>';
+ h+='<button class="btn ghost" style="color:#D64545" onclick="confirmReset()">Reset demo data</button>'
+  +'<p class="sub" style="text-align:center;margin-top:14px;font-size:13px">FlightPool demo · by Rohith Yadav Nambaru</p>';
+ return h;
+}
+function setGender(g){S.gender=g;if(g==='male')S.womenOnly=false;render();
+ toast(g==='female'?'Women-only pools unlocked 👩':'Gender saved');}
+function setTheme(th){S.theme=th;document.documentElement.setAttribute('data-theme',th);render();
+ toast(th==='light'?'Sky light theme ☀️':th==='dark'?'Dark theme 🌙':'AMOLED theme ⬛');}
+function confirmReset(){
+ openSheet('<h2 class="title" style="font-size:23px">Reset demo data?</h2>'
+  +'<p class="sub">Name, trips, Miles and settings return to the starting demo state.</p>'
+  +'<div style="display:grid;gap:10px;margin-top:18px"><button class="btn" style="background:#D64545;box-shadow:none" onclick="resetDemo()">Yes, reset everything</button>'
+  +'<button class="btn ghost" onclick="closeSheet()">Keep my data</button></div>');
+}
+function resetDemo(){var lang=S.lang,theme=S.theme;S=freshState();S.lang=lang;S.theme=theme;S.screen='find';closeSheet();render();toast('Demo reset — fresh start 🌤️');}
+/* ---------- safety + sheets ---------- */
+function openSheet(html){$('overlay').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeSheet()"><div class="sheet" role="dialog" aria-modal="true">'+html+'</div></div>';}
+function closeSheet(){$('overlay').innerHTML='';}
+function openSafety(){
+ openSheet('<div class="row between"><div><div class="eyebrow">Safety Shield</div>'
+  +'<h2 class="title" style="font-size:25px;margin:2px 0 0">You\'re covered 🛡️</h2></div>'
+  +'<button class="icon-btn" aria-label="Close" onclick="closeSheet()">✕</button></div>'
+  +'<div style="display:grid;gap:10px;margin-top:18px">'
+  +'<button class="btn" style="background:#D64545;box-shadow:none" onclick="toast(\'Demo: 112 is not actually called from this page\')">🚨 Call 112 (demo — no real call)</button>'
+  +'<button class="btn blue" onclick="shareLiveTrip()">📍 Share live trip with family</button>'
+  +'<button class="btn" style="background:var(--pink);box-shadow:none" onclick="safetyWomen()">👩 Switch to women-only pool</button>'
+  +'<button class="btn ghost" onclick="toast(\'Report noted — our demo safety team would review it\');closeSheet()">⚠️ Report a concern</button></div>'
+  +'<div class="card flat" style="background:var(--greenbg);border-color:transparent;margin-top:16px"><b>Safety tips</b>'
+  +'<p class="sub" style="margin:7px 0 0">Meet only at the marked FlightPool bay inside the terminal. '
+  +'Check the pool code and car plate on your ride pass before boarding. Share your live trip with family.</p></div>');
+}
+function shareLiveTrip(){
+ var p=S.pool,c=corridor();
+ var txt='My FlightPool trip (demo): BOM → '+c.name+(p?', pool '+p.id+', meet '+p.meet:'')+'. Track me until I reach '+S.drop+'.';
+ copyText(txt,'Live-trip share text copied — send it to family ✓');
+}
+function safetyWomen(){
+ closeSheet();
+ if(S.gender==='male'){toast('Women-only pools are for women riders');return;}
+ S.womenOnly=true;S.screen='corridor';render();toast('Women-only pool on 👩');
+}
+/* ---------- router ---------- */
+var SCREENS={onboard:scrOnboard,find:scrFind,flights:scrFlights,boarding:scrBoarding,
+ corridor:scrCorridor,pools:scrPools,pooldetail:scrPoolDetail,startpool:scrStartPool,
+ identity:scrIdentity,dispatch:scrDispatch,pass:scrPass,rewards:scrRewards,
+ trips:scrTrips,about:scrAbout,profile:scrProfile};
+var BACK={flights:'find',boarding:'flights',corridor:'boarding',pools:'corridor',
+ pooldetail:'pools',startpool:'pools',identity:'pooldetail',profile:'find'};
+function go(screen){
+ if(screen==='flights'&&!loading){loading=true;S.screen=screen;render();
+  later(function(){loading=false;if(S.screen==='flights')render();},650);return;}
+ S.screen=screen;render();
+}
+function goBack(){go(BACK[S.screen]||'find');}
+function goTab(tab){S.tab=tab;S.screen=tab;render();}
+function renderTabs(){
+ var tabs=[['find','✈',t('find')],['rewards','★',t('rewards')],['trips','🧳',t('trips')],['about','ⓘ',t('about')]];
+ var active=['find','flights','boarding','corridor','pools','pooldetail','startpool','identity','dispatch','pass'].indexOf(S.screen)>-1?'find':S.screen;
+ $('tabbar').innerHTML=tabs.map(function(x){
+  return '<button class="'+(active===x[0]?'on':'')+'" onclick="goTab(\''+x[0]+'\')" aria-current="'+(active===x[0])+'">'
+   +'<span class="ic">'+x[1]+'</span>'+x[2]+'</button>';}).join('');
+ $('tabbar').style.display=S.screen==='onboard'?'none':'flex';
+}
+function render(){
+ var fn=SCREENS[S.screen]||scrFind;
+ $('screen').innerHTML=fn();
+ $('screen').scrollTop=0;
+ renderTabs();
+}
+/* live ticking counters (demo) */
+setInterval(function(){
+ if(S.screen==='flights'&&!loading){
+  FLIGHTS.forEach(function(f){
+   if(Math.random()<.45)f.looking=Math.max(3,f.looking+(Math.random()<.6?1:-1));
+   var el=document.querySelector('[data-looking="'+f.no+'"]');
+   if(el)el.textContent=f.looking;
+  });
+ }
+ if(S.screen==='find'&&Math.random()<.4){
+  S.poolsToday+=1;var e=$('poolsToday');if(e)e.textContent=S.poolsToday;
+ }
+},3200);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
+render();
+</script>
+</body>
+</html>
