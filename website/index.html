@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="FlightPool pools passengers landing on the same flight at Visakhapatnam (VTZ) and Hyderabad (HYD) airports into one cab, so you split the fare instead of paying for the whole car. All metro cities coming soon: Mumbai, Delhi, Bengaluru, Chennai, Kolkata, Pune and Ahmedabad. English and Telugu. 15-minute pool guarantee, pre-booking, return trips, book for parents, WhatsApp booking, offline mode and per-trip insurance. Investor pitch, unit economics, partnership signup, driver earnings guarantee, risk and compliance.">
+<meta name="description" content="FlightPool pools passengers landing on the same flight at Visakhapatnam (VTZ) and Hyderabad (HYD) airports into one cab, so you split the fare instead of paying for the whole car. All metro cities coming soon: Mumbai, Delhi, Bengaluru, Chennai, Kolkata, Pune and Ahmedabad. English and Telugu. 15-minute pool guarantee, pre-booking, return trips, book for parents, WhatsApp booking, offline mode and per-trip insurance. Investor pitch, Phase 0–4 launch roadmap, revenue scale model and calculator, unit economics, partnership signup, driver earnings guarantee, risk and compliance.">
 <link rel="icon" href="data:,">
 <title>FlightPool — Landing in Vizag or Hyderabad? Pool your cab, split the fare</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -453,6 +453,50 @@ footer .logo{color:#fff}
 .shark .q{color:var(--orange-d);font-weight:900}
 @media (max-width:980px){.trust-badges,.pitch-grid,.risk-grid{grid-template-columns:repeat(2,1fr)}.calc-grid,.partner-signup,.policy-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.trust-badges,.pitch-grid,.risk-grid{grid-template-columns:1fr}.calc-panel,.light-panel{padding:24px 20px}.unit-table th,.unit-table td{padding:12px 8px;font-size:.86rem}}
+
+/* ---------- roadmap phases / revenue scale ---------- */
+.phase-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.phase-card{grid-column:span 2;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:24px 21px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.phase-card.wide{grid-column:span 3}
+.phase-card.soon{background:#f2f9fe;border-style:dashed;box-shadow:none}
+.phase-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.phase-when{color:var(--muted);font-weight:900;font-size:.82rem}
+.phase-card h3{margin-top:14px;font-size:1.22rem}
+.phase-budget{font-size:1.55rem;font-weight:900;color:var(--orange-d);margin-top:5px}
+.phase-budget span{font-size:.86rem;color:var(--muted);font-weight:800}
+.phase-card ul{margin:13px 0 18px;padding-left:19px;color:var(--muted);font-weight:700;line-height:1.62;font-size:.93rem}
+.phase-target{margin-top:auto;padding-top:14px;border-top:1.5px dashed var(--line);font-weight:800;color:var(--navy);line-height:1.5;font-size:.94rem}
+.phase-target span{display:block;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.gate-strip{margin-top:18px;background:var(--orange-soft);border:1.5px solid #ffd9b8;border-radius:20px;padding:19px 22px;color:#7a5a3d;font-weight:700;line-height:1.62}
+.gate-strip b{color:var(--orange-d)}
+.rev-head{margin:52px 0 24px;max-width:780px}
+.rev-head h3{font-size:clamp(1.55rem,3vw,2.15rem)}
+.rev-head p{color:var(--muted);font-weight:600;line-height:1.62;margin:11px 0 0}
+.commission-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.commission-card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:21px;box-shadow:var(--shadow-sm)}
+.commission-card span{color:var(--muted);font-weight:900;font-size:.84rem;text-transform:uppercase;letter-spacing:.05em}
+.commission-card b{display:block;font-size:1.85rem;color:var(--navy);margin:7px 0 3px}
+.commission-card p{color:var(--muted);font-weight:700;line-height:1.52;margin:0;font-size:.92rem}
+.commission-card.highlight{background:var(--navy);border-color:var(--navy)}
+.commission-card.highlight span,.commission-card.highlight p{color:#a9c8e0}
+.commission-card.highlight b{color:#ffb37a}
+.rev-table-wrap{background:#fff;border:1.5px solid var(--line);border-radius:26px;box-shadow:var(--shadow-sm);overflow:hidden;margin-top:18px}
+.rev-table td.num,.rev-table th.num{text-align:right;white-space:nowrap}
+.rev-table td b{color:var(--navy)}
+.rev-table tr.milestone{background:var(--orange-soft)}
+.rev-table .rev{color:var(--orange-d);font-weight:900}
+.scale-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.scale-presets button{min-height:44px;padding:9px 15px;border-radius:999px;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-weight:900;font-size:.9rem}
+.scale-presets button[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
+.scale-toggle{margin-top:18px;width:100%;min-height:52px;border-radius:14px;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-weight:900;padding:11px 16px}
+.scale-toggle[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
+.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.market-card{background:var(--navy);color:#dceefb;border-radius:20px;padding:23px}
+.market-card b{display:block;font-size:1.75rem;color:#ffb37a;margin-bottom:7px}
+.market-card p{margin:0;font-weight:600;line-height:1.58;color:#a9c8e0;font-size:.95rem}
+@media (max-width:980px){.phase-card,.phase-card.wide{grid-column:span 3}.commission-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.market-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.phase-card,.phase-card.wide{grid-column:span 6}.commission-grid{grid-template-columns:1fr}.rev-table{table-layout:fixed}.rev-table th,.rev-table td{padding:12px 6px;font-size:.82rem;overflow-wrap:break-word}.rev-table td.num,.rev-table th.num{white-space:normal}.rev-table thead th{font-size:.66rem}.rev-table th:nth-child(1){width:34%}.rev-table th:nth-child(2){width:18%}.rev-table th:nth-child(3),.rev-table th:nth-child(4){width:24%}.phase-card{padding:22px 19px}}
 </style>
 </head>
 <body>
@@ -501,7 +545,7 @@ footer .logo{color:#fff}
       <a href="#safety">Safety &amp; insurance</a>
       <a href="#partners">Partners</a>
       <a href="#drive">Drive &amp; earn</a>
-      <a href="#roadmap">Roadmap</a>
+      <a href="#roadmap">Roadmap &amp; revenue scale</a>
       <a href="#investors">Investors &amp; Shark Tank Q&amp;A</a>
       <a href="#risks">Risk, safety policy &amp; compliance</a>
       <a href="#faq">FAQ</a>
@@ -1257,32 +1301,138 @@ footer .logo{color:#fff}
   </section>
 
 
-  <!-- ROADMAP -->
+  <!-- ROADMAP & REVENUE SCALE -->
   <section id="roadmap" style="padding-top:10px">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow" data-i18n="roadmapEyebrow">Expansion roadmap</span>
-        <h2 data-i18n="roadmapH2">Vizag to learn, Hyderabad to earn, metros next</h2>
-        <p class="lede">One corridor proven beats seven cities promised. We expand only when the numbers below say a city works — then every metro follows.</p>
+        <span class="eyebrow" data-i18n="roadmapEyebrow">Roadmap &amp; revenue scale</span>
+        <h2 data-i18n="roadmapH2">From validation to metros — phase by phase</h2>
+        <p class="lede">Vizag to learn, Hyderabad to earn, metros next. Every phase below has a budget, a job to do and a target that must be hit before the next phase spends serious money. These are plans and modelled targets — FlightPool is pre-launch, and no traction or revenue is claimed.</p>
       </div>
-      <div class="roadmap">
-        <article class="road-step reveal"><span class="pill pill-green">Now · Pilot</span>
-          <h3 style="margin-top:12px">Visakhapatnam (VTZ)</h3>
-          <p>Home turf, every corridor known. Prove the guarantee with real passengers and 20–30 fleet drivers.</p>
-          <ul><li>MVP Colony, Gajuwaka, Madhurawada, Rushikonda, Anakapalle</li><li>WhatsApp-first booking for parents &amp; elderly</li><li>Live pool board at arrivals</li></ul></article>
-        <article class="road-step reveal"><span class="pill pill-green">Next · Scale</span>
-          <h3 style="margin-top:12px">Hyderabad (HYD)</h3>
-          <p>The airport is far from the city, so pooling saves the most here — this is where the revenue is.</p>
-          <ul><li>Hitech City, Gachibowli, Secunderabad, Kukatpally &amp; more</li><li>Airport partnership &amp; corporate accounts</li><li>Peak flight-bank playbook: drivers pre-positioned</li></ul></article>
-        <article class="road-step soon reveal"><span class="pill pill-orange">Coming soon</span>
-          <h3 style="margin-top:12px">All metro cities</h3>
-          <p>Every metro, in demand order — not just Mumbai.</p>
-          <ul><li>Mumbai (BOM) · Delhi (DEL)</li><li>Bengaluru (BLR) · Chennai (MAA)</li><li>Kolkata (CCU) · Pune (PNQ) · Ahmedabad (AMD)</li></ul></article>
-        <article class="road-step soon reveal"><span class="pill pill-orange">Then</span>
-          <h3 style="margin-top:12px">Beyond the metros</h3>
-          <p>More airports, more of the journey, same guarantee.</p>
-          <ul><li>Tier-2 airports across India</li><li>EV-first fleets on short corridors</li><li>Arrival-demand insights for airlines &amp; airports</li></ul></article>
+
+      <div class="phase-grid">
+        <article class="phase-card reveal">
+          <div class="phase-top"><span class="pill pill-blue">Phase 0 · Validate</span><span class="phase-when">Month 0–1</span></div>
+          <h3>Prove people will pool</h3>
+          <div class="phase-budget">₹20–50k <span>budget</span></div>
+          <ul>
+            <li>Trademark search + filing for FlightPool; company &amp; GST setup</li>
+            <li>Talk to 50 passengers at VTZ/HYD arrivals and 20 drivers</li>
+            <li>Airport authority meeting request — test interest in a formal LOI</li>
+          </ul>
+          <div class="phase-target"><span>Gate to Phase 1</span>Passengers say yes, drivers say yes, airport will talk</div>
+        </article>
+
+        <article class="phase-card reveal">
+          <div class="phase-top"><span class="pill pill-green">Phase 1 · Pilot Vizag</span><span class="phase-when">Months 1–3</span></div>
+          <h3>Real pools in Vizag (VTZ)</h3>
+          <div class="phase-budget">₹1–2 lakh <span>budget</span></div>
+          <ul>
+            <li>Real backend: matching, OTP, UPI payments via Razorpay, flight-data API</li>
+            <li>20–30 fleet drivers on 2–3 corridors: MVP Colony, Madhurawada, Rushikonda / GITAM</li>
+            <li>Travel-agent QR partnerships; WhatsApp-first booking for parents</li>
+          </ul>
+          <div class="phase-target"><span>Target</span>50 pools/day · 80% match rate</div>
+        </article>
+
+        <article class="phase-card reveal">
+          <div class="phase-top"><span class="pill pill-green">Phase 2 · Hyderabad</span><span class="phase-when">Months 3–6</span></div>
+          <h3>Hyderabad (HYD) — where the money is</h3>
+          <div class="phase-budget">₹5–10 lakh <span>budget</span></div>
+          <ul>
+            <li>Airport pickup permission formalised; 100+ drivers onboarded</li>
+            <li>HITEC City &amp; Gachibowli corridors first; corporate accounts</li>
+            <li>Per-trip insurance live; peak flight-bank driver positioning</li>
+          </ul>
+          <div class="phase-target"><span>Target</span>300–400 pools/day combined = break-even</div>
+        </article>
+
+        <article class="phase-card wide soon reveal">
+          <div class="phase-top"><span class="pill pill-orange">Phase 3 · Scale</span><span class="phase-when">Months 6–12</span></div>
+          <h3>Own VTZ + HYD completely</h3>
+          <div class="phase-budget">₹50L–1cr <span>seed, if needed</span></div>
+          <ul>
+            <li>All corridors in both cities; pre-booking through OTAs &amp; airlines</li>
+            <li>Return trips (home → airport) and Priority Pool at scale</li>
+            <li>Driver earnings guarantee, referral loop and corporate contracts</li>
+          </ul>
+          <div class="phase-target"><span>Target</span>1,000 pools/day across Vizag + Hyderabad</div>
+        </article>
+
+        <article class="phase-card wide soon reveal">
+          <div class="phase-top"><span class="pill pill-orange">Phase 4 · Metros</span><span class="phase-when">Year 2+</span></div>
+          <h3>One airport at a time, same playbook</h3>
+          <div class="phase-budget">Metro by metro <span>funded by scale</span></div>
+          <ul>
+            <li>Bengaluru, Chennai, Mumbai, Delhi — then Kolkata, Pune, Ahmedabad</li>
+            <li>Each city: airport permission first, driver supply second, demand third</li>
+            <li>EV-first fleets on short corridors; arrival-demand insights for partners</li>
+          </ul>
+          <div class="phase-target"><span>Modelled scale</span>5,000 pools/day across 6 metros → 15,000 at 10 mature airports</div>
+        </article>
       </div>
+
+      <div class="gate-strip reveal"><b>The honest catch:</b> revenue only comes after airport permission + driver supply. The app is ready; those two are the real roadmap. No pickup rights, no launch in that city — each phase above is gated on the one before it.</div>
+
+      <div class="rev-head reveal">
+        <span class="eyebrow">Revenue model · 15% commission</span>
+        <h3>How big can FlightPool scale, in revenue?</h3>
+        <p>Drivers keep 85% of every pool. FlightPool's 15% commission is deliberately low to win drivers from city-ride platforms. Hyderabad's long airport distance makes its pools worth roughly double Vizag's — which is why Vizag is the pilot and Hyderabad is the revenue engine.</p>
+      </div>
+
+      <div class="commission-grid reveal" aria-label="Commission per pool">
+        <article class="commission-card"><span>Vizag pool</span><b>₹108</b><p>commission on ~₹720 pool value (3 × ₹240)</p></article>
+        <article class="commission-card"><span>Hyderabad pool</span><b>₹234</b><p>commission on ~₹1,560 pool value (3 × ₹520)</p></article>
+        <article class="commission-card highlight"><span>Blended</span><b>~₹170</b><p>commission per pool across both cities — the number the table below uses</p></article>
+        <article class="commission-card"><span>Extras on top</span><b>+20–30%</b><p>convenience fee, Priority Pool, corporate, ads &amp; data insights</p></article>
+      </div>
+
+      <div class="rev-table-wrap reveal">
+        <table class="rev-table">
+          <thead><tr><th scope="col">Scale (modelled)</th><th scope="col" class="num">Pools / day</th><th scope="col" class="num">Revenue / month</th><th scope="col" class="num">Revenue / year</th></tr></thead>
+          <tbody>
+            <tr><td><b>Pilot</b> — Vizag</td><td class="num">50</td><td class="num rev">₹2.5 lakh</td><td class="num">₹30 lakh</td></tr>
+            <tr class="milestone"><td><b>Break-even</b> — VTZ + HYD</td><td class="num">400</td><td class="num rev">₹20 lakh</td><td class="num">₹2.4 crore</td></tr>
+            <tr><td><b>VTZ + HYD mature</b></td><td class="num">1,000</td><td class="num rev">₹51 lakh</td><td class="num">₹6.1 crore</td></tr>
+            <tr><td><b>6 metros</b></td><td class="num">5,000</td><td class="num rev">₹2.55 crore</td><td class="num">₹30 crore</td></tr>
+            <tr class="milestone"><td><b>10 airports, mature</b></td><td class="num">15,000</td><td class="num rev">₹7.6 crore</td><td class="num">₹91 crore</td></tr>
+          </tbody>
+        </table>
+        <div class="price-foot">Model, not a forecast: ~₹170 blended commission per pool, 30-day month, rounded — before the +20–30% extras, and before support, insurance, payment and operating costs. No pools, revenue or airport agreement exist yet; the first proof points are an airport LOI and 1,000 paid pools.</div>
+      </div>
+
+      <div class="calc-panel reveal" id="scale-calculator">
+        <div class="calc-grid">
+          <div>
+            <span class="eyebrow" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#ffd9b8">Scale calculator</span>
+            <h3>Drag the pools. See the revenue.</h3>
+            <p>At ~₹170 blended commission per pool. Jump to a milestone or drag anywhere between a 50-pool pilot and 15,000 pools a day.</p>
+            <label for="scalePools">Pools per day · <span class="range-val" id="scalePoolsVal">400</span></label>
+            <input type="range" id="scalePools" min="0" max="1000" value="365" step="1" aria-describedby="scaleStage">
+            <div class="scale-presets" role="group" aria-label="Scale milestones">
+              <button type="button" data-pools="50" aria-pressed="false">50 · Pilot</button>
+              <button type="button" data-pools="400" aria-pressed="true">400 · Break-even</button>
+              <button type="button" data-pools="1000" aria-pressed="false">1,000 · VTZ+HYD</button>
+              <button type="button" data-pools="5000" aria-pressed="false">5,000 · 6 metros</button>
+              <button type="button" data-pools="15000" aria-pressed="false">15,000 · 10 airports</button>
+            </div>
+            <button type="button" class="scale-toggle" id="scaleExtras" aria-pressed="false">Add extras (+25% midpoint): convenience fee, Priority, corporate, ads, data</button>
+            <p id="scaleStage" aria-live="polite" style="margin-top:14px">Break-even scale across Vizag + Hyderabad.</p>
+          </div>
+          <div class="calc-out" aria-live="polite">
+            <div class="out-card hero-out"><span>Commission revenue per month</span><b id="scaleMonth">₹20,40,000</b><small id="scaleMonthNote">400 pools/day × ₹170 × 30 days</small></div>
+            <div class="out-card"><span>Commission revenue per year</span><b id="scaleYear">₹2.45 crore</b><small>Before extras, costs and tax — a model, not a promise</small></div>
+            <div class="out-card"><span>Pool value moved per year (GMV)</span><b id="scaleGmv">₹16.3 crore</b><small>Mostly paid to local drivers, who keep 85%</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="market-grid reveal" aria-label="Market context">
+        <article class="market-card"><b>~40 crore</b><p>air passengers a year in India and growing (planning context). Every landing flight is fresh pooling demand, on fixed corridors, every day.</p></article>
+        <article class="market-card"><b>1–2%</b><p>of airport cab trips in the top 10 airports is enough for roughly ₹50–100 crore in annual revenue in this model — a company worth several hundred crore, or a natural acquisition target.</p></article>
+        <article class="market-card"><b>Build or be bought</b><p>Mobility platforms, OTAs, airlines and airport operators all have reasons to own airport pooling. The strategy is identical either way: own two airports deeply first. <a href="#investors" style="color:#ffb37a;font-weight:900">Investor case →</a></p></article>
+      </div>
+
       <div class="metrics reveal" aria-label="Numbers we hold ourselves to">
         <span><b>Pool formation</b> within 15 min</span>
         <span><b>Wait p90</b> under 15 min</span>
@@ -1347,15 +1497,15 @@ footer .logo{color:#fff}
             <p>Blended commission per pool: Vizag ₹108, Hyderabad ₹234. Break-even target ≈ 400 pools/day across both cities.</p>
             <label for="invPools">Pools per day · <span class="range-val" id="invPoolsVal">400</span></label>
             <input type="range" id="invPools" min="50" max="2000" value="400" step="25">
-            <label for="invMix">Share of pools in Hyderabad · <span class="range-val" id="invMixVal">60%</span></label>
-            <input type="range" id="invMix" min="0" max="100" value="60" step="5">
+            <label for="invMix">Share of pools in Hyderabad · <span class="range-val" id="invMixVal">50%</span></label>
+            <input type="range" id="invMix" min="0" max="100" value="50" step="5">
             <div class="meter" aria-hidden="true"><i id="invMeter" style="width:100%"></i></div>
             <p id="invVerdict" aria-live="polite" style="margin-top:12px">At break-even.</p>
           </div>
           <div class="calc-out" aria-live="polite">
-            <div class="out-card hero-out"><span>Commission revenue per month</span><b id="invMonth">₹22,03,200</b><small id="invYear">₹2.68 cr a year, before convenience fees &amp; Plus</small></div>
-            <div class="out-card"><span>Commission per day</span><b id="invDay">₹73,440</b><small id="invPerPool">₹184 blended commission per pool</small></div>
-            <div class="out-card"><span>Pool value moved per year (GMV)</span><b id="invGmv">₹17.9 cr</b><small>Money flowing to local drivers, mostly</small></div>
+            <div class="out-card hero-out"><span>Commission revenue per month</span><b id="invMonth">₹20,52,000</b><small id="invYear">₹2.50 cr a year, before convenience fees &amp; Plus</small></div>
+            <div class="out-card"><span>Commission per day</span><b id="invDay">₹68,400</b><small id="invPerPool">₹171 blended commission per pool</small></div>
+            <div class="out-card"><span>Pool value moved per year (GMV)</span><b id="invGmv">₹16.6 cr</b><small>Money flowing to local drivers, mostly</small></div>
           </div>
         </div>
       </div>
@@ -1388,7 +1538,7 @@ footer .logo{color:#fff}
             <li style="display:flex;gap:10px;font-weight:700;line-height:1.5"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Airport partnership:</b> formal VTZ/HYD proposals with revenue share — no launch without pickup rights</span></li>
             <li style="display:flex;gap:10px;font-weight:700;line-height:1.5"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Supply first:</b> earnings guarantee for the first 100 drivers per city, queue and training</span></li>
             <li style="display:flex;gap:10px;font-weight:700;line-height:1.5"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Trust stack:</b> per-trip insurance, safety desk in Telugu, trademark + domain filing</span></li>
-            <li style="display:flex;gap:10px;font-weight:700;line-height:1.5"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Then scale:</b> Vizag pilot 30 days → Hyderabad revenue → all metros in demand order. <a href="#roadmap">Full roadmap →</a></span></li>
+            <li style="display:flex;gap:10px;font-weight:700;line-height:1.5"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Then scale:</b> Phase 0 validate → Vizag pilot → Hyderabad break-even → 1,000 pools/day → metros. <a href="#roadmap">Full roadmap &amp; revenue scale →</a></span></li>
           </ul>
           <p style="margin-top:16px">Investor conversations: <a href="mailto:invest@flightpool.in">invest@flightpool.in</a></p>
         </div>
@@ -1404,7 +1554,7 @@ footer .logo{color:#fff}
           <details><summary>“Unit economics batao. Vizag commission is ~₹108 a pool — bachta kya hai?”<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div class="a"><span class="q">Founder:</span> Correct — Vizag is the pilot, Hyderabad is the money: ₹520 × 3 = ₹1,560 a pool, ₹234 commission at 15%. Break-even is ~400 pools/day blended, modelled above with the sliders. Convenience fee, Priority Pool, Plus subscriptions and corporate contracts are margin on top, not the base case.</div></details>
           <details><summary>“Airport permission hai? Without it you're a WhatsApp group with an app.”<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="a"><span class="q">Founder:</span> Agreed, and it's Phase 1: a formal proposal to VTZ/HYD airport authorities with revenue share, dedicated bays and congestion reporting. No pickup rights, no launch — that discipline is exactly what makes the asset valuable later.</div></details>
+            <div class="a"><span class="q">Founder:</span> Agreed — Phase 0 opens the conversation, then a formal proposal to VTZ/HYD airport authorities with revenue share, dedicated bays and congestion reporting. No pickup rights, no launch — that discipline is exactly what makes the asset valuable later.</div></details>
           <details><summary>“1 am, a woman alone, strangers in a cab, unknown brand. Why trust you over Uber?”<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div class="a"><span class="q">Founder:</span> Because her co-passengers are PNR-verified from her own flight, women-only pools are enforced with verified accounts, every trip carries insurance, live-share and SOS with a sub-minute response target, and the driver is KYC-checked with a visible rating. Safer than a random airport taxi — and designed for exactly that 1 am moment.</div></details>
           <details><summary>The sharks' verdict<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -1637,7 +1787,7 @@ footer .logo{color:#fff}
           <li><a href="#ecosystem">Our products</a></li>
           <li><a href="#partners">Partners</a></li>
           <li><a href="#drive">Drive &amp; earn</a></li>
-          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#roadmap">Roadmap &amp; revenue</a></li>
           <li><a href="#investors">Investors</a></li>
           <li><a href="#risks">Risk &amp; compliance</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -1992,8 +2142,8 @@ footer .logo{color:#fff}
     featuresH2: "ఎయిర్‌పోర్ట్ క్యాబ్ కంటే ఎక్కువ — మొత్తం ప్రయాణం",
     partnersEyebrow: "భాగస్వామ్యాలు",
     partnersH2: "ఎయిర్‌పోర్టులు, ఎయిర్‌లైన్లు, హోటళ్లు & ఫ్లీట్లతో కలిసి",
-    roadmapEyebrow: "విస్తరణ ప్రణాళిక",
-    roadmapH2: "నేర్చుకోవడానికి వైజాగ్, సంపాదించడానికి హైదరాబాద్, తర్వాత మెట్రోలు",
+    roadmapEyebrow: "రోడ్‌మ్యాప్ & ఆదాయ స్థాయి",
+    roadmapH2: "ధృవీకరణ నుండి మెట్రోల వరకు — దశలవారీగా",
     navInvestors: "పెట్టుబడిదారులు", navRisks: "ప్రమాదం & నియమాలు",
     investorsEyebrow: "పెట్టుబడిదారుల కోసం",
     investorsH2: "పిచ్, సంఖ్యలు, మరియు కఠినమైన ప్రశ్నలు",
@@ -2136,6 +2286,59 @@ footer .logo{color:#fff}
   $("#invPools").addEventListener("input", invCalc);
   $("#invMix").addEventListener("input", invCalc);
   invCalc();
+
+  /* roadmap scale calculator: log slider 50 -> 15,000 pools/day at ~₹170 blended */
+  var scaleExact = 400;
+  var scaleExtrasOn = false;
+  function scaleMoney(n){
+    if (n >= 10000000) return "₹" + (n / 10000000).toFixed(2).replace(/\.?0+$/, "") + " crore";
+    if (n >= 100000) return "₹" + (n / 100000).toFixed(1).replace(/\.0$/, "") + " lakh";
+    return inr(n);
+  }
+  function scaleStageText(pools){
+    if (pools < 200) return "Pilot scale — proving the guarantee in Vizag.";
+    if (pools < 400) return "Approaching break-even — Hyderabad volume closes the gap.";
+    if (pools < 1000) return "Break-even scale across Vizag + Hyderabad.";
+    if (pools < 5000) return "VTZ + HYD mature — surplus funds metro expansion.";
+    if (pools < 15000) return "Multi-metro scale — the same corridor playbook, city by city.";
+    return "10 mature airports — the top of the modelled range.";
+  }
+  function scaleCalc(){
+    var pools = scaleExact;
+    var mult = scaleExtrasOn ? 1.25 : 1;
+    var month = pools * 170 * 30 * mult;
+    var year = month * 12; /* 12 x 30-day months, matching the table above */
+    $("#scalePoolsVal").textContent = pools.toLocaleString("en-IN");
+    $("#scaleMonth").textContent = scaleMoney(month);
+    $("#scaleMonthNote").textContent = pools.toLocaleString("en-IN") + " pools/day × ₹170 × 30 days" + (scaleExtrasOn ? " + 25% extras" : "");
+    $("#scaleYear").textContent = scaleMoney(year);
+    $("#scaleGmv").textContent = scaleMoney(pools * (170 / 0.15) * 360);
+    $("#scaleStage").textContent = scaleStageText(pools);
+    $$(".scale-presets button").forEach(function(b){
+      b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-pools"), 10) === pools ? "true" : "false");
+    });
+  }
+  function scaleFromSlider(){
+    var t = parseInt($("#scalePools").value, 10) / 1000;
+    var raw = 50 * Math.pow(15000 / 50, t);
+    var step = raw < 1000 ? 10 : raw < 5000 ? 50 : 100;
+    scaleExact = Math.max(50, Math.min(15000, Math.round(raw / step) * step));
+    scaleCalc();
+  }
+  $("#scalePools").addEventListener("input", scaleFromSlider);
+  $$(".scale-presets button").forEach(function(b){
+    b.addEventListener("click", function(){
+      scaleExact = parseInt(b.getAttribute("data-pools"), 10);
+      $("#scalePools").value = Math.round(1000 * Math.log(scaleExact / 50) / Math.log(15000 / 50));
+      scaleCalc();
+    });
+  });
+  $("#scaleExtras").addEventListener("click", function(){
+    scaleExtrasOn = !scaleExtrasOn;
+    this.setAttribute("aria-pressed", scaleExtrasOn ? "true" : "false");
+    scaleCalc();
+  });
+  scaleCalc();
 
   /* reveal on scroll */
   if ("IntersectionObserver" in window) {
