@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>FlightPool Driver — Vizag & Hyderabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Noto+Sans+Telugu:wght@500;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--navy:#0a2a4a;--ink:#12314f;--muted:#5d7d99;--blue:#1677e0;--sky:#cfeaff;--orange:#ff7518;--orange2:#f95d04;--green:#0a9d62;--red:#e23b3b;--line:#dcecf7;--card:#fff}
+html,body{height:100%}
+body{margin:0;font-family:Nunito,"Noto Sans Telugu","Noto Sans Devanagari",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#9fd2f2,#d8f0ff 55%,#eef9ff);display:flex;justify-content:center;padding:12px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),12px)}
+button,input{font:inherit}button{cursor:pointer;border:0;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid #1677e066;outline-offset:2px}
+.phone{width:min(700px,100%);height:calc(100dvh - 24px);max-height:1060px;background:linear-gradient(180deg,#bfe4fb,#e6f5ff 34%,#f4fbff);border:1px solid #ffffffcc;border-radius:38px;box-shadow:0 28px 70px #2c6ea355;overflow:hidden;display:flex;flex-direction:column}
+@media(max-width:640px){body{padding:0}.phone{height:100dvh;max-height:none;border-radius:0;border:0}}
+header{padding:16px 22px 8px;flex:none}
+.top{display:flex;align-items:center;gap:12px}
+.back{width:46px;height:46px;border-radius:50%;background:#ffffffd9;color:var(--navy);font-size:26px;font-weight:900;box-shadow:0 4px 14px #6aa9d133;display:grid;place-items:center;flex:none}
+.back[hidden]{display:none}
+.brand{background:#fff3e8;color:#d95d05;font-weight:900;border-radius:999px;padding:10px 16px;font-size:15px;white-space:nowrap}
+.progresswrap{flex:1;display:flex;align-items:center;gap:12px;min-width:0}
+.track{height:8px;background:#ffffffb8;border-radius:99px;flex:1;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:99px;transition:width .45s}
+.stepmeta{font-size:13px;font-weight:900;letter-spacing:.06em;color:#52748f;white-space:nowrap}
+.selectors{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.cityseg,.langseg{display:flex;background:#ffffffb8;border:1px solid #ffffff;border-radius:999px;padding:4px;gap:2px;box-shadow:0 4px 14px #6aa9d11f}
+.cityseg{flex-wrap:wrap;border-radius:24px;max-width:100%}
+.cityseg button,.langseg button{background:none;border-radius:999px;font-weight:900;color:var(--muted);padding:8px 13px;min-height:38px;font-size:14px;white-space:nowrap}
+.cityseg button.sel{background:var(--navy);color:#fff}
+.cityseg .soonlabel{align-self:center;font-size:11px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#d95d05;background:#fff0e4;border-radius:999px;padding:5px 9px;margin:2px 2px 2px 6px;white-space:nowrap}
+.cityseg button.soonbtn{font-size:12.5px;padding:7px 10px;min-height:34px}
+.langseg{margin-left:auto}
+.langseg button.sel{background:var(--blue);color:#fff}
+.cityseg button:disabled{opacity:.55;cursor:not-allowed}
+.soon{font-size:11px;background:#fff0e4;color:#d95d05;border-radius:99px;padding:2px 7px;margin-left:5px;vertical-align:2px}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 22px 22px;scrollbar-width:thin;scrollbar-color:#9fcbe9 transparent}
+main::-webkit-scrollbar{width:5px}main::-webkit-scrollbar-thumb{background:#9fcbe9;border-radius:99px}
+.screen{animation:in .32s ease both;max-width:620px;margin:0 auto}
+@keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen{animation:none}.fill{transition:none}}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.12;margin:8px 0 10px;color:var(--navy);letter-spacing:-.02em}
+h2{font-size:21px;color:var(--navy);margin:0 0 6px}h3{font-size:17px;color:var(--navy);margin:0}
+p{line-height:1.5}.sub{color:var(--muted);font-size:17px;font-weight:700;margin:0 0 22px}
+.card{background:var(--card);border:1px solid #e7f2fa;border-radius:26px;padding:22px;box-shadow:0 10px 28px #5f9ccb1f;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:14px}.grow{flex:1;min-width:0}.muted{color:var(--muted);font-weight:700}.small{font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 12px;font-weight:900;font-size:13px;background:#e8f3fd;color:var(--blue)}
+.pill.green{background:#e3f7ee;color:var(--green)}.pill.orange{background:#fff0e4;color:#d95d05}.pill.amber{background:#fff5d9;color:#9a6b00}.pill.red{background:#ffe9e9;color:var(--red)}
+.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#1677e0,#0a2a4a);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.avatar.sm{width:48px;height:48px;font-size:17px}.avatar.orange{background:linear-gradient(145deg,#ff9a3d,#f95d04)}.avatar.green{background:linear-gradient(145deg,#18b978,#087f52)}.avatar.purple{background:linear-gradient(145deg,#8b6fe8,#5b3fc4)}
+label{font-weight:900;color:var(--navy);display:block;margin:0 0 9px}
+.input{width:100%;border:2px solid var(--line);background:#fbfdff;border-radius:18px;padding:16px 18px;font-size:20px;font-weight:900;color:var(--navy);outline:none;min-height:60px}
+.input:focus{border-color:var(--blue);box-shadow:0 0 0 4px #1677e022}
+.otp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.otp input{text-align:center;font-size:30px;padding:14px 4px}
+.hint{background:#eaf6ff;border-radius:16px;padding:14px 16px;font-weight:800;color:#315d80;line-height:1.45}
+.doc{display:flex;gap:15px;align-items:center;padding:17px 0;border-bottom:1px solid #edf4fa}.doc:last-child{border:0;padding-bottom:2px}.doc:first-child{padding-top:2px}
+.docicon{width:50px;height:50px;border-radius:16px;background:#eaf4ff;display:grid;place-items:center;font-size:24px;flex:none}
+.check{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#fff;border-radius:22px;padding:18px 12px;text-align:center;box-shadow:0 8px 22px #5f9ccb1a;border:1px solid #e7f2fa}
+.stat b{display:block;font-size:24px;color:var(--navy)}.stat span{font-size:13px;color:var(--muted);font-weight:900}
+.toggle{width:74px;height:42px;border-radius:99px;background:#c7d9e8;position:relative;flex:none;transition:.25s;padding:0}
+.toggle:after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:#fff;top:4px;left:4px;transition:.25s;box-shadow:0 3px 9px #0003}
+.toggle.on{background:var(--green)}.toggle.on:after{left:36px}
+.map{border-radius:26px;overflow:hidden;border:1px solid #d7ebfa;background:#e8f5e9;box-shadow:0 12px 30px #5f9ccb24;margin-bottom:16px;position:relative}
+.map svg{display:block;width:100%;height:auto}
+.mapbadge{position:absolute;top:14px;left:14px;background:#fffffff2;border-radius:999px;padding:9px 14px;font-weight:900;color:var(--navy);box-shadow:0 5px 16px #0002;font-size:14px}
+.mapbadge.right{left:auto;right:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:11px 15px;font-weight:900;color:var(--ink);min-height:46px}
+.chip.sel{border-color:var(--blue);background:#e8f3fd;color:var(--blue)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kv{background:#f4faff;border-radius:18px;padding:16px}.kv span{display:block;color:var(--muted);font-size:13px;font-weight:900}.kv b{font-size:20px;color:var(--navy)}
+.fare{font-size:46px;font-weight:900;color:var(--navy);letter-spacing:-.03em}
+.timerbar{height:10px;background:#ffe3d1;border-radius:99px;overflow:hidden}.timerbar i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width 1s linear}
+.passenger{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #edf4fa;flex-wrap:wrap}.passenger:last-child{border:0;padding-bottom:2px}.passenger:first-child{padding-top:2px}
+.iconbtn{width:48px;height:48px;border-radius:50%;background:#eaf4ff;font-size:21px;display:grid;place-items:center;flex:none}
+.board{border:2px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:10px 14px;font-weight:900;min-height:46px}
+.board.on{border-color:var(--green);background:#e3f7ee;color:var(--green)}
+.route{position:relative;padding-left:30px}.route:before{content:"";position:absolute;left:9px;top:18px;bottom:18px;width:4px;border-radius:99px;background:repeating-linear-gradient(#9fcbe9 0 7px,transparent 7px 13px)}
+.stop{position:relative;padding:13px 0;border-bottom:1px solid #edf4fa}.stop:last-child{border:0}
+.stop:before{content:"";position:absolute;left:-30px;top:19px;width:16px;height:16px;border-radius:50%;background:#fff;border:5px solid var(--blue)}
+.stop.done{opacity:.55}.stop.done:before{border-color:var(--green);background:var(--green)}
+.stop.next:before{border-color:var(--orange)}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.action{background:#fff;border:1px solid #e7f2fa;border-radius:20px;padding:15px 5px;font-weight:900;color:var(--navy);box-shadow:0 7px 18px #5f9ccb16;font-size:14px}
+.action span{display:block;font-size:24px;margin-bottom:5px}.action.danger{color:var(--red)}
+footer{flex:none;padding:12px 22px 12px;background:linear-gradient(180deg,#f4fbff00,#f4fbff 28%)}
+.cta{width:100%;max-width:620px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#ff8a2a,var(--orange2));color:#fff;font-size:20px;font-weight:900;border-radius:22px;padding:19px 20px;box-shadow:0 14px 28px #f95d0440;min-height:66px;text-align:center}
+.cta:active{transform:scale(.99)}.cta:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.cta.green{background:linear-gradient(180deg,#15b978,#078653);box-shadow:0 14px 28px #07865338}
+.secondary{width:100%;max-width:620px;margin:10px auto 0;display:block;background:#fff;color:var(--navy);border:2px solid var(--line);font-weight:900;border-radius:20px;padding:15px;min-height:56px}
+.secondary.danger{color:var(--red)}
+nav{flex:none;background:#fff;border-top:1px solid #e3eff8;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 18px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+nav button{background:none;color:#6b87a0;font-weight:900;border-radius:999px;padding:9px 4px;font-size:15px;min-height:58px}
+nav button span{display:block;font-size:24px;line-height:1.1}
+nav button.sel{background:var(--navy);color:#fff}
+.line{display:flex;justify-content:space-between;gap:16px;padding:11px 0;font-weight:800}.line.total{border-top:2px dashed var(--line);font-size:20px;color:var(--navy);padding-top:16px;margin-top:5px}
+.stars{font-size:38px;letter-spacing:5px;color:#ffb020;text-align:center}
+.bar{height:12px;background:#e7f0f7;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:99px}
+.chart{display:flex;align-items:flex-end;gap:12px;height:170px;padding-top:16px}
+.col{flex:1;text-align:center;font-weight:900;color:var(--muted);font-size:13px}.col i{display:block;margin:0 auto 9px;width:100%;max-width:42px;border-radius:12px 12px 5px 5px;background:linear-gradient(180deg,#57a9ec,var(--blue))}.col.hot i{background:linear-gradient(180deg,#ff9a3d,var(--orange2))}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#e3f0fa;border-radius:999px;padding:5px;margin-bottom:16px}
+.seg button{background:none;border-radius:999px;font-weight:900;color:var(--muted);padding:12px}.seg button.sel{background:#fff;color:var(--navy);box-shadow:0 4px 12px #5f9ccb2b}
+.toast{position:fixed;left:50%;bottom:196px;transform:translate(-50%,20px);background:var(--navy);color:#fff;font-weight:900;padding:15px 20px;border-radius:999px;box-shadow:0 16px 36px #0004;opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:#07263f99;display:none;place-items:end center;z-index:60;padding:16px}
+.modal.open{display:grid}.sheet{background:#fff;width:min(620px,100%);border-radius:30px;padding:26px;animation:up .3s ease both;max-height:86dvh;overflow:auto}
+@keyframes up{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}
+.err{color:var(--red);font-weight:900;min-height:24px;margin-top:10px}
+.demo{text-align:center;color:#7b97ad;font-weight:800;font-size:13px;margin-top:16px}
+.citycards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.citycard{text-align:left;background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px;font-weight:900;color:var(--navy);min-height:96px}
+.citycard small{display:block;color:var(--muted);font-weight:800;margin-top:5px;line-height:1.4}
+.citycard.sel{border-color:var(--blue);background:#eef7ff;box-shadow:0 8px 22px #1677e022}
+.citycard.sooncard{grid-column:1/-1;opacity:.85;background:#f7fbff;cursor:not-allowed}
+.metrochips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.metrochip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:900;color:var(--muted)}
+.citycard.sooncard small{font-size:14px}
+.hubgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hubbtn{text-align:left;background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px;font-weight:900;color:var(--navy);min-height:108px;line-height:1.35}
+.hubbtn span{display:block;font-size:28px;margin-bottom:8px}.hubbtn small{display:block;color:var(--muted);font-weight:800;margin-top:5px;line-height:1.4}
+.alert{border-radius:18px;padding:16px 18px;font-weight:800;line-height:1.5;margin-bottom:16px}
+.alert.amber{background:#fff5d9;color:#7a5200}.alert.red{background:#ffe9e9;color:#8f1d1d}.alert.green{background:#e3f7ee;color:#065f46}.alert.blue{background:#eaf6ff;color:#315d80}
+.checkrow{display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid #edf4fa;flex-wrap:wrap}.checkrow:last-child{border:0}
+textarea.input{font-size:16px;min-height:96px;resize:vertical;font-family:inherit}
+select.input{font-size:16px;font-family:inherit}
+@media(max-width:480px){.hubbtn{padding:15px;min-height:100px}header{padding:12px 16px 6px}main{padding:12px 16px 20px}footer{padding:10px 16px}.brand{font-size:13px;padding:9px 12px}.stepmeta{display:none}.card{padding:19px}.stats{gap:8px}.stat b{font-size:20px}.actions{gap:8px}.selectors{gap:7px}.cityseg{flex:1 1 100%;width:100%}.cityseg button{flex:1 1 42%;padding:8px 4px;font-size:12.5px}.cityseg button.soonbtn{flex:1 1 27%;font-size:12px;padding:7px 4px}.cityseg .soonlabel{flex:1 1 100%;text-align:center;margin:4px 2px 2px}.langseg{margin-left:0}.langseg button{padding:8px 10px;font-size:13px}.soon{font-size:10px;padding:2px 5px;margin-left:3px}.citycards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <div class="top">
+      <button class="back" id="back" aria-label="Go back">‹</button>
+      <div class="brand">✈ FlightPool · Driver</div>
+      <div class="progresswrap"><div class="track"><div class="fill" id="fill"></div></div><div class="stepmeta" id="stepmeta"></div></div>
+    </div>
+    <div class="selectors">
+      <div class="cityseg" id="cityseg" role="group" aria-label="Launch city"></div>
+      <div class="langseg" id="langseg" role="group" aria-label="Language / భాష / भाषा"></div>
+    </div>
+  </header>
+  <main id="main"></main>
+  <footer id="footer"></footer>
+  <nav id="tabs" aria-label="Driver tabs"></nav>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script>
+var CITIES={
+ vizag:{key:'vizag',code:'VTZ',name:'Visakhapatnam',short:'Vizag',airport:'VTZ · Visakhapatnam Airport',pillar:'Arrivals Gate · Pickup Bay 2',plate:'AP-31-FP-4821',licence:'AP-31 2018 004821',permit:'Andhra Pradesh tourist permit',flight:'6E-631',landed:'19:15',main:'MVP Colony',dist:13.4,mins:34,pickupKm:'0.6 km',pickupMins:3,waiting:26,bonus:60,commission:128,toll:40,tollLabel:'Airport parking (covered by FlightPool)',tip:40,baseToday:1840,baseTrips:5,week:14860,weekTrips:38,
+  corridors:[['MVP Colony',12],['Seethammadhara',9],['Madhurawada',8],['Gajuwaka',7],['NAD',6],['Rushikonda',5],['Dwaraka Nagar',10]],
+  passengers:[
+   {name:'Priya S.',initials:'PS',cls:'',rating:'4.9',drop:'Dwaraka Nagar, near RTC Complex',bags:'1 check-in · 1 cabin',fare:198},
+   {name:'Arjun M.',initials:'AM',cls:'purple',rating:'4.8',drop:'Seethammadhara, near Apollo Hospital',bags:'1 check-in',fare:214},
+   {name:'Kavya R.',initials:'KR',cls:'green',rating:'5.0',drop:'MVP Colony, Sector 6',bags:'1 cabin',fare:228}],
+  recent:[['VTZ → MVP Colony · 3 pax','₹652'],['VTZ → Madhurawada · 3 pax','₹598'],['VTZ → Gajuwaka · 2 pax','₹512'],['VTZ → Rushikonda · 3 pax','₹724']],
+  incentive:'One more MVP Colony pool before 10 PM unlocks the ₹200 evening incentive.',pref:'MVP Colony · Seethammadhara'},
+ hyd:{key:'hyd',code:'HYD',name:'Hyderabad',short:'Hyderabad',airport:'HYD · Rajiv Gandhi Intl (RGIA)',pillar:'Arrivals · Pickup Bay B',plate:'TS-09-FP-4821',licence:'TS-09 2018 004821',permit:'Telangana tourist permit',flight:'6E-204',landed:'21:42',main:'HITEC City',dist:32.8,mins:52,pickupKm:'1.1 km',pickupMins:4,waiting:44,bonus:120,commission:245,toll:100,tollLabel:'ORR toll (covered by FlightPool)',tip:60,baseToday:2640,baseTrips:5,week:21430,weekTrips:41,
+  corridors:[['HITEC City',18],['Gachibowli',15],['Banjara Hills',9],['Secunderabad',11],['Kukatpally',13],['LB Nagar',8],['Begumpet',7]],
+  passengers:[
+   {name:'Priya S.',initials:'PS',cls:'',rating:'4.9',drop:'Gachibowli, near DLF Cyber City',bags:'1 check-in · 1 cabin',fare:430},
+   {name:'Arjun M.',initials:'AM',cls:'purple',rating:'4.8',drop:'HITEC City, near Cyber Towers',bags:'1 check-in',fare:452},
+   {name:'Kavya R.',initials:'KR',cls:'green',rating:'5.0',drop:'Kukatpally, near Forum Mall',bags:'1 cabin',fare:478}],
+  recent:[['HYD → HITEC City · 3 pax','₹1,395'],['HYD → Secunderabad · 3 pax','₹1,084'],['HYD → Banjara Hills · 2 pax','₹842'],['HYD → Kukatpally · 3 pax','₹1,268']],
+  incentive:'One more HITEC City pool before 11 PM unlocks the ₹300 evening incentive.',pref:'HITEC City · Gachibowli'}
+};
+var METROS=[['Mumbai','BOM'],['Delhi','DEL'],['Bengaluru','BLR'],['Chennai','MAA'],['Kolkata','CCU'],['Pune','PNQ'],['Ahmedabad','AMD']];
+var L={
+en:{launch:'LAUNCH CITIES',comingSoon:'Coming soon',allMetros:'All metro cities',metrosSoon:'All metro cities launching after Vizag & Hyderabad',welcome:'Welcome back,',loginSub:'Log in to take airport pool trips. One car, three verified passengers, one corridor — no empty return runs.',verified:'Verified',mobile:'Mobile number',otpNote:'We will send a 4-digit OTP. Demo build — no real SMS is sent.',sendOtp:'Send OTP →',driverApp:'DRIVER APP',tripsWord:'trips',
+enterOtp:'Enter the OTP',otpSub:'Sent to +91 98765 43210. For this demo, the OTP is',verifyContinue:'Verify & continue →',resend:'Resend OTP',otpWrong:'That OTP does not match. Use 4821 for the demo.',
+docs:'Your documents',docsSub:'Everything is verified and valid. We will remind you 30 days before anything expires.',goHome:'Go to driver home →',kycOk:'✓ KYC APPROVED',
+online:'● YOU ARE ONLINE',offline:'○ YOU ARE OFFLINE',finding:'Finding pool trips…',ready:'Ready to earn?',busy:'arrivals are busy right now —',looking:'passengers are looking for a pool.',goOnline:'Go online',onlineAccept:'Online · accepting trips',visible:'You are visible to arriving passengers.',turnOn:'Turn on to receive airport pool requests.',today:'Today',trips:'Trips',rating:'Rating',demand:'Demand by corridor',waitingAt:'Passengers waiting at',rightNow:'right now',seeRequest:'See next pool request →',goOnlineBtn:'Go online →',youAreOnline:'You are online',youAreOffline:'You are offline',
+poolRequest:'POOL REQUEST',toAccept:'s to accept',passengersOne:'3 passengers,',oneRun:'one run',landed:'landed',verifiedPnr:'All 3 verified by PNR + OTP',youEarn:'You earn (after commission)',fareWord:'fare',bonusWord:'bonus',commissionWord:'commission',pickup:'Pickup',distPickup:'Distance to pickup',tripDist:'Trip distance',estTime:'Est. trip time',yourPassengers:'Your passengers',luggage:'Total luggage: 2 check-in + 2 cabin bags — fits your Ertiga boot.',accept:'Accept pool trip',decline:'Decline request',accepted:'Trip accepted — head to pickup',declinedMsg:'Request declined. Looking for the next pool…',expired:'Request expired — back to home',min:'min',
+headTo:'Head to pickup',navigate:'NAVIGATE TO PICKUP',away:'away',eta:'ETA',toPickup:'To pickup',waitingPickup:'Passengers waiting at pickup',arrivedBtn:'I have arrived at pickup →',freeWait:'Passengers see your live location and car number. Free waiting: 10 minutes from arrival.',
+arrived:'● ARRIVED',verifyBoard:'Verify & board',verifySub:'Mark each passenger boarded, then enter the trip OTP any passenger shows you.',passengers:'Passengers',boarded:'✓ Boarded',markBoarded:'Mark boarded',tripOtp:'Trip OTP from passenger',demoOtp:'Use demo OTP 7392',startTrip:'Verify OTP & start trip →',boardFirst:'Mark all 3 passengers boarded first.',wrongOtp:'Wrong OTP. Ask a passenger for the 4-digit code (demo: 7392).',tripStarted:'Trip started — drive safe',checkBoot:'Check the boot: 2 check-in + 2 cabin bags expected before you start.',
+live:'● TRIP IN PROGRESS',corridor:'corridor',nextDrop:'Next drop',remaining:'Remaining',speed:'Speed',share:'Share trip',support:'Support',navigateBtn:'Navigate',sos:'SOS',dropOrder:'Drop order',dropped:'✓ dropped',viaUpi:'via UPI',arrivedDrop:'Arrived at Drop',rideCheck:'Ride check on: route deviation & unexpected-stop alerts are shared with passengers and FlightPool safety.',
+dropOf:'DROP',of:'OF',isHome:'is home',helpBags:'please help with bags from the boot',passFare:'Passenger fare',payment:'Payment',upiAuto:'✓ UPI · auto-collected',cash:'Cash to collect',lastDrop:'Last drop of this pool. Confirm to see your full trip earnings.',confirmFinish:'Confirm drop & finish trip →',confirmNext:'Confirm drop · next passenger →',droppedSafely:'dropped safely',
+complete:'✓ TRIP COMPLETE',youEarned:'You earned',fromPassengers:'from your passengers',fareBreak:'Fare breakdown',pooledFares:'Pooled fares (3 passengers)',surgeBonus:'surge bonus',tip:'Passenger tip',commission:'FlightPool commission',netEarn:'Your net earning',payoutNote:'Added to today’s balance. Payout to your bank tomorrow by 10 AM.',todayTotal:'Today total',tripsToday:'Trips today',newRating:'New rating',viewEarnings:'View earnings →',backOnline:'Back online for next trip',
+earnings:'EARNINGS',todayWord:'today',thisWeek:'this week',byHour:'Earnings by hour',byDay:'Earnings by day',incentives:'Incentives',payouts:'Payouts',recentTrips:'Recent trips',backHome:'Back to driver home →',onlineHrs:'online',
+profile:'DRIVER PROFILE',partnerSince:'FlightPool partner since 2024 · airport specialist',carDocs:'Car & documents',prefs:'Preferences',prefCorridors:'Preferred corridors',payoutBank:'Payout bank',language:'Language',emergency:'Emergency contact',home:'Home',profileTab:'Profile',loginFirst:'Log in first to open',demoNote:'Simulated demo · All data on this screen is illustrative',demandLive:'demand · live simulation',liveGps:'Live trip · simulated GPS',waitingWord:'waiting',languageSet:'Language set to English',citySet:'Now driving in'},
+te:{launch:'ప్రారంభ నగరాలు',comingSoon:'త్వరలో వస్తుంది',allMetros:'అన్ని మెట్రో నగరాలు',metrosSoon:'అన్ని మెట్రో నగరాలు వైజాగ్ & హైదరాబాద్ తర్వాత ప్రారంభం',welcome:'మళ్లీ స్వాగతం,',loginSub:'ఎయిర్‌పోర్ట్ పూల్ ట్రిప్‌ల కోసం లాగిన్ అవ్వండి. ఒక కారు, ముగ్గురు ధృవీకరించిన ప్రయాణికులు, ఒక కారిడార్ — ఖాళీ రిటర్న్ లేదు.',verified:'ధృవీకరించబడింది',mobile:'మొబైల్ నంబర్',otpNote:'4 అంకెల OTP పంపుతాము. ఇది డెమో — నిజమైన SMS పంపబడదు.',sendOtp:'OTP పంపండి →',driverApp:'డ్రైవర్ యాప్',tripsWord:'ట్రిప్‌లు',
+enterOtp:'OTP నమోదు చేయండి',otpSub:'+91 98765 43210 కి పంపబడింది. ఈ డెమో OTP',verifyContinue:'ధృవీకరించి కొనసాగించండి →',resend:'OTP మళ్లీ పంపండి',otpWrong:'OTP సరిపోలలేదు. డెమో కోసం 4821 వాడండి.',
+docs:'మీ పత్రాలు',docsSub:'అన్నీ ధృవీకరించబడ్డాయి, చెల్లుబాటులో ఉన్నాయి. గడువు ముగియడానికి 30 రోజుల ముందు గుర్తు చేస్తాము.',goHome:'డ్రైవర్ హోమ్‌కి వెళ్లండి →',kycOk:'✓ KYC ఆమోదించబడింది',
+online:'● మీరు ఆన్‌లైన్‌లో ఉన్నారు',offline:'○ మీరు ఆఫ్‌లైన్‌లో ఉన్నారు',finding:'పూల్ ట్రిప్‌లు వెతుకుతున్నాం…',ready:'సంపాదించడానికి సిద్ధమా?',busy:'ఆగమనాలు ఇప్పుడు రద్దీగా ఉన్నాయి —',looking:'ప్రయాణికులు పూల్ కోసం చూస్తున్నారు.',goOnline:'ఆన్‌లైన్ అవ్వండి',onlineAccept:'ఆన్‌లైన్ · ట్రిప్‌లు స్వీకరిస్తున్నారు',visible:'వచ్చే ప్రయాణికులకు మీరు కనిపిస్తున్నారు.',turnOn:'ఎయిర్‌పోర్ట్ పూల్ అభ్యర్థనల కోసం ఆన్ చేయండి.',today:'ఈరోజు',trips:'ట్రిప్‌లు',rating:'రేటింగ్',demand:'కారిడార్ వారీగా డిమాండ్',waitingAt:'వద్ద వేచి ఉన్న ప్రయాణికులు',rightNow:'ఇప్పుడు',seeRequest:'తదుపరి పూల్ అభ్యర్థన చూడండి →',goOnlineBtn:'ఆన్‌లైన్ అవ్వండి →',youAreOnline:'మీరు ఆన్‌లైన్‌లో ఉన్నారు',youAreOffline:'మీరు ఆఫ్‌లైన్‌లో ఉన్నారు',
+poolRequest:'పూల్ అభ్యర్థన',toAccept:'సెకన్లలో స్వీకరించండి',passengersOne:'ముగ్గురు ప్రయాణికులు,',oneRun:'ఒకే ట్రిప్',landed:'ల్యాండ్ అయింది',verifiedPnr:'ముగ్గురూ PNR + OTP తో ధృవీకరించబడ్డారు',youEarn:'మీ సంపాదన (కమీషన్ తర్వాత)',fareWord:'ఛార్జీ',bonusWord:'బోనస్',commissionWord:'కమీషన్',pickup:'పికప్',distPickup:'పికప్‌కి దూరం',tripDist:'ట్రిప్ దూరం',estTime:'అంచనా సమయం',yourPassengers:'మీ ప్రయాణికులు',luggage:'మొత్తం సామాను: 2 చెక్-ఇన్ + 2 క్యాబిన్ బ్యాగులు — మీ ఎర్టిగా బూట్‌లో సరిపోతుంది.',accept:'పూల్ ట్రిప్ స్వీకరించండి',decline:'అభ్యర్థన తిరస్కరించండి',accepted:'ట్రిప్ స్వీకరించబడింది — పికప్‌కి వెళ్లండి',declinedMsg:'అభ్యర్థన తిరస్కరించబడింది. తదుపరి పూల్ వెతుకుతున్నాం…',expired:'అభ్యర్థన గడువు ముగిసింది — హోమ్‌కి తిరిగి',min:'నిమి',
+headTo:'పికప్‌కి వెళ్లండి',navigate:'పికప్‌కి నావిగేట్ చేయండి',away:'దూరంలో',eta:'చేరే సమయం',toPickup:'పికప్‌కి',waitingPickup:'పికప్ వద్ద వేచి ఉన్న ప్రయాణికులు',arrivedBtn:'నేను పికప్‌కి చేరుకున్నాను →',freeWait:'ప్రయాణికులు మీ లైవ్ లొకేషన్, కారు నంబర్ చూస్తారు. ఉచిత వేచి ఉండటం: చేరుకున్నప్పటి నుండి 10 నిమిషాలు.',
+arrived:'● చేరుకున్నారు',verifyBoard:'ధృవీకరించి ఎక్కించండి',verifySub:'ప్రతి ప్రయాణికుడు ఎక్కినట్టు గుర్తించండి, తర్వాత ప్రయాణికుడు చూపించే ట్రిప్ OTP నమోదు చేయండి.',passengers:'ప్రయాణికులు',boarded:'✓ ఎక్కారు',markBoarded:'ఎక్కినట్టు గుర్తించండి',tripOtp:'ప్రయాణికుడి నుండి ట్రిప్ OTP',demoOtp:'డెమో OTP 7392 వాడండి',startTrip:'OTP ధృవీకరించి ట్రిప్ ప్రారంభించండి →',boardFirst:'ముందు ముగ్గురు ప్రయాణికులూ ఎక్కినట్టు గుర్తించండి.',wrongOtp:'తప్పు OTP. ప్రయాణికుడిని 4 అంకెల కోడ్ అడగండి (డెమో: 7392).',tripStarted:'ట్రిప్ ప్రారంభమైంది — జాగ్రత్తగా డ్రైవ్ చేయండి',checkBoot:'బూట్ చూడండి: ప్రారంభించే ముందు 2 చెక్-ఇన్ + 2 క్యాబిన్ బ్యాగులు ఉండాలి.',
+live:'● ట్రిప్ జరుగుతోంది',corridor:'కారిడార్',nextDrop:'తదుపరి డ్రాప్',remaining:'మిగిలింది',speed:'వేగం',share:'ట్రిప్ షేర్ చేయండి',support:'సహాయం',navigateBtn:'నావిగేట్',sos:'SOS',dropOrder:'డ్రాప్ క్రమం',dropped:'✓ దింపబడ్డారు',viaUpi:'UPI ద్వారా',arrivedDrop:'డ్రాప్‌కి చేరుకున్నారు',rideCheck:'రైడ్ చెక్ ఆన్‌లో ఉంది: మార్గ మార్పు & ఊహించని ఆగటం హెచ్చరికలు ప్రయాణికులకు, FlightPool భద్రతకు పంపబడతాయి.',
+dropOf:'డ్రాప్',of:'/',isHome:'ఇంటికి చేరుకున్నారు',helpBags:'బూట్ నుండి బ్యాగులకు సహాయం చేయండి',passFare:'ప్రయాణికుడి ఛార్జీ',payment:'చెల్లింపు',upiAuto:'✓ UPI · ఆటో వసూలు',cash:'వసూలు చేయాల్సిన నగదు',lastDrop:'ఈ పూల్ చివరి డ్రాప్. మీ మొత్తం సంపాదన చూడటానికి ధృవీకరించండి.',confirmFinish:'డ్రాప్ ధృవీకరించి ట్రిప్ ముగించండి →',confirmNext:'డ్రాప్ ధృవీకరించండి · తదుపరి ప్రయాణికుడు →',droppedSafely:'సురక్షితంగా దింపబడ్డారు',
+complete:'✓ ట్రిప్ పూర్తయింది',youEarned:'మీరు సంపాదించారు',fromPassengers:'మీ ప్రయాణికుల నుండి',fareBreak:'ఛార్జీ వివరాలు',pooledFares:'పూల్ ఛార్జీలు (ముగ్గురు ప్రయాణికులు)',surgeBonus:'సర్జ్ బోనస్',tip:'ప్రయాణికుడి టిప్',commission:'FlightPool కమీషన్',netEarn:'మీ నికర సంపాదన',payoutNote:'ఈరోజు బ్యాలెన్స్‌కి జోడించబడింది. రేపు ఉదయం 10 గంటలకల్లా మీ బ్యాంక్‌కి చెల్లింపు.',todayTotal:'ఈరోజు మొత్తం',tripsToday:'ఈరోజు ట్రిప్‌లు',newRating:'కొత్త రేటింగ్',viewEarnings:'సంపాదన చూడండి →',backOnline:'తదుపరి ట్రిప్ కోసం మళ్లీ ఆన్‌లైన్',
+earnings:'సంపాదన',todayWord:'ఈరోజు',thisWeek:'ఈ వారం',byHour:'గంట వారీగా సంపాదన',byDay:'రోజు వారీగా సంపాదన',incentives:'ప్రోత్సాహకాలు',payouts:'చెల్లింపులు',recentTrips:'ఇటీవలి ట్రిప్‌లు',backHome:'డ్రైవర్ హోమ్‌కి తిరిగి →',onlineHrs:'ఆన్‌లైన్',
+profile:'డ్రైవర్ ప్రొఫైల్',partnerSince:'2024 నుండి FlightPool భాగస్వామి · ఎయిర్‌పోర్ట్ నిపుణుడు',carDocs:'కారు & పత్రాలు',prefs:'ఇష్టాలు',prefCorridors:'ఇష్టమైన కారిడార్లు',payoutBank:'చెల్లింపు బ్యాంక్',language:'భాష',emergency:'అత్యవసర సంప్రదింపు',home:'హోమ్',profileTab:'ప్రొఫైల్',loginFirst:'ముందు లాగిన్ అవ్వండి',demoNote:'సిమ్యులేటెడ్ డెమో · ఈ స్క్రీన్ డేటా ఉదాహరణ మాత్రమే',demandLive:'డిమాండ్ · లైవ్ సిమ్యులేషన్',liveGps:'లైవ్ ట్రిప్ · సిమ్యులేటెడ్ GPS',waitingWord:'వేచి ఉన్నారు',languageSet:'భాష తెలుగుగా మార్చబడింది',citySet:'ఇప్పుడు డ్రైవింగ్'},
+hi:{launch:'लॉन्च शहर',comingSoon:'जल्द आ रहा है',allMetros:'सभी मेट्रो शहर',metrosSoon:'सभी मेट्रो शहर विजाग और हैदराबाद के बाद लॉन्च',welcome:'फिर से स्वागत है,',loginSub:'एयरपोर्ट पूल ट्रिप लेने के लिए लॉगिन करें। एक कार, तीन सत्यापित यात्री, एक कॉरिडोर — खाली वापसी नहीं।',verified:'सत्यापित',mobile:'मोबाइल नंबर',otpNote:'हम 4 अंकों का OTP भेजेंगे। डेमो बिल्ड — असली SMS नहीं भेजा जाता।',sendOtp:'OTP भेजें →',driverApp:'ड्राइवर ऐप',tripsWord:'ट्रिप',
+enterOtp:'OTP दर्ज करें',otpSub:'+91 98765 43210 पर भेजा गया। इस डेमो का OTP है',verifyContinue:'सत्यापित करके आगे बढ़ें →',resend:'OTP फिर भेजें',otpWrong:'OTP मेल नहीं खाता। डेमो के लिए 4821 इस्तेमाल करें।',
+docs:'आपके दस्तावेज़',docsSub:'सब सत्यापित और वैध हैं। खत्म होने से 30 दिन पहले हम याद दिलाएँगे।',goHome:'ड्राइवर होम पर जाएँ →',kycOk:'✓ KYC स्वीकृत',
+online:'● आप ऑनलाइन हैं',offline:'○ आप ऑफ़लाइन हैं',finding:'पूल ट्रिप ढूँढ रहे हैं…',ready:'कमाने के लिए तैयार?',busy:'आगमन अभी व्यस्त हैं —',looking:'यात्री पूल ढूँढ रहे हैं।',goOnline:'ऑनलाइन जाएँ',onlineAccept:'ऑनलाइन · ट्रिप स्वीकार कर रहे हैं',visible:'आने वाले यात्रियों को आप दिख रहे हैं।',turnOn:'एयरपोर्ट पूल अनुरोध पाने के लिए चालू करें।',today:'आज',trips:'ट्रिप',rating:'रेटिंग',demand:'कॉरिडोर के अनुसार माँग',waitingAt:'पर प्रतीक्षा कर रहे यात्री',rightNow:'अभी',seeRequest:'अगला पूल अनुरोध देखें →',goOnlineBtn:'ऑनलाइन जाएँ →',youAreOnline:'आप ऑनलाइन हैं',youAreOffline:'आप ऑफ़लाइन हैं',
+poolRequest:'पूल अनुरोध',toAccept:'सेकंड में स्वीकार करें',passengersOne:'तीन यात्री,',oneRun:'एक ही ट्रिप',landed:'लैंड हुई',verifiedPnr:'तीनों PNR + OTP से सत्यापित',youEarn:'आपकी कमाई (कमीशन के बाद)',fareWord:'किराया',bonusWord:'बोनस',commissionWord:'कमीशन',pickup:'पिकअप',distPickup:'पिकअप तक दूरी',tripDist:'ट्रिप दूरी',estTime:'अनुमानित समय',yourPassengers:'आपके यात्री',luggage:'कुल सामान: 2 चेक-इन + 2 केबिन बैग — आपकी एर्टिगा बूट में आ जाएगा।',accept:'पूल ट्रिप स्वीकार करें',decline:'अनुरोध अस्वीकार करें',accepted:'ट्रिप स्वीकार — पिकअप पर जाएँ',declinedMsg:'अनुरोध अस्वीकार। अगला पूल ढूँढ रहे हैं…',expired:'अनुरोध समाप्त — होम पर वापस',min:'मिनट',
+headTo:'पिकअप पर जाएँ',navigate:'पिकअप तक नेविगेट करें',away:'दूर',eta:'पहुँचने का समय',toPickup:'पिकअप तक',waitingPickup:'पिकअप पर प्रतीक्षा कर रहे यात्री',arrivedBtn:'मैं पिकअप पर पहुँच गया →',freeWait:'यात्री आपकी लाइव लोकेशन और कार नंबर देखते हैं। मुफ़्त प्रतीक्षा: पहुँचने से 10 मिनट।',
+arrived:'● पहुँच गए',verifyBoard:'सत्यापित करके बैठाएँ',verifySub:'हर यात्री को बैठा हुआ चिह्नित करें, फिर यात्री का दिखाया ट्रिप OTP दर्ज करें।',passengers:'यात्री',boarded:'✓ बैठ गए',markBoarded:'बैठा चिह्नित करें',tripOtp:'यात्री से ट्रिप OTP',demoOtp:'डेमो OTP 7392 इस्तेमाल करें',startTrip:'OTP सत्यापित करके ट्रिप शुरू करें →',boardFirst:'पहले तीनों यात्रियों को बैठा चिह्नित करें।',wrongOtp:'गलत OTP। यात्री से 4 अंकों का कोड पूछें (डेमो: 7392)।',tripStarted:'ट्रिप शुरू — सुरक्षित चलाएँ',checkBoot:'बूट जाँचें: शुरू करने से पहले 2 चेक-इन + 2 केबिन बैग होने चाहिए।',
+live:'● ट्रिप चल रही है',corridor:'कॉरिडोर',nextDrop:'अगला ड्रॉप',remaining:'बाकी',speed:'गति',share:'ट्रिप साझा करें',support:'सहायता',navigateBtn:'नेविगेट',sos:'SOS',dropOrder:'ड्रॉप क्रम',dropped:'✓ उतर गए',viaUpi:'UPI से',arrivedDrop:'ड्रॉप पर पहुँचे',rideCheck:'राइड चेक चालू: मार्ग बदलाव और अप्रत्याशित रुकने के अलर्ट यात्रियों और FlightPool सुरक्षा को भेजे जाते हैं।',
+dropOf:'ड्रॉप',of:'/',isHome:'घर पहुँच गए',helpBags:'बूट से बैग में मदद करें',passFare:'यात्री किराया',payment:'भुगतान',upiAuto:'✓ UPI · ऑटो वसूली',cash:'वसूलने वाला नकद',lastDrop:'इस पूल का आखिरी ड्रॉप। कुल कमाई देखने के लिए पुष्टि करें।',confirmFinish:'ड्रॉप पुष्टि करके ट्रिप खत्म करें →',confirmNext:'ड्रॉप पुष्टि · अगला यात्री →',droppedSafely:'सुरक्षित उतर गए',
+complete:'✓ ट्रिप पूरी',youEarned:'आपने कमाए',fromPassengers:'आपके यात्रियों से',fareBreak:'किराया विवरण',pooledFares:'पूल किराया (तीन यात्री)',surgeBonus:'सर्ज बोनस',tip:'यात्री टिप',commission:'FlightPool कमीशन',netEarn:'आपकी शुद्ध कमाई',payoutNote:'आज के बैलेंस में जुड़ गया। कल सुबह 10 बजे तक बैंक में भुगतान।',todayTotal:'आज कुल',tripsToday:'आज की ट्रिप',newRating:'नई रेटिंग',viewEarnings:'कमाई देखें →',backOnline:'अगली ट्रिप के लिए वापस ऑनलाइन',
+earnings:'कमाई',todayWord:'आज',thisWeek:'इस हफ़्ते',byHour:'घंटे के अनुसार कमाई',byDay:'दिन के अनुसार कमाई',incentives:'प्रोत्साहन',payouts:'भुगतान',recentTrips:'हाल की ट्रिप',backHome:'ड्राइवर होम पर वापस →',onlineHrs:'ऑनलाइन',
+profile:'ड्राइवर प्रोफ़ाइल',partnerSince:'2024 से FlightPool पार्टनर · एयरपोर्ट विशेषज्ञ',carDocs:'कार और दस्तावेज़',prefs:'पसंद',prefCorridors:'पसंदीदा कॉरिडोर',payoutBank:'भुगतान बैंक',language:'भाषा',emergency:'आपातकालीन संपर्क',home:'होम',profileTab:'प्रोफ़ाइल',loginFirst:'पहले लॉगिन करें',demoNote:'सिम्युलेटेड डेमो · इस स्क्रीन का डेटा उदाहरण है',demandLive:'माँग · लाइव सिम्युलेशन',liveGps:'लाइव ट्रिप · सिम्युलेटेड GPS',waitingWord:'प्रतीक्षा में',languageSet:'भाषा हिंदी में बदल गई',citySet:'अब ड्राइविंग'}
+};
+var state={screen:'login',online:false,tab:'home',boarded:[true,true,false],drop:0,earnView:'today',requestTimer:30,city:'vizag',lang:'en',loggedIn:false,inQueue:true,shift:false,questClaimed:false,firstBonusClaimed:false,cashConfirmed:false,inspection:[true,true,true,true,false,false,true,false],training:[true,true,false,false,false],evMode:false,chargerReserved:false,breaking:false,reportSent:false,appealSent:false,renewed:{},fatigue:'Fresh',calcPools:6,calcHours:8,calcDays:6,termsAccepted:false,conductAccepted:false,claimStarted:false,reportType:'Rude / abusive behaviour',appealReason:'Traffic / flight delay'};
+var order=['login','otp','kyc','home','request','pickup','verify','live','drop','complete','earnings','profile'];
+var labels={login:'LOGIN',otp:'OTP',kyc:'DOCUMENTS',home:'HOME',request:'REQUEST',pickup:'PICKUP',verify:'OTP CHECK',live:'LIVE TRIP',drop:'DROP-OFF',complete:'COMPLETE',earnings:'EARNINGS',profile:'PROFILE',hub:'DRIVER HUB',queue:'QUEUE',forecast:'FORECAST',quests:'QUESTS',wallet:'WALLET',docsx:'DOCUMENTS',training:'TRAINING',ev:'EV / GREEN',safety:'SAFETY',rest:'REST',rating:'RATING',guarantee:'GUARANTEE',compliance:'COMPLIANCE',insurance:'INSURANCE',referral:'REFERRAL',legal:'LEGAL TERMS'};
+var timers=[];
+function C(){return CITIES[state.city]}
+function t(k){return (L[state.lang]&&L[state.lang][k])||L.en[k]||k}
+function inr(n){return '₹'+n.toLocaleString('en-IN')}
+function fareTotal(){return C().passengers.reduce(function(a,p){return a+p.fare},0)}
+function earnReq(){return fareTotal()+C().bonus-C().commission+Math.round(D().deadKm*D().deadRate)+(state.evMode?D().evBonus:0)}
+function earnNet(){return earnReq()+C().toll+C().tip}
+function clearTimers(){timers.forEach(function(x){clearInterval(x)});timers=[]}
+function $(id){return document.getElementById(id)}
+function toast(msg){var el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},2600)}
+function go(screen){clearTimers();state.screen=screen;if(screen==='home')state.tab='home';if(['hub','queue','forecast','ev','safety','rest','guarantee','compliance','insurance','referral','legal'].indexOf(screen)>-1)state.tab='hub';if(['earnings','quests','wallet','guarantee','referral'].indexOf(screen)>-1)state.tab='earnings';if(['profile','docsx','training','rating','compliance','insurance','legal'].indexOf(screen)>-1)state.tab='profile';render();$('main').scrollTop=0}
+function backTarget(){var map={otp:'login',kyc:'otp',request:'home',pickup:'request',verify:'pickup',live:'verify',complete:'home',earnings:'home',profile:'home',hub:'home',queue:'hub',forecast:'hub',quests:'hub',wallet:'hub',docsx:'hub',training:'hub',ev:'hub',safety:'hub',rest:'hub',rating:'hub',guarantee:'hub',compliance:'hub',insurance:'hub',referral:'hub',legal:'hub'};return map[state.screen]||null}
+function setCity(key){
+ if(state.city===key)return;state.city=key;state.boarded=[true,true,false];state.drop=0;state.online=false;state.requestTimer=30;
+ var tripScreens=['request','pickup','verify','live','drop','complete'];
+ if(tripScreens.indexOf(state.screen)>-1)state.screen='home';
+ render();toast(t('citySet')+' '+C().name+' ('+C().code+')');
+}
+function setLang(lang){state.lang=lang;document.documentElement.lang=lang==='te'?'te':lang==='hi'?'hi':'en';render();toast(t('languageSet'))}
+function renderSelectors(){
+ $('cityseg').innerHTML=
+  '<button class="'+(state.city==='vizag'?'sel':'')+'" data-city="vizag" aria-pressed="'+(state.city==='vizag')+'">Vizag · VTZ</button>'+
+  '<button class="'+(state.city==='hyd'?'sel':'')+'" data-city="hyd" aria-pressed="'+(state.city==='hyd')+'">Hyderabad · HYD</button>'+
+  '<span class="soonlabel">'+t('allMetros')+' · '+t('comingSoon')+'</span>'+
+  METROS.map(function(m){return '<button class="soonbtn" disabled aria-disabled="true" title="'+m[0]+' ('+m[1]+') — '+t('metrosSoon')+'">'+m[0]+' · '+m[1]+'</button>'}).join('');
+ $('langseg').innerHTML=[['en','English'],['te','తెలుగు'],['hi','हिंदी']].map(function(x){
+  return '<button class="'+(state.lang===x[0]?'sel':'')+'" data-lang="'+x[0]+'" aria-pressed="'+(state.lang===x[0])+'">'+x[1]+'</button>'}).join('');
+ document.querySelectorAll('[data-city]').forEach(function(b){b.onclick=function(){setCity(b.dataset.city)}});
+ document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+}
+function mapSVG(mode){
+ var c=C(),route=mode==='live'?'M70,300 C170,250 190,205 285,180 S455,105 555,55':'M90,285 C180,255 215,215 300,190 S450,120 540,80';
+ var top=c.corridors.slice().sort(function(a,b){return b[1]-a[1]});
+ return '<div class="map"><svg viewBox="0 0 620 350" role="img" aria-label="Simulated live map around '+c.name+' airport">'+
+ '<rect width="620" height="350" fill="#e9f6ea"/><path d="M0,70 C150,40 260,95 420,55 L620,85 L620,0 L0,0Z" fill="#cfeaff"/><path d="M0,350 L0,285 C130,310 230,275 360,320 L620,290 L620,350Z" fill="#d9f0dc"/>'+
+ '<g fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"><path d="M-10,250 C150,220 300,245 630,150"/><path d="M110,360 C160,240 230,150 360,-10"/><path d="M300,360 C350,250 470,190 630,190"/><path d="M-10,130 C180,150 390,95 630,115"/></g>'+
+ '<g fill="none" stroke="#f7cf7a" stroke-width="5" stroke-dasharray="14 12"><path d="M-10,250 C150,220 300,245 630,150"/><path d="M110,360 C160,240 230,150 360,-10"/></g>'+
+ '<g font-family="Nunito" font-weight="900"><rect x="30" y="238" width="150" height="48" rx="14" fill="#0a2a4a"/><text x="105" y="259" text-anchor="middle" fill="#fff" font-size="15">✈ '+c.code+' Arrivals</text><text x="105" y="277" text-anchor="middle" fill="#bfe4fb" font-size="12">'+c.short+'</text>'+
+ '<rect x="438" y="28" width="164" height="44" rx="14" fill="#fff"/><text x="520" y="55" text-anchor="middle" fill="#0a2a4a" font-size="15">'+c.main+' · '+c.mins+'m</text>'+
+ '<circle cx="300" cy="190" r="34" fill="#ff751833"/><circle cx="300" cy="190" r="19" fill="#ff751855"/><text x="300" y="196" text-anchor="middle" font-size="15" fill="#d95d05">'+top[0][1]+'</text>'+
+ '<circle cx="455" cy="128" r="27" fill="#1677e033"/><text x="455" y="134" text-anchor="middle" font-size="14" fill="#1677e0">'+top[1][1]+'</text>'+
+ '<circle cx="180" cy="112" r="25" fill="#0a9d6233"/><text x="180" y="118" text-anchor="middle" font-size="14" fill="#087f52">'+top[2][1]+'</text></g>'+
+ '<path id="routePath" d="'+route+'" fill="none" stroke="#1677e0" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 15"/>'+
+ '<circle cx="70" cy="300" r="12" fill="#0a9d62" stroke="#fff" stroke-width="5"/><circle cx="555" cy="55" r="13" fill="#ff7518" stroke="#fff" stroke-width="5"/>'+
+ '<g id="cab"><circle r="25" fill="#0a2a4a" stroke="#fff" stroke-width="5"/><text text-anchor="middle" dy="8" font-size="24">🚕</text></g></svg>'+
+ '<div class="mapbadge">● '+(mode==='live'?t('liveGps'):c.code+' '+t('demandLive'))+'</div><div class="mapbadge right">'+(mode==='live'?'ETA <span id="eta">'+c.mins+'</span> '+t('min'):c.waiting+' '+t('waitingWord'))+'</div></div>';
+}
+function animateCab(speed){
+ var path=document.querySelector('#routePath'),cab=document.querySelector('#cab');if(!path||!cab)return;
+ var len=path.getTotalLength(),p=0.04,c=C();
+ function place(){var pt=path.getPointAtLength(len*p);cab.setAttribute('transform','translate('+pt.x+','+pt.y+')')}
+ place();
+ var tm=setInterval(function(){p+=speed;if(p>0.94)p=0.94;place();
+   var eta=$('eta');if(eta)eta.textContent=Math.max(4,Math.round(c.mins-(p*(c.mins-4))));
+   var dist=$('distLeft');if(dist)dist.textContent=(c.dist*(1-p)).toFixed(1)+' km';
+   var spd=$('speed');if(spd)spd.textContent=(36+Math.round(Math.sin(Date.now()/900)*9))+' km/h';
+ },180);timers.push(tm);
+}
+function passengerRows(withBoard){
+ return C().passengers.map(function(p,i){
+  return '<div class="passenger"><div class="avatar sm '+p.cls+'">'+p.initials+'</div><div class="grow"><h3>'+p.name+' <span style="color:#f59e0b">★ '+p.rating+'</span></h3><div class="muted small">'+p.drop+'<br>🧳 '+p.bags+' · Flight '+C().flight+'</div></div>'+
+  (withBoard?'<button class="board '+(state.boarded[i]?'on':'')+'" data-board="'+i+'">'+(state.boarded[i]?t('boarded'):t('markBoarded'))+'</button>':'<button class="iconbtn" data-call="'+p.name+'" aria-label="Call '+p.name+'">📞</button><button class="iconbtn" data-msg="'+p.name+'" aria-label="Message '+p.name+'">💬</button>')+'</div>';
+ }).join('');
+}
+function doc(icon,title,sub){return '<div class="doc"><div class="docicon">'+icon+'</div><div class="grow"><h3>'+title+'</h3><div class="muted small">'+sub+'</div></div><div class="check">✓</div></div>'}
+function screens(){
+ var s=state.screen,c=C();
+ if(s==='login')return {html:'<div class="screen"><span class="pill orange">'+t('driverApp')+' · '+c.code+' · '+c.name.toUpperCase()+'</span><h1>'+t('welcome')+'<br>Srinivas Rao 👋</h1><p class="sub">'+t('loginSub')+'</p>'+
+ '<label>'+t('launch')+'</label><div class="citycards">'+
+ '<button class="citycard '+(state.city==='vizag'?'sel':'')+'" data-citycard="vizag">🌊 Visakhapatnam · VTZ<small>MVP Colony · Seethammadhara · Madhurawada · Gajuwaka · NAD · Rushikonda · Dwaraka Nagar</small></button>'+
+ '<button class="citycard '+(state.city==='hyd'?'sel':'')+'" data-citycard="hyd">🏙️ Hyderabad · HYD<small>HITEC City · Gachibowli · Banjara Hills · Secunderabad · Kukatpally · LB Nagar · Begumpet</small></button>'+
+ '<div class="citycard sooncard" aria-disabled="true">✈ '+t('allMetros')+' <span class="soon">'+t('comingSoon')+'</span><small>'+t('metrosSoon')+'</small><div class="metrochips">'+METROS.map(function(m){return '<span class="metrochip">'+m[0]+' · '+m[1]+'</span>'}).join('')+'</div></div></div>'+
+ '<div class="card"><div class="row"><div class="avatar">SR</div><div class="grow"><h2>Srinivas Rao</h2><div class="muted">★ 4.9 · 1,284 '+t('tripsWord')+' · Ertiga '+c.plate+'</div></div><span class="pill green">'+t('verified')+'</span></div></div>'+
+ '<div class="card"><label for="phone">'+t('mobile')+'</label><input class="input" id="phone" inputmode="tel" value="+91 98765 43210"><p class="muted small">'+t('otpNote')+'</p></div>'+
+ '<div class="hint">✈ FlightPool drivers earn more per airport run: 3 pooled fares, toll/parking covered, zero commission on your first 2 trips daily. Language: English · తెలుగు · हिंदी — switch anytime at the top.</div><p class="demo">'+t('demoNote')+'</p></div>',
+ cta:t('sendOtp'),action:function(){go('otp')},
+ bind:function(){document.querySelectorAll('[data-citycard]').forEach(function(b){b.onclick=function(){setCity(b.dataset.citycard)}})}};
+ if(s==='otp')return {html:'<div class="screen"><span class="pill">OTP · '+c.code+'</span><h1>'+t('enterOtp')+'</h1><p class="sub">'+t('otpSub')+' <b>4821</b>.</p>'+
+ '<div class="card"><label>4-digit OTP</label><div class="otp"><input class="input" maxlength="1" inputmode="numeric" value="4"><input class="input" maxlength="1" inputmode="numeric" value="8"><input class="input" maxlength="1" inputmode="numeric" value="2"><input class="input" maxlength="1" inputmode="numeric" value="1"></div><div class="err" id="err"></div><button class="secondary" id="resend">'+t('resend')+'</button></div>'+
+ '<div class="hint">🔒 Never share your OTP. FlightPool will never call and ask for it.</div></div>',
+ cta:t('verifyContinue'),action:function(){var v=[].map.call(document.querySelectorAll('.otp input'),function(i){return i.value}).join('');if(v!=='4821'){$('err').textContent=t('otpWrong');return}state.loggedIn=true;go('kyc')},
+ bind:function(){$('resend').onclick=function(){toast('Demo OTP: 4821')};document.querySelectorAll('.otp input').forEach(function(inp,i,all){inp.oninput=function(){if(inp.value&&all[i+1])all[i+1].focus()}})}};
+ if(s==='kyc')return {html:'<div class="screen"><span class="pill green">'+t('kycOk')+'</span><h1>'+t('docs')+'</h1><p class="sub">'+t('docsSub')+'</p>'+
+ '<div class="card">'+
+ doc('🪪','Driving licence',c.licence+' · Valid till Mar 2029')+
+ doc('🚗','Registration (RC)','Maruti Ertiga · '+c.plate+' · 6-seater')+
+ doc('🛡️','Insurance','Commercial policy · Valid till Nov 2026')+
+ doc('✅','Permit & fitness',c.permit+' · Fitness valid')+
+ doc('👤','Police verification','Verified Jan 2026 · Background check clear')+'</div>'+
+ '<div class="alert amber">⚠️ '+x('alertInsurance')+'<br>'+x('alertPolice')+'</div>'+'<div class="card"><div class="row"><div style="font-size:52px">🚕</div><div class="grow"><h2>Maruti Suzuki Ertiga</h2><div class="muted">'+c.plate+' · Silver · CNG + Petrol</div><div style="margin-top:9px"><span class="pill">6 seats</span> <span class="pill green">Boot: 4 bags</span> <span class="pill orange">Pool-ready</span></div></div></div></div><button class="secondary" data-go="docsx">'+x('docsx')+' →</button><button class="secondary" data-go="training">'+x('training')+' →</button><button class="secondary" data-go="compliance">⚖️ '+y('compliance')+' →</button><button class="secondary" data-go="legal">📜 '+y('legal')+(state.termsAccepted?' ✓':'')+' →</button></div>',
+ cta:t('goHome'),action:function(){go('home')}};
+ if(s==='home')return {html:'<div class="screen"><div class="row"><div class="grow"><span class="pill '+(state.online?'green':'')+'">'+(state.online?t('online'):t('offline'))+'</span><h1 style="margin-top:14px">'+(state.online?t('finding'):t('ready'))+'</h1></div><div class="avatar orange">SR</div></div>'+
+ '<p class="sub">'+c.airport+' '+t('busy')+' '+c.waiting+' '+t('looking')+'</p>'+
+ '<div class="card"><div class="row"><div class="grow"><h2>'+(state.online?t('onlineAccept'):t('goOnline'))+'</h2><div class="muted">'+(state.online?t('visible')+' ('+c.code+')':t('turnOn'))+'</div></div><button class="toggle '+(state.online?'on':'')+'" id="onlineToggle" aria-label="Toggle online status" aria-pressed="'+state.online+'"></button></div></div>'+
+ '<div class="stats"><div class="stat"><b>'+inr(c.baseToday)+'</b><span>'+t('today')+'</span></div><div class="stat"><b>'+c.baseTrips+'</b><span>'+t('trips')+'</span></div><div class="stat"><b>★ 4.9</b><span>'+t('rating')+'</span></div></div>'+
+ mapSVG('home')+
+ '<div class="card"><h2>'+t('demand')+'</h2><p class="muted small" style="margin-top:0">'+t('waitingAt')+' '+c.code+' '+t('rightNow')+'</p><div class="chips">'+
+ c.corridors.map(function(x,i){return '<button class="chip '+(i===0?'sel':'')+'" data-corridor="'+x[0]+' · '+x[1]+'">'+x[0]+' · '+x[1]+'</button>'}).join('')+'</div>'+
+ '<p class="hint" style="margin:16px 0 0">💡 '+c.main+' is surging: +'+inr(c.bonus)+' pool bonus on your next '+c.main+' trip.</p></div>'+
+ '<div class="card"><div class="row"><div class="grow"><h2>'+x('hub')+'</h2><div class="muted small">'+x('hubSub')+'</div></div><span class="pill orange">#'+D().queuePos+' '+x('queuePos')+'</span></div><div style="height:14px"></div>'+hubGrid()+'</div></div>',
+ cta:state.online?t('seeRequest'):t('goOnlineBtn'),ctaClass:state.online?'':'green',
+ action:function(){if(!state.online){state.online=true;render();toast(t('youAreOnline')+' · '+c.code)}else{state.requestTimer=30;state.boarded=[true,true,false];go('request')}},
+ bind:function(){$('onlineToggle').onclick=function(){state.online=!state.online;render();toast(state.online?t('youAreOnline'):t('youAreOffline'))};
+  document.querySelectorAll('[data-corridor]').forEach(function(b){b.onclick=function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');toast(b.dataset.corridor+' '+t('waitingWord'))}});animateCab(0.0015)}};
+ if(s==='request')return {html:'<div class="screen"><div class="row"><span class="pill orange">🔥 '+t('poolRequest')+' · '+c.main.toUpperCase()+'</span><span class="grow"></span><span class="pill red" id="timerPill">'+state.requestTimer+t('toAccept')+'</span></div>'+
+ '<h1>'+t('passengersOne')+'<br>'+c.main+' — '+t('oneRun')+'</h1><p class="sub">Flight '+c.flight+' '+t('landed')+' '+c.landed+' · '+t('verifiedPnr')+'</p>'+
+ '<div class="timerbar"><i id="timerFill" style="width:100%"></i></div><div style="height:16px"></div>'+
+ '<div class="card"><div class="row"><div class="grow"><div class="muted">'+t('youEarn')+'</div><div class="fare">'+inr(earnReq())+'</div><div class="muted">'+inr(fareTotal())+' '+t('fareWord')+' + '+inr(c.bonus)+' '+t('bonusWord')+' − '+inr(c.commission)+' '+t('commissionWord')+' · +'+inr(Math.round(D().deadKm*D().deadRate))+' '+x('deadKm')+(state.evMode?' · +'+inr(D().evBonus)+' '+x('greenBonus'):'')+'</div></div><span class="pill green">+'+inr(c.bonus)+' '+t('bonusWord')+'</span></div>'+
+ '<div class="grid2" style="margin-top:18px"><div class="kv"><span>'+t('pickup')+'</span><b>'+c.pillar+'</b></div><div class="kv"><span>'+t('distPickup')+'</span><b>'+c.pickupKm+' · '+c.pickupMins+' '+t('min')+'</b></div><div class="kv"><span>'+t('tripDist')+'</span><b>'+c.dist+' km</b></div><div class="kv"><span>'+t('estTime')+'</span><b>'+c.mins+' '+t('min')+'</b></div></div></div>'+
+ '<div class="card"><h2>'+t('yourPassengers')+'</h2>'+passengerRows(false)+'<p class="hint" style="margin:16px 0 0">🧳 '+t('luggage')+'</p></div></div>',
+ cta:t('accept')+' · '+inr(earnReq())+' →',secondary:t('decline'),secondaryClass:'danger',
+ action:function(){toast(t('accepted'));go('pickup')},
+ secondaryAction:function(){toast(t('declinedMsg'));go('home')},
+ bind:function(){bindPassengerButtons();var tm=setInterval(function(){state.requestTimer--;var p=$('timerPill'),f=$('timerFill');if(!p){clearInterval(tm);return}p.textContent=state.requestTimer+t('toAccept');f.style.width=(state.requestTimer/30*100)+'%';if(state.requestTimer<=0){clearInterval(tm);toast(t('expired'));go('home')}},1000);timers.push(tm)}};
+ if(s==='pickup')return {html:'<div class="screen"><span class="pill orange">'+t('navigate')+'</span><h1>'+t('headTo')+'</h1><p class="sub">'+c.airport+' · '+c.pillar+' · '+c.pickupKm+' · ~'+c.pickupMins+' '+t('min')+' '+t('away')+'</p>'+
+ mapSVG('pickup')+
+ '<div class="stats"><div class="stat"><b>'+c.pickupMins+' '+t('min')+'</b><span>'+t('eta')+'</span></div><div class="stat"><b>'+c.pickupKm+'</b><span>'+t('toPickup')+'</span></div><div class="stat"><b>'+c.code+'</b><span>'+c.short+'</span></div></div>'+
+ '<div class="card"><h2>'+t('waitingPickup')+'</h2>'+passengerRows(false)+'</div>'+
+ '<div class="hint">📍 '+t('freeWait')+' '+c.plate+'</div></div>',
+ cta:t('arrivedBtn'),action:function(){go('verify')},
+ bind:function(){bindPassengerButtons();animateCab(0.004)}};
+ if(s==='verify')return {html:'<div class="screen"><span class="pill green">'+t('arrived')+' · '+c.pillar.toUpperCase()+'</span><h1>'+t('verifyBoard')+'</h1><p class="sub">'+t('verifySub')+'</p>'+
+ '<div class="card"><h2>'+t('passengers')+'</h2><div id="boardList">'+passengerRows(true)+'</div></div>'+
+ '<div class="card"><label>'+t('tripOtp')+'</label><div class="otp"><input class="input" maxlength="1" inputmode="numeric" placeholder="–"><input class="input" maxlength="1" inputmode="numeric" placeholder="–"><input class="input" maxlength="1" inputmode="numeric" placeholder="–"><input class="input" maxlength="1" inputmode="numeric" placeholder="–"></div>'+
+ '<div class="err" id="err"></div><button class="secondary" id="demoOtp">'+t('demoOtp')+'</button></div>'+
+ '<div class="hint">🧳 '+t('checkBoot')+'</div></div>',
+ cta:t('startTrip'),
+ action:function(){var v=[].map.call(document.querySelectorAll('.otp input'),function(i){return i.value}).join('');
+   if(state.boarded.indexOf(false)>-1){$('err').textContent=t('boardFirst');return}
+   if(v!=='7392'){$('err').textContent=t('wrongOtp');return}
+   state.drop=0;toast(t('tripStarted')+', Srinivas');go('live')},
+ bind:function(){bindBoard();
+  $('demoOtp').onclick=function(){'7392'.split('').forEach(function(d,i){document.querySelectorAll('.otp input')[i].value=d});toast('Demo OTP filled')};
+  document.querySelectorAll('.otp input').forEach(function(inp,i,all){inp.oninput=function(){if(inp.value&&all[i+1])all[i+1].focus()}})}};
+ if(s==='live'){var p=c.passengers[state.drop];return {html:'<div class="screen"><span class="pill green">'+t('live')+'</span><h1>'+c.main+' '+t('corridor')+'</h1><p class="sub">'+t('nextDrop')+': <b>'+p.name+'</b> · '+p.drop+'</p>'+
+ mapSVG('live')+
+ '<div class="stats"><div class="stat"><b id="distLeft">'+c.dist+' km</b><span>'+t('remaining')+'</span></div><div class="stat"><b id="speed">38 km/h</b><span>'+t('speed')+'</span></div><div class="stat"><b>'+inr(earnReq())+'</b><span>'+t('youEarn')+'</span></div></div>'+
+ '<div class="actions"><button class="action" data-act="share"><span>📍</span>'+t('share')+'</button><button class="action" data-act="support"><span>💬</span>'+t('support')+'</button><button class="action" data-act="nav"><span>🧭</span>'+t('navigateBtn')+'</button><button class="action danger" data-act="sos"><span>🆘</span>'+t('sos')+'</button></div>'+
+ '<div class="card"><h2>'+t('dropOrder')+'</h2><div class="route">'+c.passengers.map(function(x,i){return '<div class="stop '+(i<state.drop?'done':i===state.drop?'next':'')+'"><h3>'+(i+1)+'. '+x.name+(i<state.drop?' '+t('dropped'):'')+'</h3><div class="muted small">'+x.drop+' · '+inr(x.fare)+' '+t('viaUpi')+'</div></div>'}).join('')+'</div></div>'+
+ '<button class="secondary danger" data-go="safety">🛡️ '+x('report')+'</button><div style="height:14px"></div><div class="hint">🛡️ '+t('rideCheck')+'</div></div>',
+ cta:t('arrivedDrop')+' '+(state.drop+1)+' · '+p.name+' →',action:function(){go('drop')},
+ bind:function(){animateCab(0.0035);document.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){openAction(b.dataset.act)}})}}}
+ if(s==='drop'){var p=c.passengers[state.drop],last=state.drop===2;return {html:'<div class="screen"><span class="pill orange">'+t('dropOf')+' '+(state.drop+1)+' '+t('of')+' 3</span><h1>'+p.name+' — '+t('isHome')+'</h1><p class="sub">'+p.drop+'</p>'+
+ '<div class="card"><div class="row"><div class="avatar '+p.cls+'">'+p.initials+'</div><div class="grow"><h2>'+p.name+' · ★ '+p.rating+'</h2><div class="muted">🧳 '+p.bags+' — '+t('helpBags')+'</div></div></div>'+
+ '<div class="line" style="margin-top:14px"><span>'+t('passFare')+'</span><b>'+inr(p.fare)+'</b></div><div class="line"><span>'+t('payment')+'</span><span class="pill green">'+t('upiAuto')+'</span></div><div class="line"><span>'+t('cash')+'</span><b>₹0</b></div></div>'+
+ (last?'<div class="hint">🎉 '+t('lastDrop')+'</div>':'<div class="card"><h2>'+t('nextDrop')+'</h2><div class="row" style="margin-top:12px"><div class="avatar sm '+c.passengers[state.drop+1].cls+'">'+c.passengers[state.drop+1].initials+'</div><div class="grow"><h3>'+c.passengers[state.drop+1].name+'</h3><div class="muted small">'+c.passengers[state.drop+1].drop+'</div></div><span class="pill">~9 '+t('min')+'</span></div></div>')+'</div>',
+ cta:last?t('confirmFinish'):t('confirmNext'),
+ action:function(){if(last){go('complete')}else{state.drop++;toast(p.name+' '+t('droppedSafely'));go('live')}}}}
+ if(s==='complete')return {html:'<div class="screen"><div style="text-align:center"><span class="pill green">'+t('complete')+'</span><h1>'+t('youEarned')+' '+inr(earnNet())+'</h1><p class="sub">'+c.code+' → '+c.main+' · '+c.dist+' km · '+(c.mins+1)+' '+t('min')+' · 3 '+t('passengers').toLowerCase()+'</p><div class="stars">★★★★★</div><p class="muted"><b>5.0</b> '+t('fromPassengers')+'</p></div>'+
+ '<div class="card"><h2>'+t('fareBreak')+'</h2>'+
+ '<div class="line"><span>'+t('pooledFares')+'</span><b>'+inr(fareTotal())+'</b></div>'+
+ '<div class="line"><span>'+c.main+' '+t('surgeBonus')+'</span><b style="color:var(--green)">+ '+inr(c.bonus)+'</b></div>'+
+ '<div class="line"><span>'+c.tollLabel+'</span><b style="color:var(--green)">+ '+inr(c.toll)+'</b></div>'+
+ '<div class="line"><span>'+t('tip')+'</span><b style="color:var(--green)">+ '+inr(c.tip)+'</b></div>'+
+ '<div class="line"><span>'+x('deadKm')+' ('+D().deadKm+' km × '+inr(D().deadRate)+')</span><b style="color:var(--green)">+ '+inr(Math.round(D().deadKm*D().deadRate))+'</b></div>'+
+ (state.evMode?'<div class="line"><span>'+x('greenBonus')+'</span><b style="color:var(--green)">+ '+inr(D().evBonus)+'</b></div>':'')+
+ '<div class="line"><span>'+t('commission')+'</span><b style="color:var(--red)">− '+inr(c.commission)+'</b></div>'+
+ '<div class="line total"><span>'+t('netEarn')+'</span><span>'+inr(earnNet())+'</span></div>'+
+ '<p class="muted small">'+t('payoutNote')+'</p></div>'+
+ '<div class="stats"><div class="stat"><b>'+inr(c.baseToday+earnNet())+'</b><span>'+t('todayTotal')+'</span></div><div class="stat"><b>'+(c.baseTrips+1)+'</b><span>'+t('tripsToday')+'</span></div><div class="stat"><b>★ 4.92</b><span>'+t('newRating')+'</span></div></div>'+
+ '<div class="card"><h2>'+x('wallet')+'</h2><div class="line"><span>'+x('deadKm')+'</span><b style="color:var(--green)">+ '+inr(Math.round(D().deadKm*D().deadRate))+'</b></div><div class="line"><span>'+x('cashDue')+'</span><b>'+(state.cashConfirmed?'₹0 ✓':inr(D().cashDue))+'</b></div><button class="secondary" data-go="wallet">'+x('wallet')+' →</button><button class="secondary" data-go="quests">'+x('quests')+' →</button></div><div class="hint">🏆 '+c.incentive+'</div></div>',
+ cta:t('viewEarnings'),secondary:t('backOnline'),action:function(){go('earnings')},secondaryAction:function(){state.online=true;go('home')}};
+ if(s==='earnings'){var today=state.earnView==='today',todayTotal=c.baseToday+earnNet();
+  return {html:'<div class="screen"><span class="pill orange">'+t('earnings')+' · '+c.code+'</span><h1>'+(today?inr(todayTotal)+' '+t('todayWord'):inr(c.week)+' '+t('thisWeek'))+'</h1><p class="sub">'+(today?(c.baseTrips+1)+' '+t('tripsWord')+' · 5h 40m '+t('onlineHrs'):c.weekTrips+' '+t('tripsWord')+' · 32h '+t('onlineHrs'))+'</p>'+
+ '<div class="seg"><button class="'+(today?'sel':'')+'" data-view="today">'+t('today')+'</button><button class="'+(!today?'sel':'')+'" data-view="week">'+t('thisWeek')+'</button></div>'+
+ '<div class="card"><h2>'+(today?t('byHour'):t('byDay'))+'</h2><div class="chart">'+(today?[['4p',38],['5p',52],['6p',70],['7p',64],['8p',88],['9p',100],['10p',76]]:[['Mon',55],['Tue',62],['Wed',58],['Thu',74],['Fri',92],['Sat',100],['Sun',81]]).map(function(x){return '<div class="col '+(x[1]>=88?'hot':'')+'"><i style="height:'+x[1]*1.25+'px"></i>'+x[0]+'</div>'}).join('')+'</div></div>'+
+ '<div class="card"><h2>'+t('incentives')+'</h2><div class="line"><span>'+c.main+' evening bonus</span><b>80%</b></div><div class="bar"><i style="width:80%"></i></div><p class="muted small">'+c.incentive+'</p>'+
+ '<div class="line"><span>Weekly 45-trip bonus</span><b>'+c.weekTrips+' / 45</b></div><div class="bar"><i style="width:'+Math.round(c.weekTrips/45*100)+'%"></i></div></div>'+
+ '<div class="card"><h2>'+t('payouts')+'</h2><div class="line"><span>Tomorrow · HDFC ••4821</span><b>'+inr(todayTotal)+'</b></div><div class="line"><span>Yesterday · paid ✓</span><b>'+inr(Math.round(c.baseToday*0.94))+'</b></div><p class="muted small">Daily payouts by 10 AM. UPI/card fares settle automatically; any cash fares are reconciled in Wallet & cash before payout.</p></div>'+
+ '<div class="card"><h2>'+t('recentTrips')+'</h2>'+c.recent.map(function(r){return '<div class="line"><span>✈ '+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')+'</div>'+
+ '<div class="card"><h2>'+x('hub')+'</h2><div style="height:6px"></div><div class="hubgrid">'+hubBtn('🏆','quests',x('quests'),x('firstBonus'))+hubBtn('👛','wallet',x('wallet'),x('cashRecon'))+hubBtn('🔮','forecast',x('forecast'),x('guarantee'))+hubBtn('🚦','queue',x('queue'),'#'+D().queuePos)+hubBtn('🧮','guarantee',y('guaranteeCalc'),y('guaranteeCalcSub'))+hubBtn('👥','referral',y('referral'),y('referralSub'))+'</div></div></div>',
+ cta:t('backHome'),action:function(){go('home')},
+ bind:function(){document.querySelectorAll('[data-view]').forEach(function(b){b.onclick=function(){state.earnView=b.dataset.view;render()}})}}}
+ if(s==='profile')return {html:'<div class="screen"><span class="pill">'+t('profile')+' · '+c.code+'</span><h1>Srinivas Rao</h1><p class="sub">'+t('partnerSince')+' · '+c.name+'</p>'+
+ '<div class="card"><div class="row"><div class="avatar orange" style="width:70px;height:70px;font-size:24px">SR</div><div class="grow"><h2>★ 4.92 '+t('rating').toLowerCase()+'</h2><div class="muted">1,291 '+t('tripsWord')+' · 98% acceptance · 0 safety flags</div><div style="margin-top:9px"><span class="pill green">Top rated</span> <span class="pill">Pool Pro</span></div></div></div>'+
+ '<div style="height:14px"></div><div class="line"><span>Cleanliness</span><b>4.9 ★</b></div><div class="bar"><i style="width:98%"></i></div><div class="line"><span>Driving safety</span><b>5.0 ★</b></div><div class="bar"><i style="width:100%"></i></div><div class="line"><span>Pickup punctuality</span><b>4.8 ★</b></div><div class="bar"><i style="width:96%"></i></div></div>'+
+ '<div class="card"><h2>'+t('carDocs')+'</h2>'+doc('🚕','Maruti Ertiga · '+c.plate,'6-seater · Boot fits 4 bags')+doc('🪪','Driving licence','Valid till Mar 2029')+doc('🛡️','Insurance','Valid till Nov 2026')+doc('✅','Permit & fitness',c.permit+' · all valid')+'</div>'+
+ '<div class="card"><h2>'+t('prefs')+'</h2><div class="line"><span>'+t('prefCorridors')+'</span><b>'+c.pref+'</b></div><div class="line"><span>'+t('payoutBank')+'</span><b>HDFC ••4821</b></div>'+
+ '<div class="line"><span>'+t('language')+'</span></div><div class="chips">'+[['en','English'],['te','తెలుగు'],['hi','हिंदी']].map(function(x){return '<button class="chip '+(state.lang===x[0]?'sel':'')+'" data-langchip="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
+ '<div class="line"><span>'+t('emergency')+'</span><b>Lakshmi Rao</b></div></div>'+
+ '<div class="card"><h2>'+y('compliance')+' · '+y('insurance')+' · '+y('legal')+'</h2><button class="secondary" data-go="compliance">⚖️ '+y('compliance')+' →</button><button class="secondary" data-go="insurance">☂️ '+y('insurance')+' →</button><button class="secondary" data-go="referral">👥 '+y('referral')+' →</button><button class="secondary" data-go="legal">📜 '+y('legal')+(state.termsAccepted?' ✓':'')+' →</button></div>'+'<div class="card"><h2>'+x('hub')+'</h2><div style="height:12px"></div>'+hubGrid()+'</div><p class="demo">'+t('demoNote')+'</p></div>',
+ cta:t('backHome'),action:function(){go('home')},
+ bind:function(){document.querySelectorAll('[data-langchip]').forEach(function(b){b.onclick=function(){setLang(b.dataset.langchip)}})}};
+ var extra=extraScreens(s,c);if(extra)return extra;
+ return {html:'',cta:'Continue'};
+}
+var X={
+en:{hub:'Driver Hub',hubSub:'Queue, guarantee calculator, quests, wallet, compliance, insurance, referral, legal, training, EV, safety and rest — everything in one place.',queue:'Airport queue',queueSub:'Your live position for the next pool at arrivals.',forecast:'Tomorrow forecast',forecastSub:'Flight banks, expected passengers and your earnings guarantee.',quests:'Quests & bonuses',questsSub:'First-trip bonus, evening quests and weekly targets.',wallet:'Wallet & cash',walletSub:'Cash reconciliation, dead-km credit and fleet earnings split.',docsx:'Documents & inspection',docsxSub:'Expiry alerts and your vehicle inspection checklist.',training:'Training',trainingSub:'Onboarding modules in your language. Finish to unlock bonuses.',ev:'EV & green pool',evSub:'Charging near the airport and green-pool bonus trips.',safety:'Safety & reports',safetySub:'Report passenger misbehaviour, fraud warnings and post-SOS steps.',rest:'Rest & fatigue',restSub:'Driving hours, mandatory breaks and fatigue check.',rating:'Rating fairness',ratingSub:'How ratings work, unfair-rating protection and appeals.',openHub:'Open Driver Hub →',queuePos:'Queue position',estWait:'Est. wait',driversAhead:'drivers ahead',joinQueue:'Join airport queue →',leaveQueue:'Leave queue',inQueue:'You are in the queue',notInQueue:'You are not in the queue',tomorrowBanks:'Tomorrow · flight banks',flightBank:'Flight bank',expectedPax:'expected passengers',driversNeeded:'drivers needed',guarantee:'Earnings guarantee',guaranteeSub:'Stay online for the full bank window. If FlightPool sends you less, we top up the difference.',acceptShift:'Accept guarantee shift →',shiftAccepted:'Guarantee shift accepted ✓',deadKm:'Dead-km compensation',deadKmSub:'Empty km to pickup and after drop are paid per km, so a pool never leaves you out of pocket.',firstBonus:'First-trip bonus',firstBonusSub:'Complete your first pool trip of the day and claim the bonus. Zero commission on your first 2 trips daily.',claim:'Claim bonus',claimed:'Claimed ✓',eveningQuest:'Evening corridor quest',weeklyQuest:'Weekly trips quest',airportQuest:'Airport specialist quest',streak:'day streak',cashRecon:'Cash reconciliation',cashSub:'Cash fares must match the app ledger. Deposit or adjust against payouts before midnight.',cashDue:'Cash to reconcile',cashTrips:'cash trips today',confirmCash:'Confirm cash reconciliation →',cashConfirmed:'Cash reconciled ✓',upiCollected:'UPI / card collected',fleetSplit:'Fleet owner earnings split',fleetSub:'If you drive a fleet car, earnings split automatically after commission. Owner-driver? You keep 100%.',ownerShare:'Fleet owner share',yourShare:'Your share',payoutLedger:'Payout ledger',gstInvoice:'GST invoice for this week is ready in the ledger.',expiryAlerts:'Expiry alerts',renew:'Renew / upload',renewed:'Renewal started ✓',inspection:'Vehicle inspection',inspectionSub:'Tap each item you have checked today. All 8 must pass before airport queue entry.',scheduleInspection:'Schedule full inspection →',inspectionScore:'Inspection score',trainingDone:'Module complete ✓',startModule:'Mark complete',certificate:'Pool Pro certificate unlocks after all 5 modules.',battery:'Battery',greenPool:'Green pool mode',greenSub:'EV drivers get priority for green pools and a bonus on every pooled trip.',chargingNear:'Charging near airport',reserveCharger:'Reserve charger',reserved:'Charger reserved ✓',co2:'CO₂ saved this week',report:'Report passenger misbehaviour',reportSub:'Reports are confidential. The passenger is never pooled with you again while we review.',submitReport:'Submit report →',reportSent:'Report sent. Safety team will review within 24 hours ✓',fraudWarn:'Fraud & GPS-spoofing warning',fraudSub:'Fake trips, GPS spoofing, OTP sharing and colluding passengers lead to permanent deactivation. FlightPool detects route and location anomalies automatically.',postSos:'After an SOS',lostProperty:'Lost property chain',drivingToday:'Driving today',continuous:'Continuous driving',maxHours:'Daily limit',startBreak:'Start 20-min break →',endBreak:'End break · back online',onBreak:'You are on a break',breakSub:'Breaks never hurt your queue position, quests or guarantee. Fatigue rules protect you and your passengers.',fatigueCheck:'Fatigue self-check',ratingFair:'Rating fairness',ratingSub:'One unfair rating cannot hurt you. Ratings older than 90 days fade, and safety-flagged trips are reviewed by a human.',appeal:'Appeal a rating',submitAppeal:'Submit appeal →',appealSent:'Appeal submitted. Decision within 48 hours ✓',unfairExcluded:'unfair 1★ ratings excluded this month',ratingDecay:'Rating decay: last 90 days count most.',backHub:'Back to Driver Hub →',prePosition:'Pre-position here',supplyGap:'Supply gap',evOn:'Green pool ON',evOff:'Green pool OFF',greenBonus:'green bonus / trip',restSafe:'Safe to drive',questProgress:'progress',bonusUnlocked:'Bonus unlocked',viewForecast:'See tomorrow forecast →',alertInsurance:'Insurance renews in 21 days — upload the new policy before it expires.',alertFitness:'Fitness certificate due in 45 days — book the RTO slot this week.',alertPolice:'Annual police verification due in 18 days — free at the airport help desk.'},
+te:{hub:'డ్రైవర్ హబ్',hubSub:'క్యూ, గ్యారంటీ కాలిక్యులేటర్, క్వెస్ట్‌లు, వాలెట్, సమ్మతి, భీమా, రెఫరల్, చట్ట నిబంధనలు, శిక్షణ, EV, భద్రత, విశ్రాంతి — అన్నీ ఒకే చోట.',queue:'ఎయిర్‌పోర్ట్ క్యూ',queueSub:'ఆగమనాల వద్ద తదుపరి పూల్ కోసం మీ లైవ్ స్థానం.',forecast:'రేపటి అంచనా',forecastSub:'ఫ్లైట్ బ్యాంకులు, అంచనా ప్రయాణికులు, మీ సంపాదన గ్యారంటీ.',quests:'క్వెస్ట్‌లు & బోనస్‌లు',questsSub:'మొదటి ట్రిప్ బోనస్, సాయంత్రం క్వెస్ట్‌లు, వారపు లక్ష్యాలు.',wallet:'వాలెట్ & నగదు',walletSub:'నగదు సరిపోలిక, డెడ్-కి.మీ క్రెడిట్, ఫ్లీట్ సంపాదన విభజన.',docsx:'పత్రాలు & తనిఖీ',docsxSub:'గడువు హెచ్చరికలు, మీ వాహన తనిఖీ జాబితా.',training:'శిక్షణ',trainingSub:'మీ భాషలో ఆన్‌బోర్డింగ్ మాడ్యూళ్లు. బోనస్ కోసం పూర్తి చేయండి.',ev:'EV & గ్రీన్ పూల్',evSub:'ఎయిర్‌పోర్ట్ దగ్గర ఛార్జింగ్, గ్రీన్-పూల్ బోనస్ ట్రిప్‌లు.',safety:'భద్రత & నివేదికలు',safetySub:'ప్రయాణికుడి దురుసు ప్రవర్తన నివేదించండి, మోసం హెచ్చరికలు, SOS తర్వాత చర్యలు.',rest:'విశ్రాంతి & అలసట',restSub:'డ్రైవింగ్ గంటలు, తప్పనిసరి విరామాలు, అలసట తనిఖీ.',rating:'రేటింగ్ న్యాయం',ratingSub:'రేటింగ్‌లు ఎలా పనిచేస్తాయి, అన్యాయ రేటింగ్ రక్షణ, అప్పీళ్లు.',openHub:'డ్రైవర్ హబ్ తెరవండి →',queuePos:'క్యూ స్థానం',estWait:'అంచనా వేచి ఉండటం',driversAhead:'డ్రైవర్లు ముందున్నారు',joinQueue:'ఎయిర్‌పోర్ట్ క్యూలో చేరండి →',leaveQueue:'క్యూ వదిలివేయండి',inQueue:'మీరు క్యూలో ఉన్నారు',notInQueue:'మీరు క్యూలో లేరు',tomorrowBanks:'రేపు · ఫ్లైట్ బ్యాంకులు',flightBank:'ఫ్లైట్ బ్యాంక్',expectedPax:'అంచనా ప్రయాణికులు',driversNeeded:'కావాల్సిన డ్రైవర్లు',guarantee:'సంపాదన గ్యారంటీ',guaranteeSub:'పూర్తి బ్యాంక్ సమయం ఆన్‌లైన్‌లో ఉండండి. తక్కువ వస్తే తేడాను మేము భరిస్తాము.',acceptShift:'గ్యారంటీ షిఫ్ట్ స్వీకరించండి →',shiftAccepted:'గ్యారంటీ షిఫ్ట్ స్వీకరించబడింది ✓',deadKm:'డెడ్-కి.మీ పరిహారం',deadKmSub:'పికప్‌కి, డ్రాప్ తర్వాత ఖాళీ కి.మీలకు చెల్లిస్తాము, పూల్ వల్ల నష్టం ఉండదు.',firstBonus:'మొదటి ట్రిప్ బోనస్',firstBonusSub:'ఈరోజు మొదటి పూల్ ట్రిప్ పూర్తి చేసి బోనస్ తీసుకోండి. రోజూ మొదటి 2 ట్రిప్‌లకు కమీషన్ లేదు.',claim:'బోనస్ తీసుకోండి',claimed:'తీసుకున్నారు ✓',eveningQuest:'సాయంత్రం కారిడార్ క్వెస్ట్',weeklyQuest:'వారపు ట్రిప్‌ల క్వెస్ట్',airportQuest:'ఎయిర్‌పోర్ట్ నిపుణుడి క్వెస్ట్',streak:'రోజుల స్ట్రీక్',cashRecon:'నగదు సరిపోలిక',cashSub:'నగదు ఛార్జీలు యాప్ లెడ్జర్‌తో సరిపోవాలి. అర్ధరాత్రి లోపు డిపాజిట్ చేయండి లేదా చెల్లింపుల్లో సర్దుబాటు చేయండి.',cashDue:'సరిపోల్చాల్సిన నగదు',cashTrips:'ఈరోజు నగదు ట్రిప్‌లు',confirmCash:'నగదు సరిపోలిక ధృవీకరించండి →',cashConfirmed:'నగదు సరిపోలింది ✓',upiCollected:'UPI / కార్డ్ వసూలు',fleetSplit:'ఫ్లీట్ యజమాని సంపాదన విభజన',fleetSub:'ఫ్లీట్ కారు నడిపితే కమీషన్ తర్వాత సంపాదన ఆటోమేటిక్‌గా విడిపోతుంది. మీదే కారైతే 100% మీదే.',ownerShare:'ఫ్లీట్ యజమాని వాటా',yourShare:'మీ వాటా',payoutLedger:'చెల్లింపుల లెడ్జర్',gstInvoice:'ఈ వారం GST ఇన్‌వాయిస్ లెడ్జర్‌లో సిద్ధంగా ఉంది.',expiryAlerts:'గడువు హెచ్చరికలు',renew:'పునరుద్ధరించండి / అప్‌లోడ్',renewed:'పునరుద్ధరణ ప్రారంభమైంది ✓',inspection:'వాహన తనిఖీ',inspectionSub:'ఈరోజు తనిఖీ చేసిన ప్రతి అంశాన్ని నొక్కండి. క్యూ ప్రవేశానికి 8 అంశాలూ పాస్ కావాలి.',scheduleInspection:'పూర్తి తనిఖీ షెడ్యూల్ చేయండి →',inspectionScore:'తనిఖీ స్కోరు',trainingDone:'మాడ్యూల్ పూర్తయింది ✓',startModule:'పూర్తయినట్టు గుర్తించండి',certificate:'5 మాడ్యూళ్లు పూర్తయితే Pool Pro సర్టిఫికెట్ వస్తుంది.',battery:'బ్యాటరీ',greenPool:'గ్రీన్ పూల్ మోడ్',greenSub:'EV డ్రైవర్లకు గ్రీన్ పూల్‌లలో ప్రాధాన్యత, ప్రతి పూల్ ట్రిప్‌కి బోనస్.',chargingNear:'ఎయిర్‌పోర్ట్ దగ్గర ఛార్జింగ్',reserveCharger:'ఛార్జర్ రిజర్వ్ చేయండి',reserved:'ఛార్జర్ రిజర్వ్ అయింది ✓',co2:'ఈ వారం ఆదా చేసిన CO₂',report:'ప్రయాణికుడి దురుసు ప్రవర్తన నివేదించండి',reportSub:'నివేదికలు గోప్యంగా ఉంటాయి. సమీక్ష వరకు ఆ ప్రయాణికుడు మీతో మళ్లీ పూల్ కాడు.',submitReport:'నివేదిక పంపండి →',reportSent:'నివేదిక పంపబడింది. భద్రతా బృందం 24 గంటల్లో సమీక్షిస్తుంది ✓',fraudWarn:'మోసం & GPS-స్పూఫింగ్ హెచ్చరిక',fraudSub:'నకిలీ ట్రిప్‌లు, GPS స్పూఫింగ్, OTP షేరింగ్, కుమ్మక్కు ప్రయాణికులు — శాశ్వత తొలగింపు. మార్గ, లొకేషన్ అసాధారణతలు ఆటోమేటిక్‌గా గుర్తిస్తాము.',postSos:'SOS తర్వాత',lostProperty:'కోల్పోయిన వస్తువుల గొలుసు',drivingToday:'ఈరోజు డ్రైవింగ్',continuous:'వరుస డ్రైవింగ్',maxHours:'రోజు పరిమితి',startBreak:'20 నిమిషాల విరామం ప్రారంభించండి →',endBreak:'విరామం ముగించి మళ్లీ ఆన్‌లైన్',onBreak:'మీరు విరామంలో ఉన్నారు',breakSub:'విరామం వల్ల క్యూ స్థానం, క్వెస్ట్‌లు, గ్యారంటీ దెబ్బతినవు. అలసట నియమాలు మిమ్మల్ని, ప్రయాణికులను కాపాడతాయి.',fatigueCheck:'అలసట స్వీయ-తనిఖీ',ratingFair:'రేటింగ్ న్యాయం',ratingSub:'ఒక అన్యాయ రేటింగ్ మిమ్మల్ని దెబ్బతీయదు. 90 రోజుల పైబడిన రేటింగ్‌లు తగ్గుతాయి, భద్రతా ట్రిప్‌లను మనిషి సమీక్షిస్తాడు.',appeal:'రేటింగ్‌పై అప్పీల్ చేయండి',submitAppeal:'అప్పీల్ పంపండి →',appealSent:'అప్పీల్ పంపబడింది. 48 గంటల్లో నిర్ణయం ✓',unfairExcluded:'ఈ నెల తొలగించిన అన్యాయ 1★ రేటింగ్‌లు',ratingDecay:'రేటింగ్ తగ్గుదల: చివరి 90 రోజులే ముఖ్యం.',backHub:'డ్రైవర్ హబ్‌కి తిరిగి →',prePosition:'ఇక్కడ ముందుగా ఉండండి',supplyGap:'సరఫరా లోటు',evOn:'గ్రీన్ పూల్ ఆన్',evOff:'గ్రీన్ పూల్ ఆఫ్',greenBonus:'గ్రీన్ బోనస్ / ట్రిప్',restSafe:'డ్రైవ్ చేయడం సురక్షితం',questProgress:'పురోగతి',bonusUnlocked:'బోనస్ అన్‌లాక్ అయింది',viewForecast:'రేపటి అంచనా చూడండి →',alertInsurance:'భీమా 21 రోజుల్లో పునరుద్ధరించాలి — గడువు ముందే కొత్త పాలసీ అప్‌లోడ్ చేయండి.',alertFitness:'ఫిట్‌నెస్ సర్టిఫికెట్ 45 రోజుల్లో — ఈ వారం RTO స్లాట్ బుక్ చేయండి.',alertPolice:'వార్షిక పోలీస్ ధృవీకరణ 18 రోజుల్లో — ఎయిర్‌పోర్ట్ హెల్ప్ డెస్క్ వద్ద ఉచితం.'},
+hi:{hub:'ड्राइवर हब',hubSub:'क्यू, क्वेस्ट, वॉलेट, दस्तावेज़, प्रशिक्षण, EV, सुरक्षा और आराम — सब एक जगह।',queue:'एयरपोर्ट क्यू',queueSub:'अराइवल पर अगले पूल के लिए आपकी लाइव स्थिति।',forecast:'कल का पूर्वानुमान',forecastSub:'फ़्लाइट बैंक, अपेक्षित यात्री और आपकी कमाई गारंटी।',quests:'क्वेस्ट और बोनस',questsSub:'पहली ट्रिप बोनस, शाम के क्वेस्ट और साप्ताहिक लक्ष्य।',wallet:'वॉलेट और नकद',walletSub:'नकद मिलान, डेड-km क्रेडिट और फ़्लीट कमाई बँटवारा।',docsx:'दस्तावेज़ और निरीक्षण',docsxSub:'समाप्ति अलर्ट और वाहन निरीक्षण चेकलिस्ट।',training:'प्रशिक्षण',trainingSub:'आपकी भाषा में ऑनबोर्डिंग मॉड्यूल। बोनस के लिए पूरे करें।',ev:'EV और ग्रीन पूल',evSub:'एयरपोर्ट के पास चार्जिंग और ग्रीन-पू्ल बोनस ट्रिप।',safety:'सुरक्षा और रिपोर्ट',safetySub:'यात्री दुर्व्यवहार रिपोर्ट, धोखाधड़ी चेतावनी और SOS के बाद के कदम।',rest:'आराम और थकान',restSub:'ड्राइविंग घंटे, अनिवार्य ब्रेक और थकान जाँच।',rating:'रेटिंग निष्पक्षता',ratingSub:'रेटिंग कैसे काम करती है, अनुचित रेटिंग सुरक्षा और अपील।',openHub:'ड्राइवर हब खोलें →',queuePos:'क्यू स्थिति',estWait:'अनुमानित प्रतीक्षा',driversAhead:'ड्राइवर आगे',joinQueue:'एयरपोर्ट क्यू में शामिल हों →',leaveQueue:'क्यू छोड़ें',inQueue:'आप क्यू में हैं',notInQueue:'आप क्यू में नहीं हैं',tomorrowBanks:'कल · फ़्लाइट बैंक',flightBank:'फ़्लाइट बैंक',expectedPax:'अपेक्षित यात्री',driversNeeded:'चाहिए ड्राइवर',guarantee:'कमाई गारंटी',guaranteeSub:'पूरे बैंक समय ऑनलाइन रहें। कम मिले तो अंतर हम भरेंगे।',acceptShift:'गारंटी शिफ़्ट स्वीकार करें →',shiftAccepted:'गारंटी शिफ़्ट स्वीकार ✓',deadKm:'डेड-km मुआवज़ा',deadKmSub:'पिकअप तक और ड्रॉप के बाद खाली km का भुगतान, पूल से नुकसान नहीं।',firstBonus:'पहली ट्रिप बोनस',firstBonusSub:'आज की पहली पूल ट्रिप पूरी करके बोनस लें। रोज़ पहली 2 ट्रिप पर कमीशन नहीं।',claim:'बोनस लें',claimed:'लिया गया ✓',eveningQuest:'शाम कॉरिडोर क्वेस्ट',weeklyQuest:'साप्ताहिक ट्रिप क्वेस्ट',airportQuest:'एयरपोर्ट विशेषज्ञ क्वेस्ट',streak:'दिन की स्ट्रीक',cashRecon:'नकद मिलान',cashSub:'नकद किराया ऐप लेजर से मिलना चाहिए। आधी रात से पहले जमा या भुगतान में समायोजन करें।',cashDue:'मिलान वाला नकद',cashTrips:'आज नकद ट्रिप',confirmCash:'नकद मिलान पुष्टि करें →',cashConfirmed:'नकद मिलान हो गया ✓',upiCollected:'UPI / कार्ड वसूली',fleetSplit:'फ़्लीट मालिक कमाई बँटवारा',fleetSub:'फ़्लीट कार चलाएँ तो कमीशन बाद कमाई अपने आप बँटती है। अपनी कार हो तो 100% आपका।',ownerShare:'फ़्लीट मालिक हिस्सा',yourShare:'आपका हिस्सा',payoutLedger:'भुगतान लेजर',gstInvoice:'इस हफ़्ते का GST इनवॉइस लेजर में तैयार है।',expiryAlerts:'समाप्ति अलर्ट',renew:'नवीनीकरण / अपलोड',renewed:'नवीनीकरण शुरू ✓',inspection:'वाहन निरीक्षण',inspectionSub:'आज जाँचा हर आइटम दबाएँ। क्यू प्रवेश के लिए सभी 8 पास होने चाहिए।',scheduleInspection:'पूरा निरीक्षण शेड्यूल करें →',inspectionScore:'निरीक्षण स्कोर',trainingDone:'मॉड्यूल पूरा ✓',startModule:'पूरा चिह्नित करें',certificate:'5 मॉड्यूल पूरे होने पर Pool Pro प्रमाणपत्र मिलेगा।',battery:'बैटरी',greenPool:'ग्रीन पूल मोड',greenSub:'EV ड्राइवरों को ग्रीन पूल में प्राथमिकता और हर पूल ट्रिप पर बोनस।',chargingNear:'एयरपोर्ट के पास चार्जिंग',reserveCharger:'चार्जर रिज़र्व करें',reserved:'चार्जर रिज़र्व ✓',co2:'इस हफ़्ते बचाया CO₂',report:'यात्री दुर्व्यवहार रिपोर्ट करें',reportSub:'रिपोर्ट गोपनीय है। समीक्षा तक वह यात्री आपके साथ फिर पूल नहीं होगा।',submitReport:'रिपोर्ट भेजें →',reportSent:'रिपोर्ट भेजी गई। सुरक्षा टीम 24 घंटे में समीक्षा करेगी ✓',fraudWarn:'धोखाधड़ी और GPS-स्पूफ़िंग चेतावनी',fraudSub:'नकली ट्रिप, GPS स्पूफ़िंग, OTP साझा करना और मिलीभगत — स्थायी निष्कासन। मार्ग और लोकेशन असामान्यता अपने आप पकड़ी जाती है।',postSos:'SOS के बाद',lostProperty:'खोई वस्तु शृंखला',drivingToday:'आज ड्राइविंग',continuous:'लगातार ड्राइविंग',maxHours:'दैनिक सीमा',startBreak:'20 मिनट ब्रेक शुरू करें →',endBreak:'ब्रेक खत्म · वापस ऑनलाइन',onBreak:'आप ब्रेक पर हैं',breakSub:'ब्रेक से क्यू स्थिति, क्वेस्ट या गारंटी नहीं बिगड़ती। थकान नियम आपको और यात्रियों को बचाते हैं।',fatigueCheck:'थकान स्व-जाँच',ratingFair:'रेटिंग निष्पक्षता',ratingSub:'एक अनुचित रेटिंग आपको नुकसान नहीं पहुँचाएगी। 90 दिन पुरानी रेटिंग घटती है, सुरक्षा ट्रिप की मानवीय समीक्षा होती है।',appeal:'रेटिंग अपील करें',submitAppeal:'अपील भेजें →',appealSent:'अपील भेजी गई। 48 घंटे में निर्णय ✓',unfairExcluded:'इस महीने हटाई गई अनुचित 1★ रेटिंग',ratingDecay:'रेटिंग क्षय: पिछले 90 दिन सबसे ज़्यादा मायने रखते हैं।',backHub:'ड्राइवर हब पर वापस →',prePosition:'यहाँ पहले से रहें',supplyGap:'आपूर्ति कमी',evOn:'ग्रीन पूल चालू',evOff:'ग्रीन पूल बंद',greenBonus:'ग्रीन बोनस / ट्रिप',restSafe:'ड्राइव करना सुरक्षित',questProgress:'प्रगति',bonusUnlocked:'बोनस अनलॉक',viewForecast:'कल का पूर्वानुमान देखें →',alertInsurance:'बीमा 21 दिन में नवीनीकरण — समाप्ति से पहले नई पॉलिसी अपलोड करें।',alertFitness:'फ़िटनेस प्रमाणपत्र 45 दिन में — इस हफ़्ते RTO स्लॉट बुक करें।',alertPolice:'वार्षिक पुलिस सत्यापन 18 दिन में — एयरपोर्ट हेल्प डेस्क पर मुफ़्त।'}
+};
+function x(k){return (X[state.lang]&&X[state.lang][k])||X.en[k]||k}
+function D(){return state.city==='vizag'
+ ?{queuePos:4,queueWait:16,deadKm:6.2,deadRate:12,cashDue:420,cashTrips:2,guarantee:2200,guaranteeTrips:6,evBonus:40,battery:68,co2:'18 kg',banks:[['06:10','6E-631 · 6E-245',84,28],['13:25','AI-451 · 6E-508',62,21],['19:15','6E-631 · QP-1422',118,39],['22:40','6E-902 · AI-865',74,25]],chargers:[['VTZ Arrivals fast charger','0.4 km · 60 kW · 2 free'],['NAD Junction charging hub','3.1 km · 30 kW · 4 free'],['MVP Colony EV point','8.6 km · 22 kW · 1 free']]}
+ :{queuePos:7,queueWait:22,deadKm:9.4,deadRate:14,cashDue:780,cashTrips:2,guarantee:3400,guaranteeTrips:6,evBonus:60,battery:54,co2:'31 kg',banks:[['07:05','6E-204 · AI-865',210,70],['13:40','6E-902 · QP-1104',156,52],['21:42','6E-204 · 6E-631',264,88],['23:55','AI-451 · 6E-508',132,44]],chargers:[['RGIA P7 fast charger','0.6 km · 120 kW · 3 free'],['Shamshabad charging hub','2.8 km · 60 kW · 5 free'],['Gachibowli EV point','24 km · 50 kW · 2 free']]}}
+function hubBtn(icon,screen,title,sub){return '<button class="hubbtn" data-go="'+screen+'"><span>'+icon+'</span>'+title+'<small>'+sub+'</small></button>'}
+function hubGrid(){return '<div class="hubgrid">'+
+ hubBtn('🚦','queue',x('queue'),'#'+D().queuePos+' · '+D().queueWait+' '+t('min'))+
+ hubBtn('🔮','forecast',x('forecast'),x('guarantee')+' '+inr(D().guarantee))+
+ hubBtn('🏆','quests',x('quests'),x('firstBonus')+' '+inr(state.city==='vizag'?150:250))+
+ hubBtn('👛','wallet',x('wallet'),x('cashDue')+' '+inr(D().cashDue))+
+ hubBtn('🪪','docsx',x('docsx'),x('expiryAlerts')+' · 3')+
+ hubBtn('🎓','training',x('training'),state.training.filter(Boolean).length+' / 5')+
+ hubBtn('🔋','ev',x('ev'),x('battery')+' '+D().battery+'%')+
+ hubBtn('🛡️','safety',x('safety'),x('report'))+
+ hubBtn('😴','rest',x('rest'),'5h 40m / 10h')+
+ hubBtn('⭐','rating',x('ratingFair'),x('appeal'))+
+ hubBtn('🧮','guarantee',y('guaranteeCalc'),y('guaranteeCalcSub'))+
+ hubBtn('⚖️','compliance',y('compliance'),y('complianceSub'))+
+ hubBtn('☂️','insurance',y('insurance'),y('insuranceSub'))+
+ hubBtn('👥','referral',y('referral'),y('referralSub'))+
+ hubBtn('📜','legal',y('legal'),state.termsAccepted?y('accepted')+' ✓':y('legalSub'))+
+ '</div>'}
+function alertBox(cls,html){return '<div class="alert '+cls+'">'+html+'</div>'}
+function prog(pct){return '<div class="bar"><i style="width:'+pct+'%"></i></div>'}
+function bindExtra(){
+ document.querySelectorAll('[data-flip]').forEach(function(b){b.onclick=function(){var k=b.dataset.flip;state[k]=!state[k];if(b.dataset.msg)toast(b.dataset.msg);render()}});
+ document.querySelectorAll('[data-check]').forEach(function(b){b.onclick=function(){var i=+b.dataset.check;state.inspection[i]=!state.inspection[i];render()}});
+ document.querySelectorAll('[data-module]').forEach(function(b){b.onclick=function(){var i=+b.dataset.module;state.training[i]=!state.training[i];toast(state.training[i]?x('trainingDone'):x('training'));render()}});
+ document.querySelectorAll('[data-claim]').forEach(function(b){b.onclick=function(){state[b.dataset.claim]=true;toast(x('claimed'));render()}});
+ document.querySelectorAll('[data-renew]').forEach(function(b){b.onclick=function(){state.renewed[b.dataset.renew]=true;toast(x('renewed'));render()}});
+ document.querySelectorAll('[data-chipgroup]').forEach(function(b){b.onclick=function(){var g=b.dataset.chipgroup;document.querySelectorAll('[data-chipgroup="'+g+'"]').forEach(function(y){y.classList.remove('sel')});b.classList.add('sel');state[g]=b.dataset.value}});
+ document.querySelectorAll('[data-calc]').forEach(function(b){b.onclick=function(){state[b.dataset.calc]=+b.dataset.value;render()}});
+ document.querySelectorAll('[data-accept]').forEach(function(b){b.onclick=function(){state[b.dataset.accept]=!state[b.dataset.accept];toast(state[b.dataset.accept]?y('accepted')+' ✓':y('legal'));render()}});
+ var cr=$('copyReferral');if(cr)cr.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText('SRINIVAS4821');toast(y('referralCopied'))};
+ var cl=$('startClaim');if(cl)cl.onclick=function(){state.claimStarted=true;toast(y('claimStarted'));render()};
+ var sr=$('submitReport');if(sr)sr.onclick=function(){state.reportSent=true;toast(x('reportSent'));render()};
+ var sa=$('submitAppeal');if(sa)sa.onclick=function(){state.appealSent=true;toast(x('appealSent'));render()};
+}
+
+var Y={
+en:{guaranteeCalc:'Earnings guarantee calculator',guaranteeCalcSub:'Why leave Ola/Uber? See your floor',compliance:'KYC & compliance',complianceSub:'Licence, permit, insurance, fitness',insurance:'Driver insurance cover',insuranceSub:'Per-trip + personal accident',referral:'Referral bonuses',referralSub:'Invite drivers, track payouts',legal:'Legal terms',legalSub:'Accept to stay airport-eligible',accepted:'Accepted',referralCopied:'Referral code copied',claimStarted:'Claim started — documents checklist sent',poolsDay:'Pool trips / day',hoursDay:'Online hours / day',daysWeek:'Days / week',perPool:'Take-home per pool (after est. running cost)',projected:'Projected / day',floor:'Guarantee floor / day',topup:'FlightPool top-up / day',guaranteed:'Guaranteed / day',weekly:'Guaranteed / week',monthly:'Guaranteed / month (×4.33)',vsSolo:'Extra vs solo-cab trips',guaranteeTerms:'Guarantee terms — no fine print tricks',calcNote:'Estimate only. Running cost is an estimate for fuel/CNG, tolls not covered and wear. Guarantee applies to eligible airport bank shifts, not all online time.',backHub:'Back to Driver Hub →',startClaim:'Start insurance claim →',copyCode:'Copy referral code',acceptTerms:'I have read and accept these terms',termsPending:'Please accept the terms first',conduct:'Code of conduct',acceptConduct:'I accept the code of conduct'},
+te:{guaranteeCalc:'సంపాదన గ్యారంటీ కాలిక్యులేటర్',guaranteeCalcSub:'Ola/Uber ఎందుకు వదలాలి? మీ కనీస సంపాదన చూడండి',compliance:'KYC & సమ్మతి',complianceSub:'లైసెన్స్, పర్మిట్, భీమా, ఫిట్‌నెస్',insurance:'డ్రైవర్ భీమా కవర్',insuranceSub:'ప్రతి ట్రిప్ + వ్యక్తిగత ప్రమాదం',referral:'రెఫరల్ బోనస్‌లు',referralSub:'డ్రైవర్లను ఆహ్వానించండి, చెల్లింపులు ట్రాక్ చేయండి',legal:'చట్టపరమైన నిబంధనలు',legalSub:'ఎయిర్‌పోర్ట్ అర్హత కోసం అంగీకరించండి',accepted:'అంగీకరించారు',referralCopied:'రెఫరల్ కోడ్ కాపీ అయింది',claimStarted:'క్లెయిమ్ ప్రారంభమైంది — పత్రాల జాబితా పంపబడింది',poolsDay:'రోజుకు పూల్ ట్రిప్‌లు',hoursDay:'రోజుకు ఆన్‌లైన్ గంటలు',daysWeek:'వారానికి రోజులు',perPool:'పూల్‌కు ఇంటికి తీసుకెళ్లే సంపాదన (అంచనా ఖర్చు తర్వాత)',projected:'అంచనా / రోజు',floor:'గ్యారంటీ కనీసం / రోజు',topup:'FlightPool టాప్-అప్ / రోజు',guaranteed:'గ్యారంటీ / రోజు',weekly:'గ్యారంటీ / వారం',monthly:'గ్యారంటీ / నెల (×4.33)',vsSolo:'సోలో క్యాబ్ ట్రిప్‌ల కంటే అదనం',guaranteeTerms:'గ్యారంటీ నిబంధనలు — దాచిన షరతులు లేవు',calcNote:'ఇది అంచనా మాత్రమే. నడిపే ఖర్చు ఇంధనం/CNG, కవర్ కాని టోల్, అరుగుదల అంచనా. గ్యారంటీ అర్హమైన ఎయిర్‌పోర్ట్ బ్యాంక్ షిఫ్ట్‌లకే వర్తిస్తుంది, అన్ని ఆన్‌లైన్ సమయానికి కాదు.',backHub:'డ్రైవర్ హబ్‌కి తిరిగి →',startClaim:'భీమా క్లెయిమ్ ప్రారంభించండి →',copyCode:'రెఫరల్ కోడ్ కాపీ చేయండి',acceptTerms:'నేను ఈ నిబంధనలు చదివి అంగీకరిస్తున్నాను',termsPending:'ముందు నిబంధనలు అంగీకరించండి',conduct:'ప్రవర్తనా నియమావళి',acceptConduct:'నేను ప్రవర్తనా నియమావళిని అంగీకరిస్తున్నాను'},
+hi:{guaranteeCalc:'कमाई गारंटी कैलकुलेटर',guaranteeCalcSub:'Ola/Uber क्यों छोड़ें? अपना न्यूनतम देखें',compliance:'KYC और अनुपालन',complianceSub:'लाइसेंस, परमिट, बीमा, फ़िटनेस',insurance:'ड्राइवर बीमा कवर',insuranceSub:'प्रति ट्रिप + व्यक्तिगत दुर्घटना',referral:'रेफ़रल बोनस',referralSub:'ड्राइवर बुलाएँ, भुगतान ट्रैक करें',legal:'कानूनी शर्तें',legalSub:'एयरपोर्ट योग्यता के लिए स्वीकार करें',accepted:'स्वीकार किया',referralCopied:'रेफ़रल कोड कॉपी हुआ',claimStarted:'दावा शुरू — दस्तावेज़ सूची भेजी गई',poolsDay:'पूल ट्रिप / दिन',hoursDay:'ऑनलाइन घंटे / दिन',daysWeek:'दिन / सप्ताह',perPool:'प्रति पूल घर ले जाने वाली कमाई (अनुमानित लागत बाद)',projected:'अनुमानित / दिन',floor:'गारंटी न्यूनतम / दिन',topup:'FlightPool टॉप-अप / दिन',guaranteed:'गारंटी / दिन',weekly:'गारंटी / सप्ताह',monthly:'गारंटी / महीना (×4.33)',vsSolo:'सोलो कैब ट्रिप से अतिरिक्त',guaranteeTerms:'गारंटी शर्तें — छिपी शर्त नहीं',calcNote:'केवल अनुमान। चलाने की लागत ईंधन/CNG, बिना कवर टोल और घिसावट का अनुमान है। गारंटी योग्य एयरपोर्ट बैंक शिफ़्ट पर लागू है, सभी ऑनलाइन समय पर नहीं।',backHub:'ड्राइवर हब पर वापस →',startClaim:'बीमा दावा शुरू करें →',copyCode:'रेफ़रल कोड कॉपी करें',acceptTerms:'मैंने ये शर्तें पढ़कर स्वीकार कीं',termsPending:'पहले शर्तें स्वीकार करें',conduct:'आचार संहिता',acceptConduct:'मैं आचार संहिता स्वीकार करता हूँ'}
+};
+function y(k){return (Y[state.lang]&&Y[state.lang][k])||Y.en[k]||k}
+function chipRow(key,vals,suffix){return '<div class="chips">'+vals.map(function(v){return '<button class="chip '+(state[key]===v?'sel':'')+'" data-calc="'+key+'" data-value="'+v+'">'+v+(suffix||'')+'</button>'}).join('')+'</div>'}
+function ruleList(items){return items.map(function(it,i){return '<div class="checkrow"><div class="docicon">'+(i+1)+'</div><div class="grow"><h3>'+it[0]+'</h3><div class="muted small">'+it[1]+'</div></div></div>'}).join('')}
+
+function extraScreens(s,c){
+ var d=D(),deadCredit=Math.round(d.deadKm*d.deadRate);
+ if(s==='hub')return {html:'<div class="screen"><span class="pill orange">✈ '+c.code+' · '+c.name.toUpperCase()+'</span><h1>'+x('hub')+'</h1><p class="sub">'+x('hubSub')+'</p>'+
+ '<div class="stats"><div class="stat"><b>#'+d.queuePos+'</b><span>'+x('queuePos')+'</span></div><div class="stat"><b>5h 40m</b><span>'+x('drivingToday')+'</span></div><div class="stat"><b>'+inr(d.cashDue)+'</b><span>'+x('cashDue')+'</span></div></div>'+
+ alertBox('amber','⚠️ '+x('alertInsurance'))+
+ hubGrid()+
+ '<div style="height:16px"></div>'+alertBox('red','🚨 <b>'+x('fraudWarn')+'</b><br>'+x('fraudSub'))+
+ '<p class="demo">'+t('demoNote')+'</p></div>',
+ cta:x('queue')+' · #'+d.queuePos+' →',secondary:t('backHome'),action:function(){go('queue')},secondaryAction:function(){go('home')},bind:bindExtra};
+ if(s==='queue')return {html:'<div class="screen"><span class="pill '+(state.inQueue?'green':'orange')+'">'+(state.inQueue?'● '+x('inQueue'):'○ '+x('notInQueue'))+' · '+c.code+'</span><h1>'+x('queue')+'</h1><p class="sub">'+x('queueSub')+' '+c.pillar+'</p>'+
+ '<div class="stats"><div class="stat"><b>#'+(state.inQueue?d.queuePos:'—')+'</b><span>'+x('queuePos')+'</span></div><div class="stat"><b>'+d.queueWait+' '+t('min')+'</b><span>'+x('estWait')+'</span></div><div class="stat"><b>'+(d.queuePos-1)+'</b><span>'+x('driversAhead')+'</span></div></div>'+
+ mapSVG('home')+
+ '<div class="card"><h2>'+c.code+' '+t('waitingWord')+' · '+c.waiting+'</h2>'+c.corridors.slice(0,4).map(function(y){return '<div class="line"><span>'+y[0]+'</span><b>'+y[1]+' '+t('waitingWord')+'</b></div>'}).join('')+
+ '<p class="hint" style="margin:14px 0 0">🚦 FIFO queue: first driver in gets the first pool. Leaving for a break keeps your position for 20 minutes.</p></div>'+
+ '<div class="card"><h2>'+x('deadKm')+'</h2><div class="line"><span>'+d.deadKm+' km × '+inr(d.deadRate)+'/km</span><b style="color:var(--green)">+ '+inr(deadCredit)+'</b></div><p class="muted small">'+x('deadKmSub')+'</p></div></div>',
+ cta:state.inQueue?x('viewForecast'):x('joinQueue'),secondary:state.inQueue?x('leaveQueue'):x('backHub'),
+ action:function(){if(state.inQueue)go('forecast');else{state.inQueue=true;state.online=true;toast(x('inQueue'));render()}},
+ secondaryAction:function(){if(state.inQueue){state.inQueue=false;toast(x('notInQueue'));render()}else go('hub')},
+ bind:function(){bindExtra();animateCab(0.0015)}};
+ if(s==='forecast')return {html:'<div class="screen"><span class="pill orange">🔮 '+c.code+'</span><h1>'+x('forecast')+'</h1><p class="sub">'+x('forecastSub')+'</p>'+
+ '<div class="card"><h2>'+x('tomorrowBanks')+'</h2>'+d.banks.map(function(b){return '<div class="line"><span><b>'+b[0]+'</b> · '+b[1]+'<br><span class="muted small">'+b[2]+' '+x('expectedPax')+' · '+b[3]+' '+x('driversNeeded')+'</span></span><span class="pill '+(b[2]>150?'orange':'green')+'">'+x('supplyGap')+'</span></div>'}).join('')+'</div>'+
+ '<div class="card"><h2>'+t('demand')+'</h2>'+c.corridors.map(function(y,i){var pct=Math.min(100,Math.round(y[1]*4.2));return '<div class="line"><span>'+y[0]+'</span><b>'+(y[1]*3)+' pax</b></div>'+prog(pct)}).join('')+
+ '<p class="hint" style="margin:16px 0 0">📍 '+x('prePosition')+': '+c.pillar+' · 30 min before the '+d.banks[2][0]+' bank. '+c.main+' will surge first.</p></div>'+
+ '<div class="card"><div class="row"><div class="grow"><div class="muted">'+x('guarantee')+' · '+d.guaranteeTrips+' '+t('tripsWord')+'</div><div class="fare">'+inr(d.guarantee)+'</div><div class="muted">'+x('guaranteeSub')+'</div></div><span class="pill green">'+x('bonusUnlocked')+'</span></div><button class="secondary" data-go="guarantee">🧮 '+y('guaranteeCalc')+' →</button></div></div>',
+ cta:state.shift?x('shiftAccepted'):x('acceptShift'),secondary:x('backHub'),
+ action:function(){if(!state.shift){state.shift=true;toast(x('shiftAccepted'));render()}else go('hub')},
+ secondaryAction:function(){go('hub')},bind:bindExtra};
+ if(s==='quests'){var firstAmt=state.city==='vizag'?150:250;
+  return {html:'<div class="screen"><span class="pill orange">🏆 '+c.code+'</span><h1>'+x('quests')+'</h1><p class="sub">'+x('questsSub')+'</p>'+
+  '<div class="card"><div class="row"><div style="font-size:44px">🎁</div><div class="grow"><h2>'+x('firstBonus')+' · '+inr(firstAmt)+'</h2><div class="muted small">'+x('firstBonusSub')+'</div></div></div>'+
+  '<div class="line"><span>1 / 1 '+t('tripsWord')+'</span><b>100%</b></div>'+prog(100)+
+  '<button class="secondary" data-claim="firstBonusClaimed" '+(state.firstBonusClaimed?'disabled':'')+'>'+(state.firstBonusClaimed?x('claimed'):x('claim')+' · '+inr(firstAmt))+'</button></div>'+
+  '<div class="card"><h2>'+x('eveningQuest')+'</h2><p class="muted small">'+c.incentive+'</p><div class="line"><span>'+c.main+' · 4 / 5</span><b>80%</b></div>'+prog(80)+
+  '<div class="line"><span>'+x('weeklyQuest')+' · '+c.weekTrips+' / 45</span><b>'+Math.round(c.weekTrips/45*100)+'%</b></div>'+prog(Math.round(c.weekTrips/45*100))+
+  '<div class="line"><span>'+x('airportQuest')+' · 18 / 20</span><b>90%</b></div>'+prog(90)+
+  '<button class="secondary" data-claim="questClaimed" '+(state.questClaimed?'disabled':'')+'>'+(state.questClaimed?x('claimed'):x('claim')+' · '+inr(state.city==='vizag'?200:300))+'</button></div>'+
+  '<div class="stats"><div class="stat"><b>🔥 6</b><span>'+x('streak')+'</span></div><div class="stat"><b>'+inr(firstAmt+(state.city==='vizag'?200:300))+'</b><span>'+x('bonusUnlocked')+'</span></div><div class="stat"><b>★ 4.92</b><span>'+t('rating')+'</span></div></div>'+
+  alertBox('blue','🎓 '+x('certificate')+' <button class="chip" data-go="training" style="margin-left:8px">'+x('training')+' →</button>')+'</div>',
+  cta:x('backHub'),secondary:t('backHome'),action:function(){go('hub')},secondaryAction:function(){go('home')},bind:bindExtra}}
+ if(s==='wallet'){var gross=fareTotal()+c.bonus+c.tip+deadCredit+(state.evMode?d.evBonus:0),comm=c.commission,net=gross-comm,owner=Math.round(net*0.3),mine=net-owner;
+  return {html:'<div class="screen"><span class="pill orange">👛 '+c.code+'</span><h1>'+x('wallet')+'</h1><p class="sub">'+x('walletSub')+'</p>'+
+  '<div class="stats"><div class="stat"><b>'+inr(c.baseToday+earnNet())+'</b><span>'+t('todayTotal')+'</span></div><div class="stat"><b>'+inr(d.cashDue)+'</b><span>'+x('cashDue')+'</span></div><div class="stat"><b>+'+inr(deadCredit)+'</b><span>'+x('deadKm')+'</span></div></div>'+
+  '<div class="card"><h2>'+x('cashRecon')+'</h2><p class="muted small">'+x('cashSub')+'</p>'+
+  '<div class="line"><span>'+x('upiCollected')+'</span><b>'+inr(c.baseToday)+'</b></div>'+
+  '<div class="line"><span>'+x('cashDue')+' · '+d.cashTrips+' '+x('cashTrips')+'</span><b>'+inr(d.cashDue)+'</b></div>'+
+  '<div class="line total"><span>'+(state.cashConfirmed?x('cashConfirmed'):x('cashDue'))+'</span><span>'+(state.cashConfirmed?'₹0':inr(d.cashDue))+'</span></div></div>'+
+  '<div class="card"><h2>'+x('deadKm')+'</h2><div class="line"><span>Pickup dead-km · '+d.deadKm+' km × '+inr(d.deadRate)+'</span><b style="color:var(--green)">+ '+inr(deadCredit)+'</b></div><p class="muted small">'+x('deadKmSub')+'</p></div>'+
+  '<div class="card"><h2>'+x('fleetSplit')+'</h2><p class="muted small">'+x('fleetSub')+'</p>'+
+  '<div class="line"><span>'+t('pooledFares')+' + '+t('bonusWord')+' + '+t('tip')+' + dead-km</span><b>'+inr(gross)+'</b></div>'+
+  '<div class="line"><span>'+t('commission')+'</span><b style="color:var(--red)">− '+inr(comm)+'</b></div>'+
+  '<div class="line"><span>'+x('ownerShare')+' (30%)</span><b>'+inr(owner)+'</b></div>'+
+  '<div class="line total"><span>'+x('yourShare')+' (70%)</span><span>'+inr(mine)+'</span></div></div>'+
+  '<div class="card"><h2>'+x('payoutLedger')+'</h2><div class="line"><span>Tomorrow · HDFC ••4821</span><b>'+inr(c.baseToday+earnNet())+'</b></div><div class="line"><span>Yesterday · paid ✓</span><b>'+inr(Math.round(c.baseToday*0.94))+'</b></div><p class="muted small">🧾 '+x('gstInvoice')+'</p></div></div>',
+  cta:state.cashConfirmed?x('cashConfirmed'):x('confirmCash'),secondary:x('backHub'),
+  action:function(){if(!state.cashConfirmed){state.cashConfirmed=true;toast(x('cashConfirmed'));render()}else go('hub')},
+  secondaryAction:function(){go('hub')},bind:bindExtra}}
+ if(s==='docsx'){var items=['Tyres & spare wheel','Brakes & handbrake','Lights, indicators & horn','AC & cabin cleanliness','Seat belts (all 6)','Boot space clear · 4 bags','First-aid kit & fire extinguisher','Phone mount & charger'];
+  var passed=state.inspection.filter(Boolean).length;
+  var docsList=[['🛡️','Insurance',x('alertInsurance'),'insurance','amber'],['✅','Fitness certificate',x('alertFitness'),'fitness','amber'],['👤','Police verification',x('alertPolice'),'police','red'],['🪪','Driving licence',c.licence+' · Mar 2029','licence','green'],['🚗','RC · '+c.plate,c.permit,'rc','green']];
+  return {html:'<div class="screen"><span class="pill orange">🪪 '+c.code+'</span><h1>'+x('docsx')+'</h1><p class="sub">'+x('docsxSub')+'</p>'+
+  '<div class="card"><h2>'+x('expiryAlerts')+'</h2>'+docsList.map(function(y){return '<div class="doc"><div class="docicon">'+y[0]+'</div><div class="grow"><h3>'+y[1]+'</h3><div class="muted small">'+y[2]+'</div></div><button class="board '+(state.renewed[y[3]]?'on':'')+'" data-renew="'+y[3]+'">'+(state.renewed[y[3]]?x('renewed'):x('renew'))+'</button></div>'}).join('')+'</div>'+
+  '<div class="card"><div class="row"><div class="grow"><h2>'+x('inspection')+'</h2><div class="muted small">'+x('inspectionSub')+'</div></div><span class="pill '+(passed===8?'green':'orange')+'">'+passed+' / 8</span></div>'+
+  '<div class="line"><span>'+x('inspectionScore')+'</span><b>'+Math.round(passed/8*100)+'%</b></div>'+prog(passed/8*100)+
+  items.map(function(it,i){return '<div class="checkrow"><div class="grow"><h3>'+it+'</h3></div><button class="board '+(state.inspection[i]?'on':'')+'" data-check="'+i+'">'+(state.inspection[i]?'✓ Pass':'Mark pass')+'</button></div>'}).join('')+
+  '<p class="muted small">Last full inspection: 92/100 · Next due in 26 days · '+c.short+' airport driver centre</p></div></div>',
+  cta:x('scheduleInspection'),secondary:x('backHub'),
+  action:function(){toast(x('scheduleInspection').replace(' →','')+' ✓');go('hub')},
+  secondaryAction:function(){go('hub')},bind:bindExtra}}
+ if(s==='training'){var mods=[['Welcome to FlightPool pooling','6 min'],['Airport pickup & queue rules · '+c.code,'8 min'],['Passenger safety, SOS & women-only pools','10 min'],['OTP, cash reconciliation & payouts','7 min'],['Ratings, appeals & fraud rules','6 min']];
+  var done=state.training.filter(Boolean).length;
+  return {html:'<div class="screen"><span class="pill orange">🎓 '+c.code+'</span><h1>'+x('training')+'</h1><p class="sub">'+x('trainingSub')+' English · తెలుగు · हिंदी</p>'+
+  '<div class="card"><div class="line"><span>'+x('questProgress')+'</span><b>'+done+' / 5</b></div>'+prog(done/5*100)+'<p class="muted small">'+x('certificate')+'</p></div>'+
+  '<div class="card">'+mods.map(function(m,i){return '<div class="checkrow"><div class="docicon">'+(state.training[i]?'✅':'▶️')+'</div><div class="grow"><h3>'+(i+1)+'. '+m[0]+'</h3><div class="muted small">'+m[1]+' · '+(state.lang==='te'?'తెలుగు':state.lang==='hi'?'हिंदी':'English')+'</div></div><button class="board '+(state.training[i]?'on':'')+'" data-module="'+i+'">'+(state.training[i]?x('trainingDone'):x('startModule'))+'</button></div>'}).join('')+'</div>'+
+  '<div class="card"><h2>🤝 '+y('conduct')+'</h2>'+ruleList([
+   ['Respect every passenger','No harassment, discrimination or comments on gender, religion, caste, language or destination. Women-only pools: only verified women passengers, no exceptions.'],
+   ['Safe driving always','Seat belts, speed limits, no phone in hand, no alcohol/drugs. Fatigue limit reached = stop, no penalty.'],
+   ['Honest fares & OTP','Never ask cash beyond the app fare, never share/ask OTPs, start trip only after boarding verification.'],
+   ['Help & privacy','Help with luggage, elderly/parents and accessibility needs. Passenger numbers are masked; never contact after the trip.'],
+   ['Clean car, clear boot','Daily inspection, AC working, boot clear for 4 bags. Lost property goes through the in-app chain.']])+
+  '<button class="board '+(state.conductAccepted?'on':'')+'" data-accept="conductAccepted" style="width:100%;min-height:56px;margin-top:12px">'+(state.conductAccepted?'✓ '+y('accepted'):y('acceptConduct'))+'</button></div>'+
+  alertBox('green','🎁 '+x('firstBonus')+': '+x('firstBonusSub'))+'</div>',
+  cta:done===5?x('quests')+' →':x('backHub'),secondary:t('backHome'),
+  action:function(){go(done===5?'quests':'hub')},secondaryAction:function(){go('home')},bind:bindExtra}}
+
+ if(s==='ev')return {html:'<div class="screen"><span class="pill green">🔋 EV · '+c.code+'</span><h1>'+x('ev')+'</h1><p class="sub">'+x('evSub')+'</p>'+
+ '<div class="stats"><div class="stat"><b>'+d.battery+'%</b><span>'+x('battery')+'</span></div><div class="stat"><b>+'+inr(d.evBonus)+'</b><span>'+x('greenBonus')+'</span></div><div class="stat"><b>'+d.co2+'</b><span>'+x('co2')+'</span></div></div>'+
+ '<div class="card"><div class="row"><div class="grow"><h2>'+x('greenPool')+'</h2><div class="muted">'+(state.evMode?x('evOn')+' · priority green pools':x('evOff'))+'</div></div><button class="toggle '+(state.evMode?'on':'')+'" data-flip="evMode" data-msg="'+x('greenPool')+'" aria-label="'+x('greenPool')+'" aria-pressed="'+state.evMode+'"></button></div>'+
+ '<div class="line"><span>'+x('battery')+'</span><b>'+d.battery+'% · ~'+Math.round(d.battery*2.6)+' km</b></div>'+prog(d.battery)+
+ '<p class="muted small">Charging break = rest break. Queue position is held while you charge at an airport charger.</p></div>'+
+ '<div class="card"><h2>'+x('chargingNear')+'</h2>'+d.chargers.map(function(y,i){return '<div class="checkrow"><div class="docicon">⚡</div><div class="grow"><h3>'+y[0]+'</h3><div class="muted small">'+y[1]+'</div></div>'+(i===0?'<button class="board '+(state.chargerReserved?'on':'')+'" data-flip="chargerReserved" data-msg="'+x('reserved')+'">'+(state.chargerReserved?x('reserved'):x('reserveCharger'))+'</button>':'<span class="pill green">Free</span>')+'</div>'}).join('')+'</div>'+
+ alertBox('green','🌿 Green pools: passengers who choose EV pay the same pooled fare — FlightPool funds your '+inr(d.evBonus)+' bonus.')+'</div>',
+ cta:state.evMode?x('queue')+' →':x('evOn')+' →',secondary:x('backHub'),
+ action:function(){if(!state.evMode){state.evMode=true;toast(x('evOn'));render()}else go('queue')},
+ secondaryAction:function(){go('hub')},bind:bindExtra};
+ if(s==='safety'){var types=['Rude / abusive behaviour','Unsafe demand (speeding, extra stops)','Fare / payment dispute','Damage to car','Harassment','Other'];
+  return {html:'<div class="screen"><span class="pill red">🛡️ '+c.code+'</span><h1>'+x('safety')+'</h1><p class="sub">'+x('safetySub')+'</p>'+
+  (state.reportSent?alertBox('green','✅ '+x('reportSent')):'')+
+  '<div class="card"><h2>'+x('report')+'</h2><p class="muted small">'+x('reportSub')+'</p>'+
+  '<label>Passenger</label><select class="input" id="reportPax">'+c.passengers.map(function(p){return '<option>'+p.name+' · '+p.drop+'</option>'}).join('')+'</select><div style="height:14px"></div>'+
+  '<label>Type</label><div class="chips">'+types.map(function(ty,i){return '<button class="chip '+(i===0?'sel':'')+'" data-chipgroup="reportType" data-value="'+ty+'">'+ty+'</button>'}).join('')+'</div><div style="height:14px"></div>'+
+  '<label>What happened?</label><textarea class="input" id="reportText" placeholder="Short description — time, place, what was said…"></textarea>'+
+  '<button class="secondary danger" id="submitReport">'+x('submitReport')+'</button></div>'+
+  alertBox('red','🚨 <b>'+x('fraudWarn')+'</b><br>'+x('fraudSub'))+
+  '<div class="card"><h2>'+x('postSos')+'</h2><div class="route">'+
+  '<div class="stop next"><h3>1. Trip frozen, live location shared</h3><div class="muted small">Safety team + emergency contact Lakshmi Rao</div></div>'+
+  '<div class="stop"><h3>2. Safety call within 1 minute</h3><div class="muted small">Police dispatch if needed · trip recording preserved</div></div>'+
+  '<div class="stop"><h3>3. Written report & support</h3><div class="muted small">Insurance claim help · no rating impact for SOS trips</div></div></div></div>'+
+  '<div class="card"><h2>🚨 Anti-fraud penalties</h2>'+ruleList([
+   ['1st offence — warning + retraining','Off-route detours, late cancellations pattern, rude behaviour: written warning, rating/quest impact explained.'],
+   ['2nd offence — 7-day suspension','Cash overcharge, OTP misuse, queue jumping, accepting then cancelling for surge: suspension + bonus/guarantee void for that week.'],
+   ['Immediate permanent deactivation','GPS spoofing, fake trips, colluding passengers, fake referrals, harassment, drunk/unsafe driving, document forgery.'],
+   ['Detection','Route/GPS anomaly, device and OTP signals, passenger reports and cash-ledger mismatch are reviewed by a human before permanent action.'],
+   ['Appeal always available','Written appeal in Telugu/Hindi/English, decision in 48h. If upheld, suspension, ratings and quest impact are restored.']])+
+  '<button class="secondary" data-go="rating">⭐ '+x('ratingFair')+' →</button></div>'+
+  '<div class="card"><h2>🆘 Incident protocol — accident, medical, harassment</h2><div class="route">'+
+  '<div class="stop next"><h3>Stop safely, SOS in app</h3><div class="muted small">Trip freezes · live location to safety team + Lakshmi Rao · recording/evidence preserved</div></div>'+
+  '<div class="stop"><h3>Safety call &lt;1 min · police/ambulance if needed</h3><div class="muted small">Do not argue with passengers; move to a lit public place if unsafe</div></div>'+
+  '<div class="stop"><h3>Medical & insurance help</h3><div class="muted small">Hospital, nominee informed, claim started in-app (see Insurance)</div></div>'+
+  '<div class="stop"><h3>Written report within 24h</h3><div class="muted small">Photos, FIR if applicable · no rating/quest/guarantee penalty for incident trips</div></div></div>'+
+  '<button class="secondary" data-go="insurance">☂️ '+y('insurance')+' →</button></div>'+
+  '<div class="card"><h2>'+x('lostProperty')+'</h2><p class="muted small">Found an item? Photograph it in-app → drop at '+c.code+' driver hub → FlightPool couriers it to the passenger. You get a ₹100 handling bonus.</p></div></div>',
+  cta:x('backHub'),secondary:t('backHome'),action:function(){go('hub')},secondaryAction:function(){go('home')},bind:bindExtra}}
+ if(s==='rest')return {html:'<div class="screen"><span class="pill '+(state.breaking?'orange':'green')+'">'+(state.breaking?'😴 '+x('onBreak'):'● '+x('restSafe'))+'</span><h1>'+x('rest')+'</h1><p class="sub">'+x('restSub')+'</p>'+
+ '<div class="stats"><div class="stat"><b>5h 40m</b><span>'+x('drivingToday')+'</span></div><div class="stat"><b>2h 10m</b><span>'+x('continuous')+'</span></div><div class="stat"><b>10h</b><span>'+x('maxHours')+'</span></div></div>'+
+ '<div class="card"><div class="line"><span>'+x('drivingToday')+'</span><b>57%</b></div>'+prog(57)+
+ '<div class="line"><span>'+x('continuous')+' · break due in 1h 50m</span><b>54%</b></div>'+prog(54)+
+ '<p class="muted small">Rules: max 10h driving/day · 20-min break every 4h · 8h rest between shifts · weekly day off. The app stops new requests at the limit — no penalty.</p></div>'+
+ '<div class="card"><h2>'+x('fatigueCheck')+'</h2><div class="chips">'+['Fresh','A little tired','Very tired — need rest'].map(function(f,i){return '<button class="chip '+(state.fatigue===f?'sel':'')+'" data-chipgroup="fatigue" data-value="'+f+'">'+f+'</button>'}).join('')+'</div>'+
+ '<p class="muted small" style="margin-top:14px">Choosing “Very tired” pauses requests and protects your queue, quests and guarantee.</p></div>'+
+ alertBox('blue','😴 '+x('breakSub'))+'</div>',
+ cta:state.breaking?x('endBreak'):x('startBreak'),secondary:x('backHub'),
+ action:function(){state.breaking=!state.breaking;if(state.breaking){state.online=false;toast(x('onBreak'))}else{state.online=true;toast(t('youAreOnline'))}render()},
+ secondaryAction:function(){go('hub')},bind:bindExtra};
+ if(s==='rating')return {html:'<div class="screen"><span class="pill orange">⭐ '+c.code+'</span><h1>'+x('ratingFair')+'</h1><p class="sub">'+x('ratingSub')+'</p>'+
+ '<div class="stats"><div class="stat"><b>★ 4.92</b><span>'+t('rating')+'</span></div><div class="stat"><b>3</b><span>'+x('unfairExcluded')+'</span></div><div class="stat"><b>90d</b><span>'+x('ratingDecay')+'</span></div></div>'+
+ '<div class="card"><div class="line"><span>Cleanliness</span><b>4.9 ★</b></div>'+prog(98)+'<div class="line"><span>Driving safety</span><b>5.0 ★</b></div>'+prog(100)+'<div class="line"><span>Pickup punctuality</span><b>4.8 ★</b></div>'+prog(96)+
+ '<p class="muted small">Protection: ratings from cancelled, SOS, fraud-flagged or abusive-passenger trips are excluded automatically. '+x('ratingDecay')+'</p></div>'+
+ (state.appealSent?alertBox('green','✅ '+x('appealSent')):'')+
+ '<div class="card"><h2>'+x('appeal')+'</h2><label>Trip</label><select class="input" id="appealTrip">'+c.recent.map(function(r){return '<option>'+r[0]+' · '+r[1]+'</option>'}).join('')+'</select><div style="height:14px"></div>'+
+ '<label>Reason</label><div class="chips">'+['Traffic / flight delay','Passenger behaviour','Wrong drop pin','App / GPS issue','Other'].map(function(r,i){return '<button class="chip '+(i===0?'sel':'')+'" data-chipgroup="appealReason" data-value="'+r+'">'+r+'</button>'}).join('')+'</div><div style="height:14px"></div>'+
+ '<label>Your side</label><textarea class="input" id="appealText" placeholder="What happened on this trip?"></textarea>'+
+ '<button class="secondary" id="submitAppeal">'+x('submitAppeal')+'</button>'+
+ '<p class="muted small">Appeal timeline: submitted → human review → decision in 48h. If upheld, the rating is removed and any quest impact restored.</p></div></div>',
+ cta:x('backHub'),secondary:t('backHome'),action:function(){go('hub')},secondaryAction:function(){go('home')},bind:bindExtra};
+
+ if(s==='guarantee'){var hourly=state.city==='vizag'?275:425,runCost=state.city==='vizag'?180:320,soloNet=state.city==='vizag'?360:780;
+  var perPool=Math.max(0,earnReq()-runCost),proj=perPool*state.calcPools,floor=hourly*state.calcHours,topup=Math.max(0,floor-proj),guar=Math.max(proj,floor),extra=(perPool-soloNet)*state.calcPools;
+  return {html:'<div class="screen"><span class="pill orange">🧮 '+c.code+' · '+c.name.toUpperCase()+'</span><h1>'+y('guaranteeCalc')+'</h1><p class="sub">'+x('guaranteeSub')+'</p>'+
+  '<div class="card"><label>'+y('poolsDay')+'</label>'+chipRow('calcPools',[4,6,8,10])+'<div style="height:16px"></div><label>'+y('hoursDay')+'</label>'+chipRow('calcHours',[6,8,10,12],'h')+'<div style="height:16px"></div><label>'+y('daysWeek')+'</label>'+chipRow('calcDays',[5,6,7])+'</div>'+
+  '<div class="stats"><div class="stat"><b>'+inr(perPool)+'</b><span>'+y('perPool')+'</span></div><div class="stat"><b>'+inr(floor)+'</b><span>'+y('floor')+' ('+inr(hourly)+'/h)</span></div><div class="stat"><b>'+inr(topup)+'</b><span>'+y('topup')+'</span></div></div>'+
+  '<div class="card"><div class="line"><span>'+y('projected')+'</span><b>'+inr(proj)+'</b></div><div class="line"><span>'+y('vsSolo')+' / day</span><b style="color:var(--green)">+ '+inr(extra)+'</b></div>'+
+  '<div class="line total"><span>'+y('guaranteed')+'</span><span>'+inr(guar)+'</span></div>'+
+  '<div class="line"><span>'+y('weekly')+'</span><b>'+inr(guar*state.calcDays)+'</b></div><div class="line"><span>'+y('monthly')+'</span><b>'+inr(Math.round(guar*state.calcDays*4.33))+'</b></div>'+
+  '<p class="muted small">'+y('calcNote')+'</p></div>'+
+  '<div class="card"><h2>'+y('guaranteeTerms')+'</h2>'+ruleList([
+   ['Stay for the full bank window','Accept a forecast bank shift, remain in the '+c.code+' queue zone and stay online for the full window. Breaks up to 20 min keep eligibility.'],
+   ['Acceptance ≥ 80%, no cherry-picking','Declining pools to hunt surge voids that shift guarantee. Safety, fatigue and vehicle-fault declines never count against you.'],
+   ['Top-up is automatic','If eligible earnings are below '+inr(hourly)+'/online hour, FlightPool tops up the difference in the next payout — shown as a separate ledger line, no claim form.'],
+   ['What counts','Pooled fares after commission, surge/quest bonuses and dead-km credit count toward the floor. Tips are always extra and never counted.'],
+   ['Fraud voids the guarantee','Fake trips, GPS spoofing, OTP sharing or collusion void top-ups and can lead to deactivation (see Safety).'],
+   ['First-100 driver promise','Launch cohort: zero commission on first 2 trips daily + guarantee shifts priority for 90 days. Terms version shown in Legal.']])+'</div>'+
+  '<button class="secondary" data-go="forecast">🔮 '+x('forecast')+' →</button><button class="secondary" data-go="legal">📜 '+y('legal')+' →</button></div>',
+  cta:state.shift?x('shiftAccepted'):x('acceptShift'),secondary:y('backHub'),
+  action:function(){if(!state.shift){state.shift=true;toast(x('shiftAccepted'));render()}else go('hub')},secondaryAction:function(){go('hub')},bind:bindExtra}}
+ if(s==='compliance'){var rows=[
+   ['🪪','Commercial driving licence + badge',c.licence+' · transport badge · valid Mar 2029','licence','Valid'],
+   ['🚕','Commercial permit',c.permit+' · airport pool category','permit','Valid'],
+   ['🛡️','Commercial insurance','Third-party + passenger cover · renews in 21 days','insurance','Renew soon'],
+   ['✅','Fitness certificate','RTO fitness · due in 45 days · book slot this week','fitness','Due soon'],
+   ['🌿','PUC certificate','Emission test valid · next test in 4 months','puc','Valid'],
+   ['🚗','RC — '+c.plate,'Maruti Ertiga · 6-seater · hypothecation clear','rc','Valid'],
+   ['👤','Police verification','Verified Jan 2026 · annual renewal in 18 days','police','Renew soon'],
+   ['✈️','Airport pickup eligibility',c.code+' authorised pickup bay · '+c.pillar+' · follow bay marshal','airport','Eligible']];
+  return {html:'<div class="screen"><span class="pill green">⚖️ '+c.code+'</span><h1>'+y('compliance')+'</h1><p class="sub">'+y('complianceSub')+' · '+c.name+'</p>'+
+  alertBox('amber','⚠️ '+x('alertInsurance')+'<br>'+x('alertPolice'))+
+  '<div class="card">'+rows.map(function(r){return '<div class="doc"><div class="docicon">'+r[0]+'</div><div class="grow"><h3>'+r[1]+'</h3><div class="muted small">'+r[2]+'</div></div><span class="pill '+(r[4]==='Valid'||r[4]==='Eligible'?'green':'amber')+'">'+r[4]+'</span><button class="board '+(state.renewed[r[3]]?'on':'')+'" data-renew="'+r[3]+'">'+(state.renewed[r[3]]?x('renewed'):x('renew'))+'</button></div>'}).join('')+'</div>'+
+  '<div class="card"><h2>FlightPool-side compliance</h2>'+ruleList([
+   ['Aggregator licence','FlightPool operates under the applicable '+(state.city==='vizag'?'Andhra Pradesh':'Telangana')+' aggregator rules; licence number is shown in Legal terms once issued — no airport launch without it.'],
+   ['Airport permission','Pickup only from authorised bays. Touting, kerbside soliciting or blocking arrivals can suspend airport eligibility.'],
+   ['Fare & surge caps','Pooled fares follow published corridor pricing; surge is capped and shown before you accept.'],
+   ['GST, TDS & welfare fund','Commission GST invoice weekly; TDS and any driver-welfare contributions are shown line-by-line in Wallet, never hidden.'],
+   ['Expiry = pause, not punishment','If a document expires, airport requests pause until renewed. Help desk at '+c.code+' assists free; no fine for honest expiry.']])+'</div>'+
+  '<button class="secondary" data-go="docsx">🪪 '+x('docsx')+' →</button><button class="secondary" data-go="legal">📜 '+y('legal')+' →</button></div>',
+  cta:y('backHub'),secondary:t('backHome'),action:function(){go('hub')},secondaryAction:function(){go('home')},bind:bindExtra}}
+ if(s==='insurance')return {html:'<div class="screen"><span class="pill green">☂️ '+c.code+'</span><h1>'+y('insurance')+'</h1><p class="sub">'+y('insuranceSub')+' · Srinivas Rao · nominee Lakshmi Rao</p>'+
+  '<div class="stats"><div class="stat"><b>₹10L</b><span>Personal accident</span></div><div class="stat"><b>₹5L</b><span>Per-trip passenger</span></div><div class="stat"><b>₹2L</b><span>Medical (on-trip)</span></div></div>'+
+  '<div class="card"><h2>What is covered</h2>'+ruleList([
+   ['On-trip accident cover','From pool accept to last drop: driver personal accident up to ₹10 lakh, passenger cover up to ₹5 lakh each, on-trip medical up to ₹2 lakh. Premium paid by FlightPool per trip — not deducted from your fare.'],
+   ['Vehicle commercial policy','Your own commercial motor policy covers vehicle damage/third-party as per policy terms. Keep it valid — see Compliance expiry alerts.'],
+   ['Off-trip protection','Personal accident cover also applies while online in the airport queue zone during an accepted bank shift.'],
+   ['What is not covered','Driving under influence, unlicensed driving, off-app private trips, or intentional fraud — these also breach the code of conduct.']])+'</div>'+
+  '<div class="card"><h2>Claim in 4 steps</h2>'+ruleList([
+   ['SOS / call safety','Trip freezes, location and recording are preserved as evidence.'],
+   ['Medical first','Nearest hospital; safety team informs Lakshmi Rao and the insurer.'],
+   ['Documents in-app','FIR/medical bills/photos uploaded in-app; help desk assists in Telugu, Hindi or English.'],
+   ['Track & payout','Claim status in-app; approved amounts paid to HDFC ••4821 / nominee as applicable. No rating or quest penalty for accident trips.']])+
+  (state.claimStarted?alertBox('green','✅ '+y('claimStarted')):'<button class="secondary" id="startClaim">'+y('startClaim')+'</button>')+'</div>'+
+  alertBox('blue','🛡️ Insurance is a safety net, not a substitute for safe driving: fatigue rules, speed alerts and vehicle inspection still apply.')+
+  '<button class="secondary" data-go="safety">🛡️ '+x('safety')+' →</button><button class="secondary" data-go="compliance">⚖️ '+y('compliance')+' →</button></div>',
+  cta:y('backHub'),secondary:t('backHome'),action:function(){go('hub')},secondaryAction:function(){go('home')},bind:bindExtra};
+ if(s==='referral'){var per=state.city==='vizag'?1000:1500;
+  return {html:'<div class="screen"><span class="pill orange">👥 '+c.code+'</span><h1>'+y('referral')+'</h1><p class="sub">'+y('referralSub')+' · '+inr(per)+' per driver who completes 20 pools</p>'+
+  '<div class="card" style="text-align:center"><div class="muted">Your referral code</div><div class="fare" style="font-size:34px">SRINIVAS4821</div><p class="muted small">Share on WhatsApp or at the '+c.code+' driver bay. Your friend gets zero commission on first 10 pools.</p><button class="secondary" id="copyReferral">'+y('copyCode')+'</button></div>'+
+  '<div class="stats"><div class="stat"><b>5</b><span>Invited</span></div><div class="stat"><b>3</b><span>Onboarded</span></div><div class="stat"><b>'+inr(per*2)+'</b><span>Earned</span></div></div>'+
+  '<div class="card"><h2>Tracking</h2>'+
+  [['Ramesh K.','20 / 20 pools · bonus paid ✓',100],['Imran S.','20 / 20 pools · bonus paid ✓',100],['Venkatesh P.','13 / 20 pools · in progress',65],['Anil D.','KYC pending · insurance upload',30],['Suresh M.','Invited · not started',5]].map(function(r){return '<div class="line"><span><b>'+r[0]+'</b><br><span class="muted small">'+r[1]+'</span></span><b>'+r[2]+'%</b></div>'+prog(r[2])}).join('')+
+  '<p class="muted small">Bonus pays in the next payout after the 20th pool. Fake referrals, self-referral or duplicate accounts are fraud and void bonuses for both sides.</p></div>'+
+  alertBox('green','🎁 Agent / fleet referral: travel-agent and fleet-owner codes are tracked separately in Admin — passenger referrals never reduce your fare.')+'</div>',
+  cta:y('backHub'),secondary:t('backHome'),action:function(){go('hub')},secondaryAction:function(){go('home')},bind:bindExtra}}
+ if(s==='legal')return {html:'<div class="screen"><span class="pill '+(state.termsAccepted?'green':'orange')+'">📜 '+(state.termsAccepted?y('accepted')+' ✓ · v2.1':y('legalSub'))+'</span><h1>'+y('legal')+'</h1><p class="sub">Driver partner terms v2.1 · '+c.name+' ('+c.code+') · English / తెలుగు / हिंदी summary below</p>'+
+  '<div class="card">'+ruleList([
+   ['Partner status','You are an independent driver partner, not an employee. You choose when to go online; FlightPool sets pool pricing, safety and airport-queue rules.'],
+   ['Licences & airport rules','Valid commercial licence/badge, permit, fitness, PUC and insurance are mandatory. Airport pickup only from authorised bays; no touting.'],
+   ['Fares, commission & taxes','Fare, bonus, dead-km and commission are shown before accept and in Wallet. GST invoice, TDS and welfare-fund lines (where applicable) are itemised.'],
+   ['Safety & conduct','Code of conduct, fatigue limits, SOS protocol and women-only pool rules apply. Harassment, discrimination, drunk driving or unsafe driving = immediate suspension pending review.'],
+   ['Fraud & deactivation','Fake trips, GPS spoofing, OTP sharing, collusion or cash fraud can void bonuses/guarantee and lead to permanent deactivation, with a written appeal route (48h decision).'],
+   ['Data & privacy (DPDP)','Location is used for trips, queue and safety; retained only as needed for disputes, tax and safety. You can request access/deletion via Support, subject to legal retention.'],
+   ['Insurance & liability','Per-trip cover as shown in Insurance. Nothing in these terms removes liability that cannot legally be excluded.'],
+   ['Changes','Material changes are notified in-app in your language at least 7 days before they apply, except urgent safety/legal changes.']])+'</div>'+
+  '<div class="card"><button class="board '+(state.termsAccepted?'on':'')+'" data-accept="termsAccepted" style="width:100%;min-height:56px">'+(state.termsAccepted?'✓ '+y('accepted')+' · v2.1':y('acceptTerms'))+'</button>'+
+  '<p class="muted small">Acceptance is recorded with version and timestamp in a real deployment. This demo stores it only on this screen.</p>'+
+  '<button class="secondary" data-go="compliance">⚖️ '+y('compliance')+' →</button><button class="secondary" data-go="training">🎓 '+x('training')+' →</button></div></div>',
+  cta:state.termsAccepted?y('backHub'):y('acceptTerms'),secondary:t('backHome'),
+  action:function(){if(!state.termsAccepted){state.termsAccepted=true;toast(y('accepted')+' ✓');render()}else go('hub')},secondaryAction:function(){go('home')},bind:bindExtra};
+ return null;
+}
+
+function bindBoard(){
+ document.querySelectorAll('[data-board]').forEach(function(b){b.onclick=function(){var i=+b.dataset.board;state.boarded[i]=!state.boarded[i];$('boardList').innerHTML=passengerRows(true);bindBoard()}});
+}
+function bindPassengerButtons(){
+ document.querySelectorAll('[data-call]').forEach(function(b){b.onclick=function(){openSheet('<h2>📞 Calling '+b.dataset.call+'…</h2><p class="sub">Masked number — your real number stays private. (Simulated call)</p><button class="cta" onclick="closeSheet()">End call</button>')}});
+ document.querySelectorAll('[data-msg]').forEach(function(b){b.onclick=function(){openSheet('<h2>💬 Message '+b.dataset.msg+'</h2><p class="sub">Quick messages</p><div class="chips"><button class="chip" onclick="closeSheet();toast(\'Message sent\')">I am at the pickup bay</button><button class="chip" onclick="closeSheet();toast(\'Message sent\')">2 minutes away</button><button class="chip" onclick="closeSheet();toast(\'Message sent\')">Please come to arrivals</button></div><div style="height:18px"></div><button class="secondary" onclick="closeSheet()">Close</button>')}});
+}
+function openSheet(html){$('sheet').innerHTML=html;$('modal').classList.add('open')}
+function closeSheet(){$('modal').classList.remove('open')}
+$('modal').addEventListener('click',function(e){if(e.target===this)closeSheet()});
+function openAction(act){
+ var c=C();
+ if(act==='sos')openSheet('<div style="text-align:center"><div style="font-size:56px">🆘</div><h2>Emergency SOS</h2><p class="sub">Your live location will be shared with FlightPool safety and your emergency contact Lakshmi Rao.</p><button class="cta" style="background:linear-gradient(180deg,#f05252,#d92d20)" onclick="closeSheet();toast(\'SOS alert sent (simulated)\')">Send SOS alert</button><button class="secondary" onclick="closeSheet()">Cancel — I am safe</button></div>');
+ else if(act==='share'){openSheet('<h2>📍 '+t('share')+'</h2><p class="sub">Anyone with the link sees your cab moving, ETA and drop order until the trip ends.</p><div class="hint">flightpool.in/t/'+c.code+'-4821 (demo link)</div><div style="height:16px"></div><button class="cta" id="copyLink">Copy share link</button><button class="secondary" onclick="closeSheet()">Close</button>');
+   setTimeout(function(){var b=$('copyLink');if(b)b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText('https://flightpool.in/t/'+c.code+'-4821');toast('Share link copied');closeSheet()}},0);}
+ else if(act==='support')openSheet('<h2>💬 FlightPool '+t('support').toLowerCase()+'</h2><p class="sub">Average reply under 2 minutes during a live trip.</p><div class="chips"><button class="chip" onclick="closeSheet();toast(\'Support notified\')">Passenger issue</button><button class="chip" onclick="closeSheet();toast(\'Support notified\')">Route / toll help</button><button class="chip" onclick="closeSheet();toast(\'Support notified\')">Lost item</button><button class="chip" onclick="closeSheet();toast(\'Support notified\')">Payment query</button></div><div style="height:18px"></div><button class="secondary" onclick="closeSheet()">Close</button>');
+ else openSheet('<h2>🧭 '+t('navigateBtn')+'</h2><p class="sub">Opening turn-by-turn navigation to '+c.passengers[state.drop].drop+'. (Simulated — stays in this demo)</p><button class="cta" onclick="closeSheet()">Got it</button>');
+}
+function render(){
+ clearTimers();renderSelectors();
+ var view=screens(),idx=order.indexOf(state.screen);
+ $('main').innerHTML=view.html;
+ $('fill').style.width=(idx>-1?((idx+1)/order.length*100):100)+'%';
+ $('stepmeta').textContent=(idx>-1?((idx+1)+'/'+order.length+' · '):'')+labels[state.screen];
+ var bt=backTarget();$('back').hidden=!bt;$('back').onclick=function(){if(bt)go(bt)};
+ $('footer').innerHTML='<button class="cta '+(view.ctaClass||'')+'" id="cta">'+view.cta+'</button>'+(view.secondary?'<button class="secondary '+(view.secondaryClass||'')+'" id="secondary">'+view.secondary+'</button>':'');
+ $('cta').onclick=view.action;
+ if(view.secondary)$('secondary').onclick=view.secondaryAction;
+ var tabs=[['home','⌂',t('home')],['hub','🧭',state.lang==='te'?'హబ్':state.lang==='hi'?'हब':'Hub'],['earnings','₹',t('earnings').charAt(0)+t('earnings').slice(1).toLowerCase()],['profile','◉',t('profileTab')]];
+ $('tabs').innerHTML=tabs.map(function(x){return '<button class="'+(state.tab===x[0]&&['home','hub','earnings','profile','queue','forecast','quests','wallet','docsx','training','ev','safety','rest','rating','guarantee','compliance','insurance','referral','legal'].indexOf(state.screen)>-1?'sel':'')+'" data-tab="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('');
+ document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){
+   if(!state.loggedIn){toast(t('loginFirst'));return}
+   go(b.dataset.tab)}});
+ if(view.bind)view.bind();
+ document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){if(!state.loggedIn && ['hub','queue','forecast','quests','wallet','docsx','training','ev','safety','rest','rating','guarantee','compliance','insurance','referral','legal'].indexOf(b.dataset.go)>-1 && state.screen==='login'){toast(t('loginFirst'));return}go(b.dataset.go)}});
+}
+render();
+</script>
+</body>
+</html>
