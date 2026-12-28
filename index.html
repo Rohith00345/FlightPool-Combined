@@ -1233,6 +1233,9 @@ function scrFind(){
   +'<button class="chip" style="min-height:40px;padding:8px 13px" onclick="openPlan(\'return\',\'corridor\')">↩ Return trip</button>'
   +'<button class="chip" style="min-height:40px;padding:8px 13px" onclick="openPlan(\'parents\',\'find\')">👨‍👩‍👧 Book for parents</button>'
   +'<button class="chip" style="min-height:40px;padding:8px 13px" onclick="openPlan(\'group\',\'fare\')">👥 Group split</button>'
+  +'<button class="chip" style="min-height:40px;padding:8px 13px" onclick="openPlan(\'corporate\',\'find\')">🏢 Corporate GST</button>'
+  +'<button class="chip" style="min-height:40px;padding:8px 13px" onclick="openPlan(\'access\',\'find\')">♿ Accessibility</button>'
+  +'<button class="chip" style="min-height:40px;padding:8px 13px" onclick="openPlan(\'priority\',\'find\')">⚡ Priority pool</button>'
   +'<button class="chip" style="min-height:40px;padding:8px 13px" onclick="go(\'scenarios\')">🎬 Demo scenarios</button>'
   +'<button class="chip" style="min-height:40px;padding:8px 13px" onclick="go(\'safety\')">🛡️ Safety centre</button>'
   +'<button class="chip" style="min-height:40px;padding:8px 13px" onclick="go(\'pitch\')">🦈 Investor pitch</button></div>'
@@ -1395,9 +1398,19 @@ function scrFare(){
   +'<button class="chip'+(S.vibe==='quiet'?' on':'')+'" onclick="S.vibe=\'quiet\';render()">🤫 Quiet</button>'
   +'<button class="chip'+(S.vibe==='chatty'?' on':'')+'" onclick="S.vibe=\'chatty\';render()">💬 Chatty</button>'
   +'<button class="chip'+(S.vibe==='work'?' on':'')+'" onclick="S.vibe=\'work\';render()">💻 Work calls</button></div></div>';
- body+='<button class="pick-row" onclick="openPlan(\'\',\'fare\')"><span style="font-size:22px">🧭</span>'
-  +'<span class="grow"><b>Booking options</b><div class="sub" style="font-size:12.5px">'+esc(planSummaryText())+(pmExtra()?' · extras ₹'+pmExtra():'')+'</div></span>'
-  +'<span class="badge b-blue">Edit →</span></button>'
+ body+='<div class="ccard"><div class="row between"><b style="font-size:15.5px">🧭 Booking options</b>'
+  +'<button class="link-btn" style="min-height:36px;padding:2px 0" onclick="openPlan(\'\',\'fare\')">Edit all →</button></div>'
+  +'<div class="sub" style="font-size:12.5px;margin:2px 0 11px">'+esc(planSummaryText())+(pmExtra()?' · extras ₹'+pmExtra():'')+'</div>'
+  +'<div class="chips" style="gap:8px">'
+  +'<button class="chip'+(S.pm.priority?' on':'')+'" style="min-height:42px;padding:9px 13px" onclick="openPlan(\'priority\',\'fare\')">⚡ Priority pool</button>'
+  +'<button class="chip'+(S.pm.whenMode==='prebook'&&S.pm.direction==='fromAirport'?' on':'')+'" style="min-height:42px;padding:9px 13px" onclick="openPlan(\'prebook\',\'fare\')">🗓 Pre-book</button>'
+  +'<button class="chip'+(S.pm.direction==='toAirport'?' on':'')+'" style="min-height:42px;padding:9px 13px" onclick="openPlan(\'return\',\'fare\')">↩ Return trip</button>'
+  +'<button class="chip'+(S.pm.bookFor==='parents'?' on':'')+'" style="min-height:42px;padding:9px 13px" onclick="openPlan(\'parents\',\'fare\')">👨‍👩‍👧 Book for parents</button>'
+  +'<button class="chip'+(S.pm.groupSplit?' on':'')+'" style="min-height:42px;padding:9px 13px" onclick="openPlan(\'group\',\'fare\')">👥 Group split</button>'
+  +'<button class="chip'+(S.pm.corporate?' on':'')+'" style="min-height:42px;padding:9px 13px" onclick="openPlan(\'corporate\',\'fare\')">🏢 Corporate GST</button>'
+  +'<button class="chip" style="min-height:42px;padding:9px 13px" onclick="openPlan(\'access\',\'fare\')">♿ Accessibility</button>'
+  +'<button class="chip'+(S.pm.extraStop?' on':'')+'" style="min-height:42px;padding:9px 13px" onclick="openPlan(\'multistop\',\'fare\')">📍 Multi-stop</button>'
+  +'</div></div>'
   +'<div class="row" style="gap:8px;flex-wrap:wrap"><span class="badge b-green">🛡️ ₹5 lakh trip insurance</span>'
   +'<span class="badge b-blue">✓ PNR-verified co-passengers</span>'
   +'<button class="badge b-pink" style="min-height:32px" onclick="go(\'safety\')">🛡️ Safety centre →</button>'
@@ -2144,6 +2157,9 @@ function scrAbout(){
  h+='<div class="card"><b style="font-size:16.5px">📱 The full FlightPool platform</b>'
   +'<p class="sub" style="margin:7px 0 13px">Rider app, driver app, admin/ops, airport partner portal, fleet portal, public website and support console — all in the Apps tab.</p>'
   +'<button class="btn blue" onclick="goTab(\'apps\')">Open all apps &amp; sites →</button></div>';
+ h+='<div class="card"><b style="font-size:16.5px">🏢 Company, security & scale</b>'
+  +'<p class="sub" style="margin:7px 0 4px">Everything behind the app, in the app — check each one:</p>'
+  +coMenuRows('about')+'</div>';
  h+='<div class="card"><b style="font-size:16.5px">🎬 Every flow, demoed</b>'
   +'<p class="sub" style="margin:7px 0 13px">No-pool guarantee, flight disruption, driver rematch, payment failure, post-SOS, weather, pre-booking, return trips, parents, group split, corporate GST, accessibility, offline pass and more.</p>'
   +'<div class="grid2"><button class="btn" style="min-height:50px" onclick="go(\'scenarios\')">Demo scenarios</button>'
@@ -2212,6 +2228,7 @@ function scrProfile(){
     ['🎬','Demo scenarios','Every unhappy path, simulated',"go('scenarios')"]]
    .map(function(r){return '<button class="menu-row" onclick="'+r[3]+'"><span class="ic">'+r[0]+'</span><span class="grow"><b>'+r[1]+'</b>'
      +'<div class="sub" style="font-size:12.5px">'+r[2]+'</div></span><span style="color:var(--blue);font-weight:900">→</span></button>';}).join('')+'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">🏢 Company & trust</b>'+coMenuRows('profile')+'</div>';
  h+='<button class="btn ghost" style="color:#D64545" onclick="confirmReset()">Reset demo data</button>'
   +'<p class="sub" style="text-align:center;margin-top:14px;font-size:13px">FlightPool demo · by Rohith Yadav Nambaru</p>';
  return h;
@@ -2618,9 +2635,13 @@ function scrApps(){
     +'<span class="grow"><b style="font-size:16.5px">'+a[2]+'</b><div class="sub" style="font-size:13px">'+a[3]+'</div>'
     +'<span class="link-btn" style="min-height:30px;padding:2px 0;font-size:13.5px">'+a[4]+' →</span></span></button>';
  }).join('');
+ h+='<div class="eyebrow" style="margin:22px 0 6px">Company & trust</div>'
+  +'<h2 class="title" style="font-size:24px">Security, legal, teams & scale</h2>'
+  +'<p class="sub" style="margin:0 0 16px">The full company behind the app — firewall and hacker protection, policies, support SOPs with Telugu FAQ, the 27-team organisation, marketing plan and app-store preparation.</p>'
+  +'<div class="card">'+coMenuRows('apps')+'</div>';
  h+='<div class="card flat" style="background:var(--pale);border-color:transparent"><b>How they connect</b>'
   +'<p class="sub" style="margin:7px 0 0">A rider books in the rider app → the pool appears in Ops and the driver app → '
-  +'the airport portal sees demand by flight → support can step into any live trip. All simulated here, in one demo.</p></div>';
+  +'the airport portal sees demand by flight → support can step into any live trip. Security, legal, organisation and marketing sit behind all of it. All simulated here, in one demo.</p></div>';
  return h;
 }
 
@@ -2639,6 +2660,7 @@ function scrDriverApp(){
      +(d.kyc[x[0]]?'<span class="badge b-green">Verified</span>'
        :'<button class="btn sm blue" onclick="drvVerify(\''+x[0]+'\')">Verify</button>')+'</div>';}).join('')
    +'<p class="sub" style="margin:12px 0 0">Background check ✓ · bank account for payouts ✓ · ★ 4.9 rating</p></div>'
+   +driverExtra(0)
    +'<button class="btn" '+(all?'':'disabled')+' onclick="S.drv.step=1;render()">'+(all?'KYC complete — go to driver home →':'Verify all documents to continue')+'</button>';
  }else if(d.step===1){
   h+='<div class="card"><div class="row between"><div><b style="font-size:17px">'+(d.online?'🟢 You are online':'⚪ You are offline')+'</b>'
@@ -2647,6 +2669,7 @@ function scrDriverApp(){
    +'<div class="kv3" style="margin-top:16px"><div class="box"><div class="v" style="color:var(--green)">₹'+d.earnings.toLocaleString('en-IN')+'</div><div class="k">Today</div></div>'
    +'<div class="box"><div class="v">'+d.tripsDone+'</div><div class="k">Trips today</div></div>'
    +'<div class="box"><div class="v" style="color:var(--amber)">★ 4.9</div><div class="k">Rating</div></div></div></div>';
+  h+=driverExtra(1);
   h+='<div class="card" style="border:2px solid var(--orange)"><div class="row between"><span class="badge b-orange">🚕 NEW POOL REQUEST</span><span class="badge b-amber">⏱ 20s</span></div>'
    +'<div style="font-weight:900;font-size:18px;margin-top:11px">'+AP()+' '+pillar()+' → '+c0.name+'</div>'
    +'<div class="sub">3 verified riders · 4 bags · drops: '+c0.drops.join(', ')+' · '+c0.km+'</div>'
@@ -2688,6 +2711,7 @@ function scrDriverApp(){
    +'<div class="policy-row"><span>Today\'s earnings</span><b>₹'+d.earnings.toLocaleString('en-IN')+'</b></div>'
    +'<div class="policy-row"><span>Weekly payout (Mon)</span><b>₹11,240</b></div>'
    +'<div class="policy-row"><span>Peak-hour bonus earned</span><b style="color:var(--green)">+₹300</b></div></div>'
+   +driverExtra(4)
    +'<button class="btn" onclick="S.drv.step=1;S.drv.progress=0;S.drv.otp=chr(39)+chr(39);render()">Next pool request →</button>'
    +'<button class="btn ghost" style="margin-top:12px" onclick="S.drv.online=false;S.drv.step=1;render();toast(\'You are offline. Earnings stay safe.\')">Go offline</button>';
   h=h.replace("chr(39)+chr(39)","''");
@@ -2734,6 +2758,7 @@ function scrAdmin(){
   +'<p class="sub" style="margin:8px 0 13px">Pool FP-'+CORRIDORS[1].id.toUpperCase().slice(0,3)+'-517 · rider pressed SOS 2 min ago · cab stationary near '+CORRIDORS[1].drops[0]+'. Support is on chat.</p>'
   +(a.sosAck?'<div class="badge b-green" style="padding:10px 15px">Ops + support handling it together</div>'
     :'<button class="btn sos-btn" onclick="S.adm.sosAck=true;render();toast(\'SOS acknowledged — support & ops notified\')">Acknowledge &amp; join response</button>')+'</div>';
+ h+=adminExtra();
  return h;
 }
 
@@ -2860,6 +2885,8 @@ function openPlan(preset,ret){
  if(preset==='group'){S.pm.groupSplit=true;}
  if(preset==='corporate'){S.pm.corporate=true;}
  if(preset==='access'){S.pm.access.elderly=true;S.pm.access.extraTime=true;}
+ if(preset==='priority'){S.pm.priority=true;}
+ if(preset==='multistop'){S.pm.extraStop=true;}
  S.pm.planReturn=ret||'fare';
  S.screen='plan';render();
 }
@@ -3253,7 +3280,7 @@ function pitchTeaserCard(){
  return '<div class="card" style="background:linear-gradient(135deg,#102A43,#1E88E5);color:#fff;border:none">'
   +'<div class="row between"><b style="font-size:17px">🦈 Investor pitch</b><span class="badge b-amber">SHARK TANK TEASER</span></div>'
   +'<p style="margin:8px 0 4px;font-weight:700;line-height:1.55;opacity:.92">Seeking ₹50 lakh for 5%. Airport pooling for Vizag &amp; Hyderabad first — '
-  +'HYD pool ₹525 × 3 riders, 15% commission, break-even ~400 pools/day across both cities (illustrative demo figures).</p>'
+  +'HYD pool ₹525 × 3 riders, 15% commission, break-even ~578 pools/day at an equal Vizag/HYD mix (~400 only if Hyderabad-heavy) — illustrative demo figures.</p>'
   +'<div class="grid2" style="margin-top:13px"><button class="btn" style="min-height:50px" onclick="go(\'pitch\')">See the pitch →</button>'
   +'<a class="btn ghost" style="min-height:50px;text-decoration:none" href="https://flightpool-website.vercel.app" target="_blank" rel="noopener">Website ↗</a></div></div>';
 }
@@ -3269,7 +3296,8 @@ function scrPitch(){
   +'<div class="policy-row"><span>HYD pool · HITEC City</span><b>₹525 × 3 = ₹1,575</b></div>'
   +'<div class="policy-row"><span>Commission at 15%</span><b class="price">₹236 / pool</b></div>'
   +'<div class="policy-row"><span>Vizag pool · MVP Colony</span><b>₹210 × 3 = ₹630 · ₹95 commission</b></div>'
-  +'<div class="policy-row"><span>Break-even</span><b>~400 pools/day, both cities</b></div>'
+  +'<div class="policy-row"><span>Break-even</span><b>~578 pools/day at equal VTZ/HYD mix</b></div>'
+  +'<div class="policy-row"><span>Break-even, HYD-heavy mix</span><b>~400 pools/day (3 riders/pool)</b></div>'
   +'<div class="policy-row"><span>Role of each city</span><b>HYD = revenue · Vizag = pilot &amp; learning</b></div>'
   +'<p class="step-sub" style="font-size:13px;margin:11px 0 0">Commission starts at 10–15% to win drivers from Ola/Uber with a guaranteed airport queue and earnings floor — no dead return trips.</p></div>';
  body+='<div class="ccard"><b style="font-size:16px">🦈 Sharks ask, founder answers</b>'
@@ -3294,6 +3322,15 @@ function scrPitch(){
   +'<div class="policy-row"><span>Phase 2</span><b>Hyderabad scale · pre-book + return trips</b></div>'
   +'<div class="policy-row"><span>Phase 3</span><b>Metros coming soon · OTA / airline bundles</b></div>'
   +'<p class="step-sub" style="font-size:12.5px;margin:11px 0 0">Demo teaser with illustrative figures — not an investment offer.</p></div>';
+ body+='<div class="ccard"><b style="font-size:16px">🏢 Built like Ola / Rapido / Uber — inside this app</b>'
+  +'<p class="step-sub" style="font-size:13px;margin:7px 0 12px">27-team organisation, security & firewall, marketing/CAC plan, legal, support SOPs and app-store preparation — tap through each one.</p>'
+  +'<div class="chips">'
+  +'<button class="chip" onclick="openCo(\'org\',\'pitch\')">🏢 27 teams</button>'
+  +'<button class="chip" onclick="openCo(\'security\',\'pitch\')">🔐 Security</button>'
+  +'<button class="chip" onclick="openCo(\'marketing\',\'pitch\')">📣 Marketing & CAC</button>'
+  +'<button class="chip" onclick="openCo(\'legal\',\'pitch\')">⚖️ Legal</button>'
+  +'<button class="chip" onclick="openCo(\'support\',\'pitch\')">🎧 Support SOPs</button>'
+  +'<button class="chip" onclick="openCo(\'appstore\',\'pitch\')">📱 App stores</button></div></div>';
  var foot='<a class="btn" style="text-decoration:none" href="https://flightpool-website.vercel.app" target="_blank" rel="noopener">Full pitch on the website ↗</a>'
   +'<button class="btn ghost" style="min-height:48px" onclick="goTab(\'find\')">Back to booking</button>';
  return stepShell('pitch','Investor pitch 🦈',
@@ -3464,6 +3501,396 @@ function scrScenarios(){
   'All PM gap flows in one menu — tap any to try it.',body,foot,true);
 }
 
+/* ---------- company & trust screens ----------
+   Everything discussed for the real FlightPool company, inside this app:
+   security/firewall, legal, support SOPs + Telugu FAQ, the 27-team
+   organisation, marketing & scale, and app-store/install preparation.
+   Reachable from Apps, About, Profile and the investor pitch. */
+var coReturn='apps';
+function openCo(scr,from){coReturn=from||'apps';go(scr);}
+function coHead(icon,title,sub){
+ var back=coReturn==='about'?['‹ About',"goTab('about')"]
+  :coReturn==='profile'?['‹ Profile',"go('profile')"]
+  :coReturn==='pitch'?['‹ Pitch',"go('pitch')"]
+  :['‹ Apps',"goTab('apps')"];
+ return '<div class="portal-head"><button class="back-btn" onclick="'+back[1]+'" aria-label="Back">'+back[0]+'</button>'
+  +'<div class="grow"><div style="font-size:23px;font-weight:900;line-height:1.15">'+icon+' '+title+'</div>'
+  +'<div class="sub" style="font-size:13px">'+sub+'</div></div>'
+  +'<span class="badge b-green">● DEMO</span></div>';
+}
+function pr(k,v){return '<div class="policy-row"><span>'+k+'</span><b style="text-align:right;max-width:60%">'+v+'</b></div>';}
+function mr(icon,title,sub){return '<div class="menu-row"><span class="ic">'+icon+'</span><span class="grow"><b>'+title+'</b>'
+ +'<div class="sub" style="font-size:13px">'+sub+'</div></span></div>';}
+function coMenuRows(from){
+ return [['security','🔐','Security & hacker protection','Firewall/WAF, OTP lockout, JWT, payment verification, backups, pen-test'],
+  ['legal','⚖️','Legal & policies','Terms, privacy (DPDP), refunds, driver agreement, grievance officer'],
+  ['support','🎧','Support, SOPs & Telugu FAQ','SLA table, meet-point SOP, incident playbook, తెలుగు ప్రశ్నలు'],
+  ['org','🏢','Organisation — 27 teams','Ola/Rapido/Uber-style teams, round-table decisions, KPIs'],
+  ['marketing','📣','Marketing & scale','Mana Vizag, influencers, CAC calculator, 90-day plan'],
+  ['appstore','📱','Download & app stores','Website → PWA → Play Store → App Store, listing & data-safety prep']]
+  .map(function(r){return '<button class="menu-row" onclick="openCo(\''+r[0]+'\',\''+from+'\')">'
+   +'<span class="ic">'+r[1]+'</span><span class="grow"><b>'+r[2]+'</b>'
+   +'<div class="sub" style="font-size:12.5px">'+r[3]+'</div></span>'
+   +'<span style="color:var(--blue);font-weight:900">→</span></button>';}).join('');
+}
+
+/* ---------- Security & hacker protection ---------- */
+function scrSecurity(){
+ var h=coHead('🔐','Security & hacker protection','How the real FlightPool backend is defended · Vizag & Hyderabad first');
+ h+='<div class="card" style="background:var(--greenbg);border-color:transparent"><b>✅ Built & boot-tested in the pilot backend</b>'
+  +'<p class="sub" style="margin:7px 0 0">Health check, security headers, blocked cross-origin attack and a forged payment webhook were all tested live. '
+  +'This demo page itself stores nothing — no real bookings, OTPs or payments happen here.</p></div>';
+ h+='<div class="card"><b style="font-size:16.5px">🧱 Firewall & perimeter</b>'
+  +mr('🛡️','Cloudflare WAF + DDoS protection','Web application firewall in front of every FlightPool domain; bot and flood traffic filtered before it reaches the app')
+  +mr('🚦','Rate limiting everywhere','Per-IP and per-account limits on login, OTP, booking and payment endpoints — brute force gets throttled, then blocked')
+  +mr('🔒','CORS locked to FlightPool domains','Only flightpool domains may call the API. A test request from an evil origin was blocked')
+  +mr('🪖','Helmet security headers','HSTS, Content-Security-Policy and friends on every response — clickjacking and script-injection hardening')
+  +'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">🔑 Accounts, OTP & payments</b>'
+  +mr('📲','Hashed OTPs + 3-try lockout','OTPs are stored hashed, expire fast, and lock after 3 wrong tries. Never share your OTP — FlightPool will never ask for it')
+  +mr('🎫','JWT sessions, 1-hour expiry','Short-lived tokens; a stolen token dies within the hour and can be revoked server-side')
+  +mr('💳','Razorpay webhook signature verification','Payments are confirmed only by signed webhooks — a forged “payment success” was tested and rejected')
+  +mr('🧼','Input validation, injection-proof queries','Every field validated; parameterised SQL only, so SQL injection has nowhere to land')
+  +mr('🎭','Masked phone numbers','Riders and drivers call through masked numbers — real mobiles are never exposed in a pool')
+  +'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">🗂️ Data, privacy & recovery</b>'
+  +pr('Location data','Auto-expires after the trip ends')
+  +pr('DPDP consent','Purpose-wise consent, download & delete controls in app')
+  +pr('Audit logs','Every admin action and fare change is logged with who + when')
+  +pr('Device fraud flags','Emulators, rooted devices and OTP-abuse patterns flagged for review')
+  +pr('Backups','Encrypted, daily, restore-tested')
+  +pr('Incident response','Written playbook: detect → contain → notify → post-mortem')
+  +pr('Penetration test','Budgeted before public launch + after every major release')
+  +'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">🧪 Tested like a QA-led startup</b>'
+  +mr('🎭','Playwright E2E','Full booking journey automated — including the GITAM exact-drop search')
+  +mr('🔌','API contract tests','Matching, fare lock and payment contracts verified on every build (CI green)')
+  +mr('📈','Load test','Peak flight-bank simulation — 500 concurrent riders')
+  +mr('💥','Payment chaos tests','Failure, retry, double-charge and webhook-forgery cases')
+  +'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">⚙️ Scale infrastructure (ready to switch on)</b>'
+  +pr('Redis','OTP + rate-limit store at scale')
+  +pr('WebSockets','Live trip tracking without polling')
+  +pr('Push notifications','Pool, driver and safety alerts')
+  +pr('Sentry','Crash + error monitoring with alerts')
+  +pr('CI/CD + staging','Every change tested before production; zero-downtime deploys')
+  +'</div>';
+ h+='<button class="btn blue" onclick="openCo(\'legal\',coReturn)">⚖️ Legal & privacy policies →</button>';
+ return h;
+}
+
+/* ---------- Legal & policies ---------- */
+function scrLegal(){
+ var h=coHead('⚖️','Legal & policies','Draft summaries for the pilot — final legal review before launch');
+ var docs=[
+  ['📜 Terms of use','FlightPool is a technology platform that matches verified airport passengers into shared cab pools by flight and corridor. Fares are quoted per person and locked before you join; the pool guarantee, wait window (±75 minutes around landing) and meet-point rules shown in the app form part of the booking. Riders must travel on the flight they verified, carry valid ID, and meet at the marked FlightPool point inside arrivals. Misuse — fake PNRs, OTP sharing, harassment of co-passengers or drivers — leads to removal from the platform.'],
+  ['🔐 Privacy policy (DPDP)','We collect only what pooling needs: mobile number, flight/PNR verification, corridor and drop, and live location during the trip. Location auto-expires after drop-off; phone numbers stay masked between riders and drivers. Under India\'s DPDP Act you can view, download and delete your data from the app, and withdraw marketing consent any time. Data is never sold. Verification runs through a licensed KYC provider with your consent.'],
+  ['🧾 Refund & cancellation policy','Free cancellation until a driver is assigned. If FlightPool or the driver cancels, or your flight is cancelled, the full fare is released and a ₹50 credit is added. Weather cancellations are always free. If no pool forms, the guarantee applies: solo cab at your pooled fare, wait longer, or cancel free with credit. A co-passenger no-show fee is charged to the no-show rider only, never to the rest of the pool. Approved refunds go back to the original payment method — UPI typically 3–5 working days, cards 5–7.'],
+  ['🧑‍✈️ Driver agreement','Drivers are independent partners with verified licence, vehicle RC, insurance and airport permit. Commission starts at 10–15% with a guaranteed airport queue and an earnings floor during the pilot; payouts are weekly to the driver\'s bank account with a full trip-wise statement. Drivers follow the meet-point SOP, women-only pool conduct rules and fatigue limits (max 11 driving hours/day). Deactivation only with a stated reason and a right to appeal within 7 days.'],
+  ['🛡️ Insurance & liability','Every pool trip carries ₹5 lakh per-rider trip insurance from pickup to drop-off, included in the fare. SOS events freeze trip location and records as evidence for the safety team and, if needed, police (112). FlightPool\'s liability for a failed pool is the guarantee above — you never pay more than your locked pooled fare because a pool did not form.'],
+  ['📣 Grievance & nodal officer','In-app support first (see Support SLAs). If unresolved, escalate to the Grievance Officer — acknowledged within 24 hours, resolved within 15 days as required under consumer-protection and IT rules, with the nodal officer contact published in the app and on the website before launch. Every complaint gets a ticket ID you can track.']
+ ];
+ h+='<div class="card"><b style="font-size:16.5px">⚖️ Policy summaries</b>'
+  +docs.map(function(d){return '<details><summary>'+d[0]+'</summary><p>'+d[1]+'</p></details>';}).join('')
+  +'<p class="sub" style="margin:12px 0 0">Plain-language summaries of the drafted documents (terms, privacy, refund, driver agreement). '
+  +'The signed versions ship with the pilot after legal review — nothing here is a live contract in this demo.</p></div>';
+ h+='<div class="card"><b style="font-size:16.5px">🏛️ Compliance checklist before launch</b>'
+  +pr('Airport permission','LOI with VTZ / HYD authorities — critical path, no launch without pickup rights')
+  +pr('Aggregator licence','AP & Telangana rules + fare-cap compliance tracked in Admin')
+  +pr('Trademark','FlightPool name + logo registration filed')
+  +pr('GST','5% included in fare, breakup on every invoice')
+  +pr('Company & tax','Incorporation, GSTIN, TDS on driver payouts')
+  +'</div>';
+ h+='<button class="btn blue" onclick="openCo(\'support\',coReturn)">🎧 Support, SOPs & Telugu FAQ →</button>';
+ return h;
+}
+
+/* ---------- Support, SOPs & Telugu FAQ ---------- */
+function scrSupport(){
+ var h=coHead('🎧','Support & SOPs','SLAs, meet-point SOP, incident playbook, తెలుగు FAQ');
+ h+='<div class="card"><b style="font-size:16.5px">⏱️ Support SLA — what we promise</b>'
+  +pr('🆘 SOS pickup','Under 60 seconds, 24×7')
+  +pr('💬 Live-trip chat','First reply under 2 minutes')
+  +pr('🎫 General ticket','First response under 4 hours')
+  +pr('🧾 Refund decision','Under 48 hours')
+  +pr('🧳 Lost & found update','Under 24 hours')
+  +pr('📣 Grievance escalation','Acknowledged 24h · resolved 15 days')
+  +'<p class="sub" style="margin:11px 0 0">Channels: in-app chat, WhatsApp updates, call (masked), email. Telugu and Hindi support from day one in Vizag & Hyderabad.</p></div>';
+ h+='<div class="card"><b style="font-size:16.5px">📍 Meet-point SOP — every pool, same drill</b>'
+  +[['1','Rider lands','Push + WhatsApp: belt, meet point ('+meetPoint()+'), pool code and driver plate.'],
+    ['2','Riders check in','Tap “I\'m here” at the FlightPool pillar inside arrivals; name board for parents/elderly bookings.'],
+    ['3','Driver stages','Cab waits in the FlightPool bay; driver sees rider count, bags and drop order.'],
+    ['4','OTP start','Driver enters the pool OTP only when all riders are in; no OTP, no trip — no exceptions.'],
+    ['5','Drop order','Exact drops in route order; fare already locked, nothing to negotiate.'],
+    ['6','Close-out','Rating, invoice and Miles land in the app; lost-item check prompt to the driver.']]
+   .map(function(s){return mr(s[0]+'️⃣',s[1],s[2]);}).join('')+'</div>';
+ h+='<div class="card" style="border:2px solid #D64545"><b style="font-size:16.5px">🆘 Incident playbook — after SOS</b>'
+  +mr('📞','0–60 seconds','Safety desk calls the rider; live location and trip record freeze as evidence')
+  +mr('🚕','Driver instructed','Stop at the nearest safe public place; support stays on the line')
+  +mr('🚨','112 handoff if needed','Location, plate, driver and co-passenger details packaged for police; emergency contact notified')
+  +mr('✅','Aftercare','Fare waived, follow-up check-in, driver/co-passenger reviewed before their next pool, incident report filed')
+  +'<button class="btn sos-btn" style="margin-top:13px" onclick="openScenario(\'sos\')">▶ Simulate the post-SOS flow</button></div>';
+ h+='<div class="card"><b style="font-size:16.5px">🧳 Lost & found chain</b>'
+  +pr('Report','In-app within 7 days of the trip')
+  +pr('Driver check','Driver confirms item + photo within 4 hours')
+  +pr('Handover','Arrivals desk pickup or courier at cost; ID checked')
+  +pr('Unclaimed','Held 30 days, then donated/disposed with a record')
+  +'</div>';
+ var teFaqs=[
+  ['నా ఫ్లైట్ ఆలస్యమైతే ఏమవుతుంది?','మీ పూల్ సమయం ఫ్లైట్‌తో పాటు ఆటోమేటిక్‌గా మారుతుంది. ఛార్జీ లాక్ అయి ఉంటుంది, మళ్లీ బుక్ చేయాల్సిన అవసరం లేదు.'],
+  ['మేము ఎక్కడ కలుస్తాము?','అరైవల్స్ లోపల FlightPool మీట్ పాయింట్ వద్ద. మీ రైడ్ పాస్‌లో ఖచ్చితమైన స్థలం, డ్రైవర్ నంబర్ ప్లేట్ మరియు OTP ఉంటాయి.'],
+  ['మహిళల కోసమే పూల్ ఉందా?','ఉంది. ID ధృవీకరించిన మహిళా ప్రయాణికులు మాత్రమే ఆ పూల్‌లో చేరగలరు — మ్యాచింగ్‌లోనే కఠినంగా అమలు చేస్తాము.'],
+  ['పూల్ ఏర్పడకపోతే?','పూల్ గ్యారంటీ: అదే ఛార్జీకి సోలో క్యాబ్, లేదా కొంచెం ఎక్కువ వేచి ఉండటం, లేదా ఉచితంగా రద్దు చేసి క్రెడిట్ పొందడం — మీ ఇష్టం.'],
+  ['చెల్లింపు ఎలా చేయాలి?','ప్రయాణం తర్వాత UPI, కార్డ్ లేదా నగదుతో. ఛార్జీ ముందే లాక్ అవుతుంది, సర్జ్ ఉండదు. ఇన్వాయిస్ యాప్‌లోనే వస్తుంది.'],
+  ['నా వస్తువు క్యాబ్‌లో మర్చిపోతే?','యాప్‌లో లాస్ట్ & ఫౌండ్‌లో రిపోర్ట్ చేయండి. డ్రైవర్ 4 గంటల్లో ధృవీకరిస్తారు, 24 గంటల్లో మీకు అప్‌డేట్ వస్తుంది.']
+ ];
+ h+='<div class="card"><b style="font-size:16.5px">🇮🇳 తెలుగులో తరచుగా అడిగే ప్రశ్నలు</b>'
+  +teFaqs.map(function(f){return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>';}).join('')
+  +'<p class="sub" style="margin:12px 0 0">हिन्दी सहायता भी उपलब्ध है — support in Hindi is available on chat and call for Hyderabad riders.</p></div>';
+ h+='<div class="grid2"><button class="btn blue" style="min-height:52px" onclick="openSupportChat()">💬 Support chat</button>'
+  +'<button class="btn ghost" style="min-height:52px" onclick="go(\'supportconsole\')">🎧 Support console</button></div>';
+ return h;
+}
+
+/* ---------- Organisation — 27 teams ---------- */
+function scrOrg(){
+ var h=coHead('🏢','Organisation','27 teams, Ola/Rapido/Uber-style — functions first, headcount on KPI gates');
+ h+='<div class="card" style="background:linear-gradient(135deg,#102A43,#1E88E5);color:#fff;border:none">'
+  +'<b style="font-size:16.5px">🏢 The round-table principle</b>'
+  +'<p style="margin:8px 0 0;font-weight:700;line-height:1.55;opacity:.94">Every function a big cab company has, owned from day one — '
+  +'but people are hired only when a KPI gate is hit. That is how Rapido and Ola started lean. One owner per metric, weekly targets: pools/day, match rate, driver utilisation, CAC.</p></div>';
+ var groups=[
+  ['⚙️ Engineering · 8 teams',[
+   ['Backend','Matching, fares, payments APIs · KPI: uptime, match latency'],
+   ['Mobile','Rider + driver apps · KPI: crash-free sessions'],
+   ['Web / PWA','Website, installable app, SEO · KPI: booking conversion'],
+   ['QA & Automation','Playwright E2E, API contracts, load tests · KPI: escaped defects'],
+   ['DevOps / SRE','CI/CD, Cloudflare, backups, alerts · KPI: zero downtime in flight banks'],
+   ['Data Engineering','Funnel events, flight-bank demand forecast · KPI: forecast accuracy'],
+   ['ML & Pricing','Wait-vs-save pricing, supply prediction · KPI: pool fill rate'],
+   ['Security','WAF, pen-tests, fraud flags · KPI: incidents, OTP abuse rate']]],
+  ['🧭 Product · 3 teams',[
+   ['Product Management','Roadmap, kill features that do not move pools/day · KPI: match rate 80%'],
+   ['Design (UI/UX)','One-step flow, Telugu-first, parents & students tested · KPI: booking completion'],
+   ['User Research','FDE-style field work at VTZ arrivals, first 30 days · KPI: friction fixes/week']]],
+  ['🛫 Operations · 7 teams',[
+   ['City Ops — Vizag','Pilot city: 3 corridors first · KPI: pools/day'],
+   ['City Ops — Hyderabad','Revenue city, HITEC corridor · KPI: commission/day'],
+   ['Driver Supply','Onboarding, KYC, queue, earnings floor · KPI: drivers online at banks'],
+   ['Airport Ops','LOI, bay, meet-point SOP · KPI: pickup time'],
+   ['Support / CX','Chat, WhatsApp, Telugu/Hindi · KPI: SLA adherence'],
+   ['Trust & Safety','SOS desk, women-only enforcement, incidents · KPI: SOS pickup <60s'],
+   ['Quality & Training','Driver training manual, audits · KPI: rider rating 4.8★']]],
+  ['📣 Business · 4 teams',[
+   ['Growth & Marketing','Mana Vizag, influencers, referrals · KPI: CAC under ₹150'],
+   ['Partnerships','Airlines, OTAs, hotels, travel agents · KPI: partner pools/day'],
+   ['Corporate Sales','GST billing accounts, fleet deals · KPI: corporate trips'],
+   ['PR & Communications','Launch story, airport relations · KPI: earned reach']]],
+  ['💰 Finance · 2 teams',[
+   ['FP&A','Unit economics, break-even ~578 pools/day equal mix · KPI: burn vs plan'],
+   ['Payments & Risk','Razorpay, refunds, fraud, GST/TDS · KPI: refund time, chargebacks']]],
+  ['⚖️ Legal, People & Strategy · 3 teams',[
+   ['Legal & Compliance','Aggregator licence, DPDP, contracts · KPI: zero compliance misses'],
+   ['People / HR','First hires only on KPI gates · KPI: time-to-hire'],
+   ['Strategy / Founder’s Office','Moat: airport rights + data; be acquirable · KPI: milestone gates']]]
+ ];
+ h+=groups.map(function(g){
+  return '<div class="card"><b style="font-size:16.5px">'+g[0]+'</b>'
+   +g[1].map(function(t){return mr('▸',t[0],t[1]);}).join('')+'</div>';
+ }).join('');
+ h+='<div class="card"><b style="font-size:16.5px">🎙️ Round-table decisions (12 roles)</b>'
+  +pr('1 · Pilot first','Vizag → Hyderabad → metros; no metros until match rate 80%')
+  +pr('2 · Airport LOI','Critical path — everything else is secondary until signed')
+  +pr('3 · Safety before scale','Verified riders, women-only enforcement, SOS desk')
+  +pr('4 · Data from day one','Every funnel step tracked; data is the acquisition moat')
+  +pr('5 · Own the niche','Do not fight Uber city rides — own airport arrivals pooling')
+  +pr('6 · Honest economics','Break-even ~578 pools/day at equal VTZ/HYD mix (~400 only if HYD-heavy)')
+  +pr('7 · CAC discipline','Kill any channel above ₹150 CAC within 2 weeks')
+  +pr('8 · Field first','Sit at VTZ arrivals for 30 days; fix friction the same day')
+  +'</div>';
+ h+='<button class="btn blue" onclick="openCo(\'marketing\',coReturn)">📣 Marketing & scale plan →</button>';
+ return h;
+}
+
+/* ---------- Marketing & scale ---------- */
+var mkt={budget:100000,cac:150};
+function scrMarketing(){
+ var h=coHead('📣','Marketing & scale','Mana Vizag, influencers, agents, referrals — CAC under ₹150 or kill it');
+ var riders=Math.round(mkt.budget/mkt.cac);
+ var poolsDay=Math.round(riders/3/30);
+ h+='<div class="card"><b style="font-size:16.5px">🧮 CAC calculator</b>'
+  +'<label class="f" for="mktBudget">Monthly marketing budget — <span style="color:var(--orange)">₹'+mkt.budget.toLocaleString('en-IN')+'</span></label>'
+  +'<input type="range" id="mktBudget" aria-label="Monthly marketing budget in rupees" min="10000" max="500000" step="10000" value="'+mkt.budget+'" oninput="mkt.budget=+this.value;render()">'
+  +'<label class="f" for="mktCac">Cost per new rider (CAC) — <span style="color:var(--orange)">₹'+mkt.cac+'</span></label>'
+  +'<input type="range" id="mktCac" aria-label="Cost per new rider in rupees" min="50" max="500" step="10" value="'+mkt.cac+'" oninput="mkt.cac=+this.value;render()">'
+  +'<div class="kv3" style="margin-top:14px"><div class="box"><div class="v" style="color:var(--green)">'+riders.toLocaleString('en-IN')+'</div><div class="k">New riders / month</div></div>'
+  +'<div class="box"><div class="v">~'+poolsDay+'</div><div class="k">Pools/day added</div></div>'
+  +'<div class="box"><div class="v" style="color:var(--orange)">'+Math.round(poolsDay/578*100)+'%</div><div class="k">Of break-even 578</div></div></div>'
+  +'<p class="sub" style="margin:11px 0 0">Illustrative: 3 riders per pool, one trip each. Partnership channels (agents, airline QR, hotel desks) aim for near-zero CAC — '
+  +'every flight is fresh demand, daily. Rule: any channel above ₹150 CAC is killed within 2 weeks.</p></div>';
+ h+='<div class="card"><b style="font-size:16.5px">📱 Channels, in launch order</b>'
+  +mr('🌊','Mana Vizag & Vizag pages','Reels at VTZ arrivals: “₹210 to MVP Colony, verified co-passengers” — hyperlocal trust first')
+  +mr('🏙️','Hyderabad pages & influencers','HITEC City / Gachibowli creators, airport-hack content, Telugu + Hindi cuts')
+  +mr('🎓','GITAM & student pages','Exact-drop pooling to campus gates; semester-start campaigns')
+  +mr('🧳','Travel agents','₹50 per booked pool — agents already sell the flight, add the cab')
+  +mr('🏨','Hotel desks & airline QR','Landing SMS / boarding-pass QR: “Pool home from '+AP()+'”')
+  +mr('🎁','Referral','₹100 credit to both sides; win-back ₹100 after a failed first pool')
+  +mr('🛬','Arrivals board & bay branding','The meet point itself is the ad — every landing passenger walks past it')
+  +'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">🗓️ 90-day scale plan</b>'
+  +pr('Days 1–30 · Vizag pilot','3 corridors, airport LOI, Mana Vizag reels, FDE at arrivals. Gate: match rate 80%')
+  +pr('Days 31–60 · Hyderabad','HITEC corridor, HYD pages + influencers, agent network. Gate: HYD pools/day climbing')
+  +pr('Days 61–90 · Both cities','Referral push, corporate GST accounts, OTA/airline bundle talks')
+  +pr('After proof','Metros coming soon: Mumbai, Delhi, Bengaluru, Chennai, Kolkata, Pune, Ahmedabad')
+  +pr('Competitor clock','Ola/Uber/Rapido are big in city rides but weak at arrivals pooling — speed + airport rights is the moat')
+  +'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">💸 What to spend, honestly</b>'
+  +pr('Pilot marketing','₹50k–₹1L/month test budget, channel-wise CAC tracked weekly')
+  +pr('Influencer posts','Pay per verified booking where possible, not per view')
+  +pr('Agent commission','₹50/pool — only on completed trips')
+  +pr('Referral','₹100 + ₹100 — only after the friend’s first paid pool')
+  +pr('Kill rule','CAC > ₹150 for 2 weeks → channel paused, budget moved')
+  +'</div>';
+ h+='<button class="btn blue" onclick="openCo(\'appstore\',coReturn)">📱 Download & app-store plan →</button>';
+ return h;
+}
+
+/* ---------- Download & app stores ---------- */
+function scrAppStore(){
+ var h=coHead('📱','Download & app stores','Website first, then PWA, then Play Store & App Store');
+ h+='<div class="card"><b style="font-size:16.5px">🪜 Launch sequence</b>'
+  +mr('1️⃣','Website','flightpool.in — book a pool, corridor pricing, GITAM exact-drop fare. Live first, no install friction')
+  +mr('2️⃣','Installable PWA','Add to Home Screen on Android & iPhone — app icon, offline pass, push-ready')
+  +mr('3️⃣','Google Play','Android app for Play Store discovery; $25 one-time developer fee (approx.)')
+  +mr('4️⃣','Apple App Store','iOS app; $99/year developer programme (approx.). Review-ready privacy labels below')
+  +'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">📲 Install the PWA (no store needed)</b>'
+  +pr('Android · Chrome','Menu ⋮ → “Install app” / “Add to Home screen”')
+  +pr('iPhone · Safari','Share ⎋ → “Add to Home Screen”')
+  +pr('Offline pass','OTP, plate, meet point & drop visible with zero signal')
+  +'<button class="btn" style="margin-top:13px" onclick="showOfflinePass()">📴 Preview the offline pass</button></div>';
+ h+='<div class="card"><b style="font-size:16.5px">🏪 Store listing — prepared</b>'
+  +pr('App name','FlightPool — Airport Cab Sharing')
+  +pr('Short description','Pool your airport cab with verified co-passengers. Save ~50%, fare locked.')
+  +pr('Keywords','airport cab, cab sharing, Vizag, Hyderabad, VTZ, HYD, pool, taxi share')
+  +pr('Screenshots','1 Flight → 2 Corridor fare → 3 Co-passengers → 4 Driver OTP → 5 Live tracking → 6 Invoice')
+  +pr('Languages','English, తెలుగు, हिन्दी listing + in-app')
+  +'<button class="btn ghost" style="margin-top:13px" onclick="copyText(\'FlightPool — Airport Cab Sharing. Pool your airport cab with verified co-passengers landing with you. Save ~50%, fare locked, women-only pools, live tracking. Vizag (VTZ) & Hyderabad (HYD) first.\',\'Store listing copy copied ✓\')">📋 Copy listing text</button></div>';
+ h+='<div class="card"><b style="font-size:16.5px">🔐 Data safety & privacy labels</b>'
+  +pr('Play Data Safety','Location (trip only), phone, payment via Razorpay — declared, encrypted in transit')
+  +pr('Apple privacy label','Data linked to you: contact, location during trip. No tracking, no data sold')
+  +pr('Permissions','Location (live trip), notifications (pool alerts) — asked in context, never upfront')
+  +pr('Accessibility','Large tap targets, screen-reader labels, Telugu/Hindi, works on low-end Android')
+  +'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">✅ Store-review readiness</b>'
+  +pr('Demo account','Reviewer login with sample flight + pool preloaded')
+  +pr('Safety','SOS, block/report, women-only enforcement demonstrable in review')
+  +pr('Payments','Test-mode Razorpay + clear refund policy link')
+  +pr('Support','In-app chat + grievance officer contact published')
+  +'</div>';
+ h+='<a class="btn" style="text-decoration:none" href="https://flightpool-website.vercel.app" target="_blank" rel="noopener">🌐 Open the FlightPool website ↗</a>';
+ return h;
+}
+
+/* ---------- deeper driver app + admin (appended in-flow) ---------- */
+var drvInsp={tyres:true,ac:true,boot:false,board:false};
+function driverExtra(step){
+ var h='';
+ if(step===0){
+  h+='<div class="card" style="border:2px solid var(--amber)"><b style="font-size:16px">⏰ Document expiry alerts</b>'
+   +pr('Insurance','<span style="color:#B97A06">Expires in 9 days</span>')
+   +pr('Airport permit','Valid · renews with LOI cycle')
+   +pr('Driving licence','Valid to 2028')
+   +'<button class="btn ghost" style="margin-top:12px;min-height:50px" onclick="toast(\'Renewal link sent on WhatsApp (demo)\')">Renew insurance →</button></div>';
+  h+='<div class="card"><b style="font-size:16px">🎓 Driver training manual</b>'
+   +'<details><summary>Meet-point etiquette</summary><p>Stage in the FlightPool bay, hold the name board for parents/elderly bookings, help with bags, confirm drop order before OTP start.</p></details>'
+   +'<details><summary>Women-only pool conduct</summary><p>Verified women riders only — never add a walk-in passenger. Masked calls only, no personal number exchange.</p></details>'
+   +'<details><summary>SOS protocol</summary><p>On SOS: stop at the nearest safe public place, stay calm, support desk calls within 60 seconds and guides you.</p></details>'
+   +'<details><summary>Telugu phrases for riders</summary><p>“మీట్ పాయింట్ వద్ద ఉన్నాను” — I am at the meet point. “OTP చెప్పండి” — please share the OTP.</p></details></div>';
+ }
+ if(step===1){
+  h+='<div class="card"><div class="row between"><b style="font-size:16px">🛬 Airport queue</b><span class="badge b-blue">POSITION #3</span></div>'
+   +pr('Queue at '+AP(),'3rd of 14 cabs · next pool est. 12 min')
+   +pr('Earnings guarantee','₹1,800/day floor · pilot, first 100 drivers')
+   +pr('Dead-km saver','Return pools matched so you rarely drive back empty')
+   +'</div>';
+  h+='<div class="card"><div class="row between"><b style="font-size:16px">🎯 Weekly quest</b><span class="badge b-amber">₹500 BONUS</span></div>'
+   +'<p class="sub" style="margin:8px 0 4px">Complete 8 pool trips this week — you are at 6/8.</p>'
+   +'<div class="bar" style="margin:10px 2px"><i style="width:75%"></i></div>'
+   +'<button class="btn ghost" style="min-height:50px" onclick="toast(\'2 more pool trips to unlock ₹500 (demo)\')">Quest progress 6/8 →</button></div>';
+  h+='<div class="card"><b style="font-size:16px">🔧 Vehicle inspection — today</b>'
+   +[['tyres','Tyres & spare checked'],['ac','AC working'],['boot','Boot empty & clean for bags'],['board','Name board in cab']]
+    .map(function(x){return '<div class="row between" style="padding:11px 0;border-bottom:1px solid var(--border)">'
+     +'<span style="font-weight:800">'+(drvInsp[x[0]]?'✅':'⬜')+' '+x[1]+'</span>'
+     +'<button class="switch'+(drvInsp[x[0]]?' on':'')+'" role="switch" aria-checked="'+drvInsp[x[0]]+'" aria-label="'+x[1]+'" onclick="drvInsp.'+x[0]+'=!drvInsp.'+x[0]+';render()"></button></div>';}).join('')
+   +'<p class="sub" style="margin:10px 0 0">All four green before the first pool of the day — quality team spot-checks at the bay.</p></div>';
+ }
+ if(step===4){
+  h+='<div class="card"><b style="font-size:16px">🧾 Cash reconciliation — today</b>'
+   +pr('UPI / card collected','₹1,240 · settled to payout')
+   +pr('Cash collected','₹600 · deposit or adjust in weekly payout')
+   +pr('Commission (15%)','−₹276')
+   +pr('Net today','₹1,564 + quest progress')
+   +'</div>';
+  h+='<div class="card"><b style="font-size:16px">🔋 EV, fatigue & appeals</b>'
+   +pr('EV scheduling','Charge window suggested between flight banks; range checked before long corridors')
+   +pr('Fatigue limit','11 driving hours/day max · break reminder after 4 pool trips')
+   +pr('Dead-km today','18% · return matching keeps it under 20%')
+   +'<button class="btn ghost" style="margin-top:12px;min-height:50px" onclick="toast(\'Rating appeal filed — quality team reviews in 48h (demo)\')">⚖️ Appeal a rating / deactivation</button></div>';
+ }
+ return h;
+}
+var admGrowth={coupon:true,plus:false,winback:true};
+function adminExtra(){
+ var looking=FLIGHTS.reduce(function(x,f){return x+f.looking;},0);
+ var h='<div class="card"><b style="font-size:16.5px">🧠 Matching & pricing engine rules</b>'
+  +pr('Match window','±75 min around actual landing · auto-shifts on delay')
+  +pr('Hard filters','Women-only = ID-verified women only · baggage-aware boot space')
+  +pr('Fare lock','Quoted fare never changes after joining · no surge backwards')
+  +pr('Surge cap','Max +30%, pre-booking only · zero surge on locked fares')
+  +pr('Pool guarantee','No pool → solo at pooled fare, difference on FlightPool')
+  +'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">✈️ Flight-bank supply forecast</b>'
+  +pr('Riders looking now (demo)',looking+' across '+FLIGHTS.length+' flights')
+  +pr('Pools needed this bank','~'+Math.ceil(looking/3)+' · stage '+Math.ceil(looking/3)+' cabs')
+  +pr('Capture scenario','13 flights/day at 4% capture ≈ 84 pools/day (illustrative)')
+  +pr('Peak playbook','Drivers staged 30 min before banks · queue + guarantee on')
+  +'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">🛡️ Fraud, refunds & compliance ops</b>'
+  +pr('OTP abuse','Lockout + device flags queue for review')
+  +pr('Refund queue','Decision SLA 48h · auto-approve driver-cancel cases')
+  +pr('GST / TDS','5% GST on invoices · TDS deducted on driver payouts')
+  +pr('DPDP ops','Data download/delete requests tracked to closure')
+  +pr('Licence & fares','Aggregator licence + fare-cap compliance checklist')
+  +'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">📊 Funnel & growth ops (illustrative)</b>'
+  +[['Searched flight',100],['Verified PNR',72],['Joined pool',54],['Paid & rated',51]]
+   .map(function(f){return '<div class="bar-row"><span>'+f[0]+'</span><span class="bar"><i style="width:'+f[1]+'%"></i></span><b>'+f[1]+'</b></div>';}).join('')
+  +[['coupon','🎟️ Coupons','Corridor-wise offers, CAC-capped'],['plus','⭐ FlightPool Plus','Priority matching subscription'],['winback','🎁 Win-back','₹100 after a failed first pool']]
+   .map(function(g){return '<div class="row between" style="padding:11px 0;border-bottom:1px solid var(--border)">'
+    +'<span><b>'+g[1]+'</b><div class="sub" style="font-size:12.5px">'+g[2]+'</div></span>'
+    +'<button class="switch'+(admGrowth[g[0]]?' on':'')+'" role="switch" aria-checked="'+admGrowth[g[0]]+'" aria-label="'+g[1]+'" onclick="admGrowth.'+g[0]+'=!admGrowth.'+g[0]+';render()"></button></div>';}).join('')
+  +pr('Referral / agent','₹100 both sides · ₹50 per agent pool')
+  +pr('A/B tests','Wait-window and fare-display experiments, guardrail: match rate')
+  +'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">🎯 SLA & investor metrics</b>'
+  +pr('Match rate target','80% before metro expansion')
+  +pr('SOS pickup','<60s · Support first reply <2 min on live trips')
+  +pr('Commission / pool','HYD ₹236 · Vizag ₹95 at 15% (illustrative)')
+  +pr('Break-even','~578 pools/day equal VTZ/HYD mix · ~400 only if HYD-heavy')
+  +pr('CAC ceiling','₹150 · channel killed after 2 weeks above it')
+  +pr('Lost property','Driver confirm 4h · rider update 24h · held 30 days')
+  +'</div>';
+ h+='<div class="card"><b style="font-size:16.5px">🤝 Partnerships pipeline & risks</b>'
+  +pr('Airport LOI','VTZ + HYD — critical path')
+  +pr('Airlines / OTAs','Landing-SMS QR, bundle talks after pilot proof')
+  +pr('Hotels & agents','Desk cards + ₹50/agent pool live in pilot plan')
+  +pr('Top risks','Permission delay · safety incident · copy by Uber/Ola — mitigations in pitch')
+  +'<div class="grid2" style="margin-top:13px"><button class="btn ghost" style="min-height:50px" onclick="openCo(\'org\',\'apps\')">🏢 27 teams</button>'
+  +'<button class="btn ghost" style="min-height:50px" onclick="openCo(\'security\',\'apps\')">🔐 Security</button></div></div>';
+ return h;
+}
+
 /* ---------- router ---------- */
 var SCREENS={onboard:scrOnboard,login:scrLogin,find:scrFind,flights:scrFlights,boarding:scrBoarding,
  pickup:scrPickup,corridor:scrCorridor,droppin:scrDropPin,party:scrParty,fare:scrFare,pools:scrPools,poolpeople:scrPoolPeople,
@@ -3471,7 +3898,8 @@ var SCREENS={onboard:scrOnboard,login:scrLogin,find:scrFind,flights:scrFlights,b
  driver:scrDriver,arriving:scrArriving,tracking:scrTracking,pay:scrPay,rate:scrRate,invoice:scrInvoice,cancelled:scrCancelled,
  plan:scrPlan,alerts:scrAlerts,rules:scrRules,scenarios:scrScenarios,scenario:scrScenario,safety:scrSafety,verify:scrVerify,pitch:scrPitch,
  rewards:scrRewards,trips:scrTrips,about:scrAbout,profile:scrProfile,apps:scrApps,
- driverapp:scrDriverApp,admin:scrAdmin,partner:scrPartner,fleet:scrFleet,website:scrWebsite,supportconsole:scrSupportConsole};
+ driverapp:scrDriverApp,admin:scrAdmin,partner:scrPartner,fleet:scrFleet,website:scrWebsite,supportconsole:scrSupportConsole,
+ security:scrSecurity,legal:scrLegal,support:scrSupport,org:scrOrg,marketing:scrMarketing,appstore:scrAppStore};
 var BACK={flights:'find',boarding:'flights',pickup:'boarding',corridor:'pickup',
  droppin:'corridor',party:'droppin',fare:'party',pools:'fare',poolpeople:'pools',poolfare:'poolpeople',startpool:'pools',
  identity:'poolfare',profile:'find',plan:'find',alerts:'find',rules:'about',scenarios:'find',scenario:'scenarios',safety:'find',verify:'safety',pitch:'about'};
@@ -3488,7 +3916,7 @@ function goTab(tab){
 function renderTabs(){
  var tabs=[['find','✈',t('find')],['rewards','★',t('rewards')],['trips','🧳',t('trips')],['apps','▦',t('apps')],['about','ⓘ',t('about')]];
  var active=['login','find','flights','boarding','pickup','corridor','droppin','party','fare','pools','poolpeople','poolfare','startpool','identity','poolwait','dispatch','driver','arriving','tracking','pay','rate','invoice','cancelled','plan','alerts','rules','scenarios','scenario','safety','verify','pitch'].indexOf(S.screen)>-1?'find'
-  :['driverapp','admin','partner','fleet','website','supportconsole'].indexOf(S.screen)>-1?'apps':S.screen;
+  :['driverapp','admin','partner','fleet','website','supportconsole','security','legal','support','org','marketing','appstore'].indexOf(S.screen)>-1?'apps':S.screen;
  $('tabbar').innerHTML=tabs.map(function(x){
   return '<button class="'+(active===x[0]?'on':'')+'" onclick="goTab(\''+x[0]+'\')" aria-current="'+(active===x[0])+'">'
    +'<span class="ic">'+x[1]+'</span>'+x[2]+'</button>';}).join('');
@@ -3508,7 +3936,7 @@ function render(){
  }
  if(liveMapHandle&&liveMapHandle.destroy){try{liveMapHandle.destroy();}catch(e){}liveMapHandle=null;}
  var html=fn();
- if(['rewards','trips','about','profile','apps','driverapp','admin','partner','fleet','website','supportconsole'].indexOf(S.screen)>-1)html='<div class="page">'+html+'</div>';
+ if(['rewards','trips','about','profile','apps','driverapp','admin','partner','fleet','website','supportconsole','security','legal','support','org','marketing','appstore'].indexOf(S.screen)>-1)html='<div class="page">'+html+'</div>';
  $('screen').innerHTML=localize(html);
  renderedScreen=S.screen;
  if(keepScroll){
