@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="FlightPool pools passengers landing on the same flight at Visakhapatnam (VTZ) and Hyderabad (HYD) airports into one cab, so you split the fare instead of paying for the whole car. All metro cities coming soon: Mumbai, Delhi, Bengaluru, Chennai, Kolkata, Pune and Ahmedabad. English and Telugu. 15-minute pool guarantee, pre-booking, return trips, book for parents, WhatsApp booking, offline mode and per-trip insurance. Investor pitch, Phase 0–4 launch roadmap, revenue scale model and calculator, unit economics, partnership signup, driver earnings guarantee, risk and compliance.">
+<meta name="description" content="FlightPool pools passengers landing on the same flight at Visakhapatnam (VTZ) and Hyderabad (HYD) airports into one cab, so you split the fare instead of paying for the whole car. All metro cities coming soon: Mumbai, Delhi, Bengaluru, Chennai, Kolkata, Pune and Ahmedabad. English and Telugu. 15-minute pool guarantee, pre-booking, return trips, book for parents, WhatsApp booking, offline mode and per-trip insurance. Book a pool with exact-drop search (GITAM College Main Gate and more), marketing plan, 27-team organisation, investor pitch, Phase 0–4 launch roadmap, revenue scale model and calculator, unit economics, partnership signup, driver earnings guarantee, risk and compliance.">
 <link rel="icon" href="data:,">
 <title>FlightPool — Landing in Vizag or Hyderabad? Pool your cab, split the fare</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -497,6 +497,56 @@ footer .logo{color:#fff}
 @media (max-width:980px){.phase-card,.phase-card.wide{grid-column:span 3}.commission-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:700px){.market-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.phase-card,.phase-card.wide{grid-column:span 6}.commission-grid{grid-template-columns:1fr}.rev-table{table-layout:fixed}.rev-table th,.rev-table td{padding:12px 6px;font-size:.82rem;overflow-wrap:break-word}.rev-table td.num,.rev-table th.num{white-space:normal}.rev-table thead th{font-size:.66rem}.rev-table th:nth-child(1){width:34%}.rev-table th:nth-child(2){width:18%}.rev-table th:nth-child(3),.rev-table th:nth-child(4){width:24%}.phase-card{padding:22px 19px}}
+
+/* ---------- flagship: booking, marketing, teams, app ---------- */
+section[id],div[id]{scroll-margin-top:84px}
+.book-card{background:#fff;border:1.5px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:32px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.book-grid .full{grid-column:1/-1}
+.book-card label{display:block;font-weight:900;color:var(--navy);font-size:.93rem;margin-bottom:7px}
+.book-card input,.book-card select{width:100%;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:12px 15px;font-weight:700;color:var(--ink);background:#fbfdff}
+.book-card input:focus,.book-card select:focus{border-color:var(--blue);outline:none}
+.drop-wrap{position:relative}
+.drop-list{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:var(--shadow);z-index:30;max-height:300px;overflow:auto;padding:6px}
+.drop-list[hidden]{display:none}
+.drop-list button{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;border:0;background:#fff;border-radius:11px;padding:12px 13px;min-height:52px;font-weight:800;color:var(--navy)}
+.drop-list button:hover,.drop-list button:focus{background:#eef7fe}
+.drop-list button span{color:var(--muted);font-weight:700;font-size:.86rem;text-align:right}
+.drop-list .none{padding:14px;font-weight:700;color:var(--muted);line-height:1.5}
+.quick-drops{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.quick-drops button{min-height:40px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#f2f9fe;font-weight:800;color:var(--blue-d);font-size:.88rem}
+.book-result{background:linear-gradient(160deg,#0d2b45,#124a78);color:#fff;border-radius:22px;padding:26px;position:sticky;top:92px}
+.book-result h3{color:#fff;font-size:1.3rem}
+.book-result .route{color:#b9d6ec;font-weight:700;line-height:1.55;margin:9px 0 0}
+.book-fare{display:flex;align-items:baseline;gap:12px;margin:20px 0 4px;flex-wrap:wrap}
+.book-fare b{font-size:2.6rem;color:#ffb37a;line-height:1}
+.book-fare s{color:#a9c8e0;font-weight:800}
+.book-result ul{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.18);display:grid;gap:10px}
+.book-result li{display:flex;justify-content:space-between;gap:16px;font-weight:700;color:#dceefb}
+.book-result li b{color:#fff;text-align:right}
+.book-result .btn{width:100%;margin-top:20px}
+.book-note{color:var(--muted);font-weight:700;font-size:.9rem;line-height:1.55;margin:14px 0 0}
+.seq{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0;text-align:left}
+.seq div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:18px}
+.seq b{display:block;font-size:1.02rem}
+.seq span{color:#ffe9d6;font-weight:700;font-size:.9rem;line-height:1.5;display:block;margin-top:5px}
+.seq .now{background:#fff;color:var(--navy)}
+.seq .now span{color:var(--muted)}
+.pwa-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;text-align:left}
+.pwa-card{background:#fff;color:var(--ink);border-radius:20px;padding:22px}
+.pwa-card h3{font-size:1.1rem}
+.pwa-card ol{margin:12px 0 0;padding-left:20px;color:var(--muted);font-weight:700;line-height:1.65}
+.waitlist{display:flex;gap:10px;max-width:560px;margin:24px auto 0}
+.waitlist input{flex:1;min-width:0;min-height:54px;border:0;border-radius:999px;padding:13px 20px;font-weight:700;color:var(--ink)}
+.waitlist .btn{background:var(--navy);color:#fff;flex:none}
+.org-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.org-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow-sm)}
+.org-card .count{font-size:2rem;font-weight:900;color:var(--orange-d)}
+.org-card p{color:var(--muted);font-weight:600;line-height:1.55;margin:9px 0 0;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.chips span{background:#eef7fe;border:1px solid var(--line);color:var(--navy);font-weight:800;font-size:.84rem;padding:7px 11px;border-radius:999px}
+@media (max-width:980px){.book-card{grid-template-columns:1fr}.book-result{position:static}.org-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.book-card{padding:24px 18px}.book-grid,.seq,.pwa-grid,.org-grid{grid-template-columns:1fr}.waitlist{flex-direction:column}.waitlist .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -511,14 +561,15 @@ footer .logo{color:#fff}
         <span>Flight<em>Pool</em></span>
       </a>
       <div class="nav-links">
+        <a href="#book" data-i18n="navBook">Book a pool</a>
         <a href="#how" data-i18n="navHow">How it works</a>
-        <a href="#guarantee" data-i18n="navGuarantee">Guarantee</a>
         <a href="#pricing" data-i18n="navPricing">Pricing</a>
         <a href="#safety" data-i18n="navSafety">Safety</a>
         <a href="#partners" data-i18n="navPartners">Partners</a>
         <a href="#drive" data-i18n="navDrive">Drive &amp; earn</a>
+        <a href="#marketing" data-i18n="navMarketing">Marketing</a>
+        <a href="#teams" data-i18n="navTeams">Teams</a>
         <a href="#investors" data-i18n="navInvestors">Investors</a>
-        <a href="#risks" data-i18n="navRisks">Risk &amp; compliance</a>
       </div>
       <div class="lang-toggle" role="group" aria-label="Language / భాష">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -536,6 +587,7 @@ footer .logo{color:#fff}
           <button type="button" data-lang="te" aria-pressed="false">తెలుగు</button>
         </div>
       </div>
+      <a href="#book">Book a pool — exact drop &amp; fare</a>
       <a href="#how">How it works</a>
       <a href="#guarantee">Pool guarantee</a>
       <a href="#pricing">Pricing</a>
@@ -546,6 +598,8 @@ footer .logo{color:#fff}
       <a href="#partners">Partners</a>
       <a href="#drive">Drive &amp; earn</a>
       <a href="#roadmap">Roadmap &amp; revenue scale</a>
+      <a href="#marketing">Marketing plan &amp; budget</a>
+      <a href="#teams">Organisation — 27 teams</a>
       <a href="#investors">Investors &amp; Shark Tank Q&amp;A</a>
       <a href="#risks">Risk, safety policy &amp; compliance</a>
       <a href="#faq">FAQ</a>
@@ -565,9 +619,10 @@ footer .logo{color:#fff}
           <h1><span data-i18n="heroH1a">Landing in Vizag or Hyderabad?</span><br><span data-i18n="heroH1b">Pool your cab,</span> <span class="hl"><span data-i18n="heroH1c">split the fare.</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 Q 100 -2 198 7" stroke="#fbbf24" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span></h1>
           <p class="lede" data-i18n="heroLede">FlightPool matches you with passengers from your own flight who are heading your way. One cab, one corridor, fare split automatically — so a ₹1,450 solo ride to Hitech City becomes about ₹520 each, and Vizag airport to MVP Colony drops from ₹650 to about ₹240.</p>
           <div class="hero-ctas">
-            <a class="btn btn-orange" href="#download"><span data-i18n="getApp">Get the app</span>
+            <a class="btn btn-orange" href="#book"><span data-i18n="bookPool">Book a pool</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn btn-ghost" href="#pricing" data-i18n="seeFares">See corridor fares</a>
+            <a class="btn btn-ghost" href="#download" data-i18n="getApp">Get the app</a>
           </div>
           <p class="hero-note" data-i18n="heroNote">No surge. No haggling at the prepaid counter. Fare locked before you board. English &amp; తెలుగు in the app.</p>
           <div class="hero-stats">
@@ -665,6 +720,59 @@ footer .logo{color:#fff}
       </div>
     </div>
   </div>
+
+
+  <!-- BOOK -->
+  <section id="book">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow"><span class="dot"></span><span data-i18n="bookEyebrow">Book on the website — app coming next</span></span>
+        <h2 data-i18n="bookH2">Check your pooled fare to your exact drop</h2>
+        <p class="lede">Type your flight and your exact destination — a college main gate, a hospital, your street. We match the corridor, lock your share, and show the meet pillar. Try <b>GITAM College Main Gate</b>.</p>
+      </div>
+      <div class="book-card reveal">
+        <form id="bookForm" novalidate>
+          <div class="book-grid">
+            <div><label for="bookAirport">Landing airport</label>
+              <select id="bookAirport"><option value="vizag" selected>Visakhapatnam · VTZ</option><option value="hyderabad">Hyderabad · HYD</option></select></div>
+            <div><label for="bookFlight">Flight number</label>
+              <input id="bookFlight" type="text" autocomplete="off" placeholder="e.g. 6E-612" value="6E-612"></div>
+            <div class="full"><label for="bookDrop">Exact drop — search a place, college, hospital or area</label>
+              <div class="drop-wrap">
+                <input id="bookDrop" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="dropList" placeholder="Start typing… e.g. GITAM College Main Gate" value="GITAM College Main Gate">
+                <div class="drop-list" id="dropList" role="listbox" hidden></div>
+              </div>
+              <div class="quick-drops" id="quickDrops" aria-label="Popular exact drops"></div></div>
+            <div><label for="bookPax">Passengers (your party)</label>
+              <select id="bookPax"><option value="1" selected>1 passenger</option><option value="2">2 passengers</option><option value="3">3 passengers</option><option value="4">4 passengers</option></select></div>
+            <div><label for="bookBags">Check-in bags</label>
+              <select id="bookBags"><option value="0">No check-in bags</option><option value="1" selected>1 bag</option><option value="2">2 bags</option><option value="3">3+ bags — bigger car</option></select></div>
+            <div><label for="bookPoolType">Pool type</label>
+              <select id="bookPoolType"><option value="standard" selected>Standard pool</option><option value="women">Women-only pool</option><option value="priority">Priority Pool · +₹50, first match</option><option value="parents">Book for parents · meet &amp; greet</option></select></div>
+            <div><label for="bookWhen">When</label>
+              <select id="bookWhen"><option selected>On landing — track my flight</option><option>Pre-book for a later date</option><option>Return trip — home to airport</option></select></div>
+          </div>
+          <button type="submit" class="btn btn-orange" style="width:100%;margin-top:18px">Check my pooled fare</button>
+          <p class="book-note">Fare locked before you board, tolls included. Pool within 15 minutes or ride solo at your pooled fare. Indicative pilot fares — final fare confirmed in the app at booking.</p>
+        </form>
+        <aside class="book-result" aria-live="polite">
+          <span class="pill pill-orange" id="bookBadge">Rushikonda corridor · VTZ</span>
+          <h3 id="bookTitle" style="margin-top:14px">VTZ → GITAM College Main Gate</h3>
+          <p class="route" id="bookRoute">Flight 6E-612 · ~25 km · meet at Arrivals Gate 2 pillar after baggage.</p>
+          <div class="book-fare"><b id="bookFare">₹420</b><span>per person</span><s id="bookSolo">₹1,150 solo</s></div>
+          <p class="route" id="bookSave">You save ₹730 (63%) vs a solo cab.</p>
+          <ul>
+            <li><span>Your party pays</span><b id="bookTotal">₹420</b></li>
+            <li><span>Pool</span><b id="bookPoolInfo">2–3 verified co-passengers, same flight</b></li>
+            <li><span>Car</span><b id="bookCar">Sedan · boot space confirmed</b></li>
+            <li><span>Guarantee</span><b>15 min or solo at pooled fare</b></li>
+          </ul>
+          <a class="btn btn-orange" href="#download">Continue in the app — coming soon</a>
+          <p class="route" style="font-size:.9rem">Website first, app next: this fare check works here today; booking, OTP pickup and live tracking open in the pilot app.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
 
   <!-- HOW IT WORKS -->
   <section id="how">
@@ -1451,6 +1559,48 @@ footer .logo{color:#fff}
   </section>
 
 
+
+  <!-- MARKETING -->
+  <section id="marketing" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-i18n="marketingEyebrow">Marketing &amp; growth</span>
+        <h2 data-i18n="marketingH2">Don't buy ads first. Be where landing passengers already look.</h2>
+        <p class="lede">Airport passengers are captive and local pages are trusted. Mana Vizag-style city pages, GITAM and Andhra University student pages, travel-agent QR counters and hotel desks beat paid ads on cost per completed pool — every channel must earn its keep within two weeks or it's cut.</p>
+      </div>
+      <div class="pitch-grid">
+        <article class="pitch-card reveal"><span class="pill pill-green">Phase 1 · Pilot Vizag</span><span class="big">₹30–50k<span style="font-size:1rem;color:var(--muted)">/month</span></span>
+          <p>Prove cost per completed pool before scaling spend.</p>
+          <ul><li>Local Vizag pages: ₹3,000–8,000 per reel, ~4/month — “VTZ to MVP Colony, ₹240?!”</li><li>GITAM / Andhra University pages: ₹1,000–3,000/post, timed to semester travel</li><li>Travel agents &amp; hotel desks: QR standee, ₹50 per completed booking, zero upfront</li><li>Airport-area standee/hoarding where permission allows — highest intent</li></ul></article>
+        <article class="pitch-card reveal"><span class="pill pill-blue">Phase 2 · Hyderabad</span><span class="big">₹1–2 lakh<span style="font-size:1rem;color:var(--muted)">/month</span></span>
+          <p>Same playbook, bigger city, corporate layer added.</p>
+          <ul><li>Hyderabad city pages: ₹10,000–30,000 per reel, 4–6/month</li><li>Micro-influencers (20k–100k): ₹5,000–15,000 + a free pooled ride</li><li>HITEC City / Gachibowli corporates: HR partnerships for employee airport travel</li><li>Airline &amp; OTA checkout add-on: revenue share, no ad spend</li></ul></article>
+        <article class="pitch-card reveal"><span class="pill pill-orange">Phase 3 · After break-even</span><span class="big">₹5 lakh+<span style="font-size:1rem;color:var(--muted)">/month</span></span>
+          <p>Only once ~400 pools/day funds it from commission.</p>
+          <ul><li>Airport branding: arrivals screens, baggage-belt visibility</li><li>Search ads for “cab from Hyderabad / Vizag airport”</li><li>PR launch stories city by city, one airport at a time</li><li>Referral loop: ₹100 both sides, paid only on a completed ride</li></ul></article>
+      </div>
+      <div class="light-panel reveal">
+        <h3>What will a budget actually buy?</h3>
+        <p>Commission is ~₹170 per pool, so acquisition must stay under ~₹150 per rider or the first ride loses money. Pick a channel and a monthly budget:</p>
+        <label for="mktChannel">Channel (typical cost per acquired rider)</label>
+        <select id="mktChannel">
+          <option value="75" selected>Travel agent / hotel QR — ~₹75</option>
+          <option value="150">Local city pages &amp; influencers — ~₹150</option>
+          <option value="100">Referral (₹100 both sides, on completion) — ~₹100</option>
+          <option value="400">Paid search / social ads — ~₹400</option>
+        </select>
+        <label for="mktBudget">Monthly budget · <span style="color:var(--orange-d)" id="mktBudgetVal">₹40,000</span></label>
+        <input type="range" id="mktBudget" min="10000" max="500000" step="5000" value="40000">
+        <div class="out-row">
+          <div><b id="mktUsers">533</b><span>new riders acquired</span></div>
+          <div><b id="mktPools">~160</b><span>first pools (at 30% ride rate)</span></div>
+          <div><b id="mktVerdict">Healthy</b><span id="mktVerdictNote">CAC under the ₹150 ceiling</span></div>
+        </div>
+        <p class="model-note">Illustrative planning model, not a media quote. Content that converts: fare-comparison screenshots (solo vs pooled), women-safety story, parents' meet-&amp;-greet, a GITAM student heading home, driver earnings.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- INVESTORS / SHARK TANK -->
   <section id="investors" style="padding-top:10px">
     <div class="wrap">
@@ -1646,6 +1796,34 @@ footer .logo{color:#fff}
     </div>
   </section>
 
+
+  <!-- TEAMS / ORGANISATION -->
+  <section id="teams" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-i18n="teamsEyebrow">Organisation</span>
+        <h2 data-i18n="teamsH2">Built like Ola, Rapido and Uber run — 27 teams, functions first</h2>
+        <p class="lede">Every function a mobility company needs is named, owned and measured from day one — but headcount only follows KPI gates. One owner per metric: pools/day, match rate, driver utilisation, CAC, safety response time. That's how the giants started lean, and how FlightPool scales without burning cash on org charts.</p>
+      </div>
+      <div class="org-grid">
+        <article class="org-card reveal"><span class="count">8</span><h3>Engineering</h3><p>Real-time matching, live tracking, payments, security — zero downtime during flight banks.</p>
+          <div class="chips"><span>Backend</span><span>Mobile</span><span>Web</span><span>QA &amp; Automation</span><span>DevOps / SRE</span><span>Data Engineering</span><span>ML &amp; Pricing</span><span>Security</span></div></article>
+        <article class="org-card reveal"><span class="count">3</span><h3>Product</h3><p>One-step journey, Telugu first-class, tested with parents and GITAM students — not just techies.</p>
+          <div class="chips"><span>Product Management</span><span>UI/UX Design</span><span>User Research</span></div></article>
+        <article class="org-card reveal"><span class="count">7</span><h3>Operations</h3><p>City teams own corridors; airport ops owns the permission that is the real moat.</p>
+          <div class="chips"><span>City Ops VTZ</span><span>City Ops HYD</span><span>Driver Supply</span><span>Airport Ops</span><span>Support / CX</span><span>Trust &amp; Safety</span><span>Quality</span></div></article>
+        <article class="org-card reveal"><span class="count">4</span><h3>Business</h3><p>Own the airport niche, partner with airlines and OTAs, stay acquirable.</p>
+          <div class="chips"><span>Growth &amp; Marketing</span><span>Partnerships</span><span>Corporate Sales</span><span>PR &amp; Brand</span></div></article>
+        <article class="org-card reveal"><span class="count">2</span><h3>Finance</h3><p>Unit economics watched weekly: commission 15%, agent ₹50, referral ₹100.</p>
+          <div class="chips"><span>FP&amp;A</span><span>Payments &amp; Risk</span></div></article>
+        <article class="org-card reveal"><span class="count">3</span><h3>Legal, People &amp; Strategy</h3><p>Aggregator licence, trademark, DPDP — clean IP is what makes the company buyable.</p>
+          <div class="chips"><span>Legal &amp; Compliance</span><span>HR &amp; Hiring</span><span>Strategy</span></div></article>
+      </div>
+      <div class="moat reveal"><h3>The round-table rules</h3>
+        <p><b>Functions first, headcount at KPI gates.</b> Each team has a mandate, KPIs, first hires, tools, rituals, escalation path and RACI — plus four operating playbooks: city launch, marketplace balance, driver lifecycle and passenger lifecycle. Forward-deployed engineers sit at VTZ arrivals for the first 30 days and fix friction the same day. Data from day one: every funnel step tracked, flight-bank demand forecast, driver supply predicted — that data is the acquisition moat.</p></div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="faq" style="padding-top:10px">
     <div class="wrap">
@@ -1744,13 +1922,27 @@ footer .logo{color:#fff}
         <div class="store-btns">
           <button type="button" class="store-btn" data-store="App Store">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.9 2.37-4.29 2.48-4.36-1.35-1.98-3.46-2.25-4.21-2.28-1.79-.18-3.5 1.06-4.4 1.06-.91 0-2.31-1.03-3.8-1-1.95.03-3.75 1.14-4.76 2.88-2.03 3.52-.52 8.74 1.46 11.6.97 1.4 2.12 2.97 3.63 2.91 1.46-.06 2.01-.94 3.77-.94s2.26.94 3.8.91c1.57-.02 2.57-1.42 3.53-2.83 1.11-1.63 1.57-3.2 1.6-3.28-.04-.02-3.07-1.18-3.1-4.67ZM14.16 4.06c.8-.97 1.34-2.32 1.19-3.66-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63Z"/></svg>
-            <span><small>Download on the</small><b>App Store</b></span>
+            <span><small>Coming soon on the</small><b>App Store</b></span>
           </button>
           <button type="button" class="store-btn" data-store="Google Play">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3 13.7 12 3.6 21.7c-.37-.33-.6-.9-.6-1.7V4c0-.8.23-1.37.6-1.7Zm11.5 8.2L5.4 1.9l11.1 6.3-1.4 2.3Zm0 3-1.4 2.3-11.1 6.3 9.7-8.6Zm2.2-1.5 2.9-1.65c.83-.47.83-1.24 0-1.7l-2.9-1.65-1.7 2.5 1.7 2.5Z"/></svg>
-            <span><small>Get it on</small><b>Google Play</b></span>
+            <span><small>Coming soon on</small><b>Google Play</b></span>
           </button>
         </div>
+        <div class="seq" aria-label="Launch sequence">
+          <div class="now"><b>1 · Website — you're here</b><span>Fares, exact-drop search, safety, partners, investors. Live first.</span></div>
+          <div><b>2 · Pilot app (installable PWA)</b><span>Booking, pool matching, OTP pickup and live tracking for VTZ + HYD pilot riders.</span></div>
+          <div><b>3 · Play Store &amp; App Store</b><span>Native listings after pilot validation — first 100 real pools teach more than any launch.</span></div>
+        </div>
+        <div class="pwa-grid">
+          <div class="pwa-card"><h3>Install on Android (PWA)</h3><ol><li>Open FlightPool in Chrome on your phone</li><li>Tap ⋮ menu → “Install app” / “Add to Home screen”</li><li>FlightPool opens full-screen, offline OTP included</li></ol></div>
+          <div class="pwa-card"><h3>Install on iPhone (PWA)</h3><ol><li>Open FlightPool in Safari</li><li>Tap Share → “Add to Home Screen”</li><li>Launch from your home screen like any app</li></ol></div>
+        </div>
+        <form class="waitlist" id="waitlistForm" novalidate>
+          <input id="waitlistContact" type="text" autocomplete="email" aria-label="Mobile number or email for launch alert" placeholder="Mobile or email — get the launch alert">
+          <button type="submit" class="btn">Notify me at launch</button>
+        </form>
+        <p id="waitlistMsg" role="status" style="display:none;margin:16px auto 0;max-width:560px;background:#fff;color:var(--navy);font-weight:800;border-radius:14px;padding:14px 17px;line-height:1.55"></p>
       </div>
     </div>
   </section>
@@ -1771,6 +1963,7 @@ footer .logo{color:#fff}
       <div>
         <h4>Ride</h4>
         <ul>
+          <li><a href="#book">Book a pool</a></li>
           <li><a href="#how">How it works</a></li>
           <li><a href="#pricing">Corridor pricing</a></li>
           <li><a href="#calculator">Savings calculator</a></li>
@@ -1788,6 +1981,8 @@ footer .logo{color:#fff}
           <li><a href="#partners">Partners</a></li>
           <li><a href="#drive">Drive &amp; earn</a></li>
           <li><a href="#roadmap">Roadmap &amp; revenue</a></li>
+          <li><a href="#marketing">Marketing</a></li>
+          <li><a href="#teams">Organisation — 27 teams</a></li>
           <li><a href="#investors">Investors</a></li>
           <li><a href="#risks">Risk &amp; compliance</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -1845,7 +2040,7 @@ footer .logo{color:#fff}
   }
   $$(".store-btn").forEach(function(b){
     b.addEventListener("click", function(){
-      showToast("FlightPool is a concept demo — the " + b.getAttribute("data-store") + " listing isn't live yet. Explore the pricing and calculator above to see how it works.");
+      showToast("FlightPool on " + b.getAttribute("data-store") + " is coming soon — website first, pilot PWA next, store listings after pilot validation. Join the launch list below.");
     });
   });
 
@@ -2149,7 +2344,7 @@ footer .logo{color:#fff}
     investorsH2: "పిచ్, సంఖ్యలు, మరియు కఠినమైన ప్రశ్నలు",
     risksEyebrow: "ప్రమాదం & నియమాలు",
     risksH2: "మేము పేర్కొనగల ప్రతి ప్రమాదం, దానిపై మేము చేసేది",
-    dlP: "FlightPool డౌన్‌లోడ్ చేసి, టేకాఫ్‌కు ముందే మీ విమానం జోడించి, VTZ లేదా HYD నుండి నేరుగా మీ పూల్ క్యాబ్‌లోకి వెళ్లండి. English లేదా తెలుగు, మీ ఇష్టం."
+    navBook: "పూల్ బుక్ చేయండి", bookPool: "పూల్ బుక్ చేయండి", navMarketing: "మార్కెటింగ్", navTeams: "బృందాలు", bookEyebrow: "వెబ్‌సైట్‌లో బుక్ చేయండి — యాప్ తర్వాత", bookH2: "మీ ఖచ్చితమైన డ్రాప్ వరకు పూల్ ఛార్జీ తెలుసుకోండి", marketingEyebrow: "మార్కెటింగ్ & వృద్ధి", marketingH2: "ముందుగా ప్రకటనలు కొనకండి. దిగే ప్రయాణికులు చూసే చోట ఉండండి.", teamsEyebrow: "సంస్థ", teamsH2: "Ola, Rapido, Uber లాగా — 27 బృందాలు, ముందుగా విధులు", dlP: "FlightPool డౌన్‌లోడ్ చేసి, టేకాఫ్‌కు ముందే మీ విమానం జోడించి, VTZ లేదా HYD నుండి నేరుగా మీ పూల్ క్యాబ్‌లోకి వెళ్లండి. English లేదా తెలుగు, మీ ఇష్టం."
   };
   var enOriginal = {};
   $$("[data-i18n]").forEach(function(el){
@@ -2339,6 +2534,147 @@ footer .logo{color:#fff}
     scaleCalc();
   });
   scaleCalc();
+
+
+  /* booking entry: exact-drop search + fare (GITAM main gate included) */
+  var PLACES = [
+    {n:"GITAM College Main Gate", a:"vizag", c:"Rushikonda corridor", km:25, solo:1150, pooled:420, meet:"Arrivals Gate 2 pillar"},
+    {n:"GITAM University, Rushikonda", a:"vizag", c:"Rushikonda corridor", km:25, solo:1150, pooled:420, meet:"Arrivals Gate 2 pillar"},
+    {n:"Rushikonda IT Park", a:"vizag", c:"Rushikonda corridor", km:24, solo:1100, pooled:400, meet:"Arrivals Gate 2 pillar"},
+    {n:"MVP Colony", a:"vizag", c:"MVP Colony corridor", km:13, solo:650, pooled:240, meet:"Arrivals Gate 2 pillar"},
+    {n:"Seethammadhara", a:"vizag", c:"MVP Colony corridor", km:12, solo:620, pooled:230, meet:"Arrivals Gate 2 pillar"},
+    {n:"Maddilapalem", a:"vizag", c:"MVP Colony corridor", km:11, solo:580, pooled:215, meet:"Arrivals Gate 2 pillar"},
+    {n:"Dwaraka Nagar", a:"vizag", c:"RK Beach / Old Town corridor", km:11, solo:560, pooled:210, meet:"Arrivals Gate 1 pillar"},
+    {n:"RTC Complex, Vizag", a:"vizag", c:"RK Beach / Old Town corridor", km:11, solo:560, pooled:210, meet:"Arrivals Gate 1 pillar"},
+    {n:"RK Beach Road", a:"vizag", c:"RK Beach / Old Town corridor", km:12, solo:600, pooled:220, meet:"Arrivals Gate 1 pillar"},
+    {n:"Andhra University Main Gate", a:"vizag", c:"RK Beach / Old Town corridor", km:12, solo:610, pooled:225, meet:"Arrivals Gate 1 pillar"},
+    {n:"Madhurawada", a:"vizag", c:"Madhurawada corridor", km:20, solo:950, pooled:350, meet:"Arrivals Gate 2 pillar"},
+    {n:"PM Palem", a:"vizag", c:"Madhurawada corridor", km:19, solo:920, pooled:340, meet:"Arrivals Gate 2 pillar"},
+    {n:"Kommadi", a:"vizag", c:"Madhurawada corridor", km:22, solo:1020, pooled:375, meet:"Arrivals Gate 2 pillar"},
+    {n:"Yendada", a:"vizag", c:"Madhurawada corridor", km:18, solo:880, pooled:325, meet:"Arrivals Gate 2 pillar"},
+    {n:"Gajuwaka", a:"vizag", c:"Gajuwaka corridor", km:7, solo:380, pooled:140, meet:"Arrivals Gate 1 pillar"},
+    {n:"NAD Junction", a:"vizag", c:"Gajuwaka corridor", km:6, solo:340, pooled:125, meet:"Arrivals Gate 1 pillar"},
+    {n:"Anakapalle", a:"vizag", c:"Anakapalle corridor", km:30, solo:1400, pooled:510, meet:"Arrivals Gate 1 pillar"},
+    {n:"Hitech City", a:"hyderabad", c:"Hitech City corridor", km:32, solo:1450, pooled:520, meet:"Arrivals pickup pillar P7"},
+    {n:"Cyber Towers, Madhapur", a:"hyderabad", c:"Hitech City corridor", km:33, solo:1480, pooled:530, meet:"Arrivals pickup pillar P7"},
+    {n:"Kondapur", a:"hyderabad", c:"Hitech City corridor", km:34, solo:1520, pooled:545, meet:"Arrivals pickup pillar P7"},
+    {n:"Gachibowli", a:"hyderabad", c:"Gachibowli corridor", km:28, solo:1300, pooled:470, meet:"Arrivals pickup pillar P7"},
+    {n:"Financial District, Nanakramguda", a:"hyderabad", c:"Gachibowli corridor", km:30, solo:1380, pooled:495, meet:"Arrivals pickup pillar P7"},
+    {n:"Banjara Hills", a:"hyderabad", c:"Banjara / Jubilee Hills corridor", km:33, solo:1500, pooled:540, meet:"Arrivals pickup pillar P6"},
+    {n:"Jubilee Hills", a:"hyderabad", c:"Banjara / Jubilee Hills corridor", km:34, solo:1540, pooled:555, meet:"Arrivals pickup pillar P6"},
+    {n:"Begumpet", a:"hyderabad", c:"Secunderabad corridor", km:35, solo:1580, pooled:570, meet:"Arrivals pickup pillar P6"},
+    {n:"Secunderabad Station", a:"hyderabad", c:"Secunderabad corridor", km:38, solo:1700, pooled:620, meet:"Arrivals pickup pillar P6"},
+    {n:"Tarnaka", a:"hyderabad", c:"Secunderabad corridor", km:36, solo:1620, pooled:585, meet:"Arrivals pickup pillar P6"},
+    {n:"Uppal", a:"hyderabad", c:"Secunderabad corridor", km:34, solo:1540, pooled:555, meet:"Arrivals pickup pillar P6"},
+    {n:"Kukatpally", a:"hyderabad", c:"Kukatpally corridor", km:45, solo:1950, pooled:710, meet:"Arrivals pickup pillar P7"},
+    {n:"Miyapur", a:"hyderabad", c:"Kukatpally corridor", km:47, solo:2030, pooled:740, meet:"Arrivals pickup pillar P7"},
+    {n:"LB Nagar", a:"hyderabad", c:"LB Nagar corridor", km:26, solo:1200, pooled:440, meet:"Arrivals pickup pillar P5"},
+    {n:"Dilsukhnagar", a:"hyderabad", c:"LB Nagar corridor", km:28, solo:1290, pooled:470, meet:"Arrivals pickup pillar P5"}
+  ];
+  var bookAirport=$("#bookAirport"), bookDrop=$("#bookDrop"), dropList=$("#dropList");
+  var selectedPlace = PLACES[0];
+  function airportCode(){ return bookAirport.value==="vizag" ? "VTZ" : "HYD"; }
+  function renderQuick(){
+    var picks = PLACES.filter(function(x){return x.a===bookAirport.value;}).slice(0,5);
+    $("#quickDrops").innerHTML = picks.map(function(x){
+      return '<button type="button" data-drop="'+x.n+'">'+x.n+'</button>';
+    }).join("");
+    $$("#quickDrops button").forEach(function(b){
+      b.addEventListener("click", function(){ pickPlace(b.getAttribute("data-drop")); });
+    });
+  }
+  function findPlace(name){
+    var q=name.trim().toLowerCase(); if(!q) return null;
+    return PLACES.filter(function(x){return x.a===bookAirport.value && x.n.toLowerCase()===q;})[0] ||
+           PLACES.filter(function(x){return x.a===bookAirport.value && x.n.toLowerCase().indexOf(q)>-1;})[0] || null;
+  }
+  function showDrops(){
+    var q=bookDrop.value.trim().toLowerCase();
+    var hits=PLACES.filter(function(x){
+      return x.a===bookAirport.value && (!q || x.n.toLowerCase().indexOf(q)>-1 || x.c.toLowerCase().indexOf(q)>-1);
+    }).slice(0,8);
+    dropList.innerHTML = hits.length ? hits.map(function(x){
+      return '<button type="button" role="option" data-drop="'+x.n+'"><span style="color:var(--navy);font-size:1rem;text-align:left">'+x.n+'</span><span>'+x.c+'<br>'+inr(x.pooled)+' pooled · '+inr(x.solo)+' solo</span></button>';
+    }).join("") : '<div class="none">No exact match yet — try a nearby landmark, college or area (e.g. GITAM, MVP Colony, Hitech City). In the app you can also drop a map pin anywhere.</div>';
+    dropList.hidden=false; bookDrop.setAttribute("aria-expanded","true");
+    $$("button",dropList).forEach(function(b){
+      b.addEventListener("mousedown", function(e){ e.preventDefault(); pickPlace(b.getAttribute("data-drop")); });
+    });
+  }
+  function hideDrops(){ dropList.hidden=true; bookDrop.setAttribute("aria-expanded","false"); }
+  function pickPlace(name){
+    var x=findPlace(name); if(!x) return;
+    selectedPlace=x; bookDrop.value=x.n; hideDrops(); renderBook();
+  }
+  function renderBook(){
+    var x=selectedPlace; if(!x) return;
+    var pax=parseInt($("#bookPax").value,10), bags=parseInt($("#bookBags").value,10);
+    var type=$("#bookPoolType").value;
+    var per=x.pooled + (type==="priority"?50:0);
+    var flight=($("#bookFlight").value.trim()||"your flight").toUpperCase();
+    $("#bookBadge").textContent=x.c+" · "+airportCode();
+    $("#bookTitle").textContent=airportCode()+" → "+x.n;
+    $("#bookRoute").textContent="Flight "+flight+" · ~"+x.km+" km · meet at "+x.meet+" after baggage. We track your flight, so delays shift your pool free.";
+    $("#bookFare").textContent=inr(per);
+    $("#bookSolo").textContent=inr(x.solo)+" solo";
+    $("#bookSave").textContent="You save "+inr(Math.max(0,x.solo-per))+" ("+Math.round((1-per/x.solo)*100)+"%) vs a solo cab"+(type==="priority"?" — Priority puts you first in the match queue.":".");
+    $("#bookTotal").textContent=inr(per*pax)+" for "+pax+(pax>1?" passengers":" passenger");
+    $("#bookPoolInfo").textContent = type==="women" ? "Women-only · verified accounts" :
+      type==="parents" ? "Meet & greet · name board · Telugu driver call" :
+      type==="priority" ? "First match on your corridor" : "2–3 verified co-passengers, same flight";
+    $("#bookCar").textContent = (pax>=3||bags>=3) ? "6–7 seater · boot space confirmed" : "Sedan · boot space confirmed";
+  }
+  bookDrop.addEventListener("focus", showDrops);
+  bookDrop.addEventListener("input", function(){
+    var x=findPlace(bookDrop.value); if(x) selectedPlace=x;
+    showDrops(); renderBook();
+  });
+  bookDrop.addEventListener("blur", function(){ setTimeout(hideDrops,150); });
+  bookAirport.addEventListener("change", function(){
+    var first=PLACES.filter(function(x){return x.a===bookAirport.value;})[0];
+    selectedPlace=first; bookDrop.value=first.n; renderQuick(); renderBook();
+  });
+  ["bookFlight","bookPax","bookBags","bookPoolType","bookWhen"].forEach(function(id){
+    $("#"+id).addEventListener("input", renderBook);
+    $("#"+id).addEventListener("change", renderBook);
+  });
+  $("#bookForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var x=findPlace(bookDrop.value);
+    if(!x){ showDrops(); showToast("Pick your exact drop from the list — try GITAM College Main Gate, MVP Colony or Hitech City."); return; }
+    selectedPlace=x; renderBook();
+    showToast(airportCode()+" → "+x.n+": "+$("#bookFare").textContent+" per person pooled vs "+inr(x.solo)+" solo. Website first — booking opens in the pilot app, join the launch list below.");
+    document.getElementById("download").scrollIntoView({behavior:"smooth"});
+  });
+  renderQuick(); renderBook();
+
+  function mktCalc(){
+    var cac=parseInt($("#mktChannel").value,10), budget=parseInt($("#mktBudget").value,10);
+    $("#mktBudgetVal").textContent=inr(budget);
+    var users=Math.floor(budget/cac);
+    $("#mktUsers").textContent=users.toLocaleString("en-IN");
+    $("#mktPools").textContent="~"+Math.round(users*0.3).toLocaleString("en-IN");
+    var ok=cac<=150;
+    $("#mktVerdict").textContent= ok ? "Healthy" : "Too expensive early";
+    $("#mktVerdictNote").textContent= ok ? "CAC at/under the ₹150 ceiling vs ~₹170 commission" : "CAC above commission — only after break-even";
+  }
+  $("#mktChannel").addEventListener("change", mktCalc);
+  $("#mktBudget").addEventListener("input", mktCalc);
+  mktCalc();
+
+  $("#waitlistForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var contact=$("#waitlistContact").value.trim(), msg=$("#waitlistMsg");
+    msg.style.display="block";
+    if(contact.length<5){
+      msg.textContent="Add your mobile number or email and we'll prepare your launch-alert signup.";
+      return;
+    }
+    msg.innerHTML="You're on the list, in spirit — this concept site sent nothing. " +
+      '<a href="mailto:help@flightpool.in?subject='+encodeURIComponent("FlightPool launch alert")+
+      "&body="+encodeURIComponent("Hi FlightPool, notify me at launch. My contact: "+contact)+
+      '">Tap to email help@flightpool.in</a> to confirm, and we will alert you when the pilot app opens in Vizag & Hyderabad.';
+  });
 
   /* reveal on scroll */
   if ("IntersectionObserver" in window) {
