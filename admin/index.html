@@ -286,6 +286,22 @@ details.qa p b{color:var(--ink)}
 .score-row{display:grid;grid-template-columns:190px 1fr 64px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 .score-row:last-child{border-bottom:0}
 @media (max-width:820px){.score-row{grid-template-columns:118px 1fr 52px}}
+/* Governance */
+.gov-form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;margin:14px 0}
+.gov-form label{font-weight:900;font-size:13px;color:var(--muted);display:block}
+.gov-form select,.gov-form input{width:100%;margin-top:6px}
+.approval-result{background:linear-gradient(135deg,var(--card2),#e3f2ff);border:1.5px solid var(--sky);
+  border-radius:14px;padding:16px 18px;font-weight:800;line-height:1.55}
+@media (prefers-color-scheme:dark){.approval-result{background:var(--card2)}}
+.approval-result b{font-size:17px}
+.raci{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:900;font-size:13px;color:#fff}
+.raci-r{background:var(--sky)}.raci-a{background:var(--orange)}.raci-c{background:var(--violet)}.raci-i{background:var(--muted)}
+.mini-select{max-width:210px;width:100%;padding:8px 10px}
+.committee-card{margin-bottom:0;height:100%}
+.committee-card .meta{color:var(--muted);font-weight:700;font-size:13px;line-height:1.55}
+.gov-note{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.55;margin-top:10px}
+@media (max-width:1180px){.gov-form{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){.gov-form{grid-template-columns:1fr}.mini-select{max-width:190px}}
 /* Responsive */
 @media (max-width:1180px){.kpis{grid-template-columns:repeat(3,1fr)}.grid-2,.grid-2-eq{grid-template-columns:1fr}
   .support-grid{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}}
@@ -397,6 +413,7 @@ details.qa p b{color:var(--ink)}
     <section class="panel" id="panel-investor" aria-label="Investor metrics and Shark Tank readiness"></section>
     <section class="panel" id="panel-risks" aria-label="Risk register and incident management"></section>
     <section class="panel" id="panel-org" aria-label="Organisation 27 teams"></section>
+    <section class="panel" id="panel-governance" aria-label="Corporate governance and responsibility management"></section>
     <section class="panel" id="panel-marketing" aria-label="Marketing and growth"></section>
     <section class="panel" id="panel-security" aria-label="Security firewall and hacker protection"></section>
   </main>
@@ -693,6 +710,7 @@ var SECTIONS=[
   {id:"investor",label:"Investor & Shark Tank",labelTe:"పెట్టుబడిదారు & షార్క్ ట్యాంక్",group:"Investor & Risk",groupTe:"పెట్టుబడి & ప్రమాదం",eyebrow:"Investor metrics · VTZ + HYD",eyebrowTe:"పెట్టుబడిదారు కొలమానాలు · VTZ + HYD",sub:"CAC, LTV, pools/day, match rate, burn, break-even and acquisition readiness — the numbers a Shark would demand.",subTe:"CAC, LTV, రోజుకు పూల్‌లు, మ్యాచ్ రేటు, బర్న్, బ్రేక్-ఈవెన్ మరియు కొనుగోలు సిద్ధత."},
   {id:"risks",label:"Risk Register & Incidents",labelTe:"ప్రమాద నమోదు & సంఘటనలు",group:"Investor & Risk",groupTe:"పెట్టుబడి & ప్రమాదం",eyebrow:"Risk mitigation · Safety, legal, IP, business, tech, reputation",eyebrowTe:"ప్రమాద తగ్గింపు",sub:"Every risk with severity, owner and mitigation status — plus live incident management for Vizag and Hyderabad.",subTe:"ప్రతి ప్రమాదం తీవ్రత, యజమాని మరియు తగ్గింపు స్థితితో — ప్లస్ లైవ్ సంఘటన నిర్వహణ."},
   {id:"org",label:"Organisation · 27 Teams",labelTe:"సంస్థ · 27 బృందాలు",group:"Company",groupTe:"కంపెనీ",eyebrow:"Company · Ola / Rapido / Uber-style org",eyebrowTe:"కంపెనీ · సంస్థ నిర్మాణం",sub:"All 27 teams — mandate, KPI and first hire for each. Functions first, headcount only when KPI gates are hit.",subTe:"అన్ని 27 బృందాలు — ప్రతిదానికి విధి, KPI మరియు మొదటి నియామకం."},
+  {id:"governance",label:"Governance & Responsibility",labelTe:"పాలన & బాధ్యత",group:"Company",groupTe:"కంపెనీ",eyebrow:"Corporate governance · Board to frontline",eyebrowTe:"కార్పొరేట్ పాలన",sub:"Board, committees, RACI, delegation of authority, India compliance calendar, internal controls, ethics/POSH, ESOP, succession, crisis, ESG, investor reporting, policy register and the 27-team responsibility map.",subTe:"బోర్డు, కమిటీలు, RACI, ఆమోద పరిమితులు, కంప్లయన్స్ క్యాలెండర్, నైతికత/POSH, ESOP, వారసత్వం, సంక్షోభం, ESG మరియు 27 బృందాల బాధ్యత మ్యాప్."},
   {id:"marketing",label:"Marketing & Growth",labelTe:"మార్కెటింగ్ & వృద్ధి",group:"Company",groupTe:"కంపెనీ",eyebrow:"Growth · VTZ + HYD",eyebrowTe:"వృద్ధి · VTZ + HYD",sub:"CAC calculator, channels, campaigns and the 90-day launch calendar for Vizag and Hyderabad.",subTe:"CAC కాలిక్యులేటర్, ఛానెల్‌లు, ప్రచారాలు మరియు 90-రోజుల ప్రారంభ క్యాలెండర్."},
   {id:"security",label:"Security & Firewall",labelTe:"భద్రత & ఫైర్‌వాల్",group:"Company",groupTe:"కంపెనీ",eyebrow:"Security · Hacker protection",eyebrowTe:"భద్రత · హ్యాకర్ రక్షణ",sub:"Firewall/WAF, DDoS and rate limits, OTP abuse, encryption, access control, backups and audit log.",subTe:"ఫైర్‌వాల్/WAF, DDoS మరియు రేట్ పరిమితులు, OTP దుర్వినియోగం, ఎన్‌క్రిప్షన్, యాక్సెస్ నియంత్రణ, బ్యాకప్‌లు మరియు ఆడిట్ లాగ్."}
 ];
@@ -707,6 +725,7 @@ function badgeFor(id){
   if(id==="compliance")return deletionRequests.filter(function(d){return d.status==="open"}).length;
   if(id==="risks")return riskRegister.filter(function(r){return r.severity==="critical"&&r.status!=="mitigated"}).length+incidents.filter(function(i){return i.status!=="closed"&&i.status!=="resolved"}).length;
   if(id==="security")return threats.filter(function(t){return t.status==="open"}).length;
+  if(id==="governance"&&typeof govCompliance!=="undefined")return govCompliance.filter(function(c){return c.status==="overdue"||c.status==="due-soon"}).length+govEthics.filter(function(c){return c.status!=="closed"}).length;
   if(id==="support")return tickets.filter(function(t){return t.status==="open"}).length+sosAlerts.filter(function(a){return a.status==="active"}).length;
   return null;
 }
@@ -2219,10 +2238,14 @@ RENDER.org=function(){
     var t=TEAMS.filter(function(x){return x[1]===b.getAttribute("data-team")})[0];
     openDrawer("<h3>"+esc(t[1])+"</h3><p class='hint'>"+esc(t[0])+"</p><dl class='kv'>"+
       "<dt>Mandate</dt><dd>"+esc(t[2])+"</dd><dt>KPI</dt><dd>"+esc(t[3])+"</dd>"+
-      "<dt>Staffing</dt><dd>"+esc(t[4])+"</dd><dt>Ritual</dt><dd>Daily stand-up · weekly round table</dd>"+
-      "<dt>Escalation</dt><dd>Team → Founder office</dd></dl>"+
-      '<button class="btn primary" type="button" id="teamOk">Done</button>');
-    $("#teamOk").addEventListener("click",closeDrawer)})});
+      "<dt>Staffing</dt><dd>"+esc(t[4])+"</dd><dt>Accountable</dt><dd>"+esc(govAccountable[TEAMS.indexOf(t)])+"</dd>"+
+      "<dt>Ritual</dt><dd>Daily stand-up · weekly round table</dd>"+
+      "<dt>Escalation</dt><dd>"+esc(govEscalation(t))+"</dd></dl>"+
+      '<button class="btn primary" type="button" id="teamOk">Done</button> '+
+      '<button class="btn" type="button" id="teamGov">Open Governance &amp; Responsibility</button>');
+    $("#teamOk").addEventListener("click",closeDrawer);
+    $("#teamGov").addEventListener("click",function(){closeDrawer();show("governance")});
+  })});
 };
 
 /* ---------- Marketing & Growth ---------- */
@@ -2349,6 +2372,614 @@ RENDER.security=function(){
     lastScan="Just now · "+(secRules.penTest?"0 critical, 1 medium":"2 medium — enable pen test to close");
     auditLog.unshift(["now","system","Security scan completed","Automated"]);
     toast("Scan complete (demo): "+lastScan);RENDER.security()});
+};
+
+
+
+/* ---------- Governance & Responsibility ---------- */
+/* Target structure for a Private Limited moving to seed: only the founder is
+   named; other seats are explicitly "to appoint" so nothing is fabricated. */
+var govBoard=[
+ {seat:"Founder & CEO",who:"Rohith Yadav Nambaru",type:"Executive",committees:"All committees (invitee)",status:"active",note:"Strategy, airport LOIs, product, fundraising. Recuses on own comp/ESOP."},
+ {seat:"Independent Director — Finance",who:"To appoint",type:"Independent",committees:"Audit (Chair), People & Comp",status:"to-appoint",note:"CA / ex-CFO profile. Owns audit, related-party and DOA oversight."},
+ {seat:"Independent Director — Safety & Transport",who:"To appoint",type:"Independent",committees:"Risk (Chair), Safety & Trust",status:"to-appoint",note:"Aviation / mobility / safety profile. Owns SOS, insurance, licence risk."},
+ {seat:"Investor Director",who:"Post-seed seat",type:"Investor",committees:"Audit, People & Comp",status:"post-seed",note:"Seat activates on seed close; observer rights until then."},
+ {seat:"Company Secretary",who:"External CS firm — to appoint",type:"Officer",committees:"Board secretariat",status:"to-appoint",note:"Minutes, ROC filings, registers, board calendar, POSH/whistleblower intake log."},
+ {seat:"Finance Head / CFO-track",who:"To hire (gate: 150 pools/day)",type:"Executive",committees:"Audit (invitee)",status:"to-hire",note:"Maker-checker on payouts, GST/TDS, investor reporting, treasury."}
+];
+var govCommittees=[
+ {name:"Audit Committee",chair:"Independent Director — Finance",members:"Investor Director · CS (secretary)",cadence:"Quarterly + pre-results",next:"Jan 2027 (target)",actions:3,reviewed:false,mandate:"Financial statements, internal audit, related-party transactions, DOA exceptions, whistleblower financial complaints, auditor appointment."},
+ {name:"Risk Committee",chair:"Independent Director — Safety & Transport",members:"Founder · Legal · Finance Head",cadence:"Quarterly",next:"Jan 2027 (target)",actions:4,reviewed:false,mandate:"Enterprise risk register, licence/airport permission, insurance adequacy, crisis readiness, concentration and city-expansion risk."},
+ {name:"Safety & Trust Committee",chair:"Trust & Safety Head",members:"City Ops VTZ+HYD · Support Head · Legal",cadence:"Monthly",next:"Jan 2027",actions:2,reviewed:true,mandate:"SOS outcomes, women-only pool safety, driver deactivation appeals fairness, incident post-mortems, per-trip insurance claims."},
+ {name:"Technology & Data Committee",chair:"Engineering Lead",members:"Security · Data/ML · Product · QA",cadence:"Monthly",next:"Jan 2027",actions:2,reviewed:true,mandate:"Matching/pricing algorithm fairness, surge-cap compliance, DPDP, infosec, AI/ML model risk, uptime and release quality."},
+ {name:"People & Compensation Committee",chair:"Independent Director — Finance",members:"Founder (recused on own pay) · People Head",cadence:"Quarterly",next:"Feb 2027 (target)",actions:2,reviewed:false,mandate:"CXO hiring/pay, ESOP grants and pool changes, salary bands, succession, POSH oversight (aggregate, no case detail)."},
+ {name:"Ethics & ESG Committee",chair:"Company Secretary",members:"Legal · People · City Ops",cadence:"Quarterly",next:"Feb 2027 (target)",actions:3,reviewed:false,mandate:"Code of conduct, conflicts, anti-bribery, whistleblower closure quality, ESG metrics and community/airport impact."}
+];
+var govMeetings=[
+ {when:"Jan 2027 · Board (target)",agenda:"Seed readiness, airport LOI status, DOA + ESOP approval, FY budget",status:"scheduled"},
+ {when:"Monthly · Founder office review",agenda:"KPI pack: pools/day, match rate, contribution, CAC, safety, compliance due",status:"scheduled"}
+];
+var govRoles=["Founder / CEO","Board","Safety Lead","Finance Head","Engineering Lead","Product Lead","City Ops Head","People Lead","Legal / CS","Support Lead","Growth Lead"];
+var govRaci=[
+ {d:"Change surge cap or commission %",area:"Money",r:"ML & Pricing",a:"Founder / CEO",c:"Finance, Legal, City Ops",i:"Support, Drivers (in-app notice)"},
+ {d:"Deactivate a driver (safety)",area:"Safety",r:"Trust & Safety",a:"Safety Lead",c:"Legal, City Ops",i:"Driver (appeal right), Fleet vendor"},
+ {d:"Refund above ₹5,000",area:"Money",r:"Support Lead",a:"Finance Head",c:"City Ops",i:"Rider, Audit Committee (monthly log)"},
+ {d:"Sign airport LOI / revenue share",area:"Legal",r:"Founder office",a:"Board",c:"Legal / CS, Finance",i:"All staff, Investors"},
+ {d:"Launch a new metro city",area:"Growth",r:"Strategy",a:"Board",c:"Finance, Ops, Legal, Safety",i:"All teams (578/day gate first)"},
+ {d:"Public statement after safety incident",area:"Safety",r:"PR & Brand",a:"Founder / CEO",c:"Legal, Safety Lead",i:"Board within 1 hour, Support"},
+ {d:"Hire / pay a CXO or city head",area:"People",r:"People Lead",a:"Board",c:"People & Comp Committee",i:"Leadership team"},
+ {d:"Grant ESOPs / change pool",area:"People",r:"People Lead",a:"Board",c:"People & Comp, CS, Finance",i:"Grantee, Cap-table register"},
+ {d:"DPDP data-breach notification",area:"Legal",r:"Security Engineering",a:"Legal / CS",c:"Engineering, Founder",i:"Board, affected users, CERT-In/DPB as required"},
+ {d:"Onboard fleet vendor / agent",area:"Growth",r:"Driver Supply",a:"City Ops Head",c:"Finance (KYC/TDS), Safety",i:"Support, Airport Ops"},
+ {d:"Marketing spend above ₹50,000/mo",area:"Growth",r:"Growth Lead",a:"Founder / CEO",c:"Finance",i:"Board (monthly pack)"},
+ {d:"Change matching / women-only rules",area:"Safety",r:"Product + ML",a:"Product Lead",c:"Safety Lead, Legal, QA",i:"Support, Riders (release note)"}
+];
+var govRaciFilter="All";
+/* Delegation of authority: [limit ₹, approver] ascending; Infinity = Board */
+var govDoa={
+ refund:{label:"Rider refund / credit",tiers:[[200,"Support Agent"],[1000,"Support Lead"],[5000,"Finance Head"],[25000,"Founder / CEO"],[Infinity,"Board"]]},
+ vendor:{label:"Vendor / fleet payment",tiers:[[10000,"Ops Lead"],[50000,"City Ops Head"],[200000,"Finance Head"],[1000000,"Founder / CEO"],[Infinity,"Board"]]},
+ marketing:{label:"Marketing spend (per month)",tiers:[[10000,"Growth Lead"],[50000,"Founder / CEO"],[200000,"Founder / CEO + Finance Head"],[Infinity,"Board"]]},
+ tech:{label:"Tech / capex purchase",tiers:[[25000,"Engineering Lead"],[100000,"Finance Head"],[500000,"Founder / CEO"],[Infinity,"Board"]]},
+ contract:{label:"Contract annual value",tiers:[[50000,"City Ops Head"],[250000,"Founder / CEO"],[1000000,"Founder / CEO + Legal / CS"],[Infinity,"Board"]]}
+};
+var govApprovals=[
+ {id:"APR-104",what:"Fleet payout batch VTZ+HYD",cat:"vendor",amount:44820,requester:"Ops Lead",approver:"City Ops Head",status:"pending"},
+ {id:"APR-103",what:"Refund DSP-311 fare split",cat:"refund",amount:180,requester:"Support Agent",approver:"Support Lead",status:"pending"}
+];
+var govCompliance=[
+ {item:"TDS payment (salary + vendor/agent)",freq:"Monthly · 7th",next:"7 Jan 2027",owner:"Finance Head",status:"due-soon"},
+ {item:"GSTR-1 (outward supplies)",freq:"Monthly · 11th",next:"11 Jan 2027",owner:"Finance / CA",status:"scheduled"},
+ {item:"PF + ESI contribution",freq:"Monthly · 15th",next:"15 Jan 2027",owner:"People + Finance",status:"scheduled"},
+ {item:"GSTR-3B + GST payment (AP 37 + TS 36)",freq:"Monthly · 20th",next:"20 Jan 2027",owner:"Finance / CA",status:"scheduled"},
+ {item:"Professional Tax — AP & Telangana",freq:"Monthly",next:"Jan 2027",owner:"Finance",status:"scheduled"},
+ {item:"Advance tax instalment",freq:"Quarterly",next:"15 Mar 2027",owner:"Finance / CA",status:"scheduled"},
+ {item:"TDS return (24Q / 26Q)",freq:"Quarterly",next:"31 Jan 2027",owner:"Finance / CA",status:"due-soon"},
+ {item:"Board meeting (min. 4/yr, gap ≤120 days)",freq:"Quarterly",next:"Jan 2027 (target)",owner:"CS + Founder",status:"due-soon"},
+ {item:"POSH Internal Committee review + annual report",freq:"Quarterly / Annual (Jan)",next:"Jan 2027",owner:"People Lead / IC Presiding Officer",status:"due-soon"},
+ {item:"Aggregator licence conditions — AP + Telangana",freq:"Ongoing / renewal",next:"On grant",owner:"Legal + City Ops",status:"scheduled"},
+ {item:"DPDP consent, retention & deletion audit",freq:"Quarterly",next:"Feb 2027",owner:"Security + Legal",status:"scheduled"},
+ {item:"Insurance renewal — per-trip + cyber",freq:"Annual",next:"Before first paid pool",owner:"Finance + Safety",status:"overdue"},
+ {item:"DIR-3 KYC (all directors)",freq:"Annual · 30 Sep",next:"30 Sep 2027",owner:"CS",status:"scheduled"},
+ {item:"AOC-4 financials + MGT-7 annual return + AGM",freq:"Annual (ROC)",next:"FY-end cycle",owner:"CS + CA + Board",status:"scheduled"},
+ {item:"Statutory audit + tax audit (if applicable)",freq:"Annual",next:"FY-end cycle",owner:"Audit Committee",status:"scheduled"},
+ {item:"MSME Form I + DPT-3 (if applicable)",freq:"Half-yearly / Annual",next:"Apr 2027",owner:"CS + Finance",status:"scheduled"}
+];
+var govCompFilter="All";
+var govControls=[
+ {name:"Maker-checker on every payout & refund",owner:"Finance Head",freq:"Every transaction",tested:true,evidence:"DOA queue + bank release by second person"},
+ {name:"Daily bank / UPI / gateway reconciliation",owner:"Payments & Risk",freq:"Daily",tested:true,evidence:"Recon report, breaks cleared <48h"},
+ {name:"Segregation: support cannot approve own refund",owner:"Support Lead",freq:"System-enforced",tested:true,evidence:"Role permissions in admin console"},
+ {name:"Quarterly access review (admin, AWS, GitHub, bank)",owner:"Security Engineering",freq:"Quarterly",tested:false,evidence:"Joiner/mover/leaver checklist"},
+ {name:"Vendor & agent KYC + TDS before first payout",owner:"Finance",freq:"On onboarding",tested:true,evidence:"PAN/GST/bank penny-drop on file"},
+ {name:"Fare / surge change log with approver",owner:"ML & Pricing",freq:"Every change",tested:false,evidence:"Cap 1.5× hard-coded; change = RACI decision"},
+ {name:"Driver KYC, licence, insurance & fitness expiry alerts",owner:"Driver Supply",freq:"30/7/1-day alerts",tested:true,evidence:"Auto-offline on expiry"},
+ {name:"Related-party transaction register",owner:"CS + Audit Committee",freq:"Quarterly review",tested:false,evidence:"Board approval above thresholds"},
+ {name:"Cash handling — no cash held by staff",owner:"City Ops",freq:"Ongoing",tested:true,evidence:"UPI/card only; driver cash-trip recon daily"},
+ {name:"Backup restore test + incident evidence freeze",owner:"DevOps / SRE",freq:"Weekly / per incident",tested:true,evidence:"Restore log in Security tab"}
+];
+var govFindings=[
+ {id:"IA-07",finding:"Refund sampling: 3 credits lacked trip-ID reference",sev:"medium",owner:"Finance",due:"Jan 2027",status:"open"},
+ {id:"IA-06",finding:"Admin access: ex-contractor GitHub seat still active",sev:"high",owner:"Security",due:"Immediate",status:"open"},
+ {id:"IA-05",finding:"Agent payouts: TDS certificates pending for 2 agents",sev:"medium",owner:"Finance",due:"Jan 2027",status:"in-progress"},
+ {id:"IA-04",finding:"Driver document expiry alerts working (VTZ sample)",sev:"low",owner:"Driver Supply",due:"—",status:"closed"}
+];
+var govEthics=[
+ {id:"WB-01",kind:"Whistleblower (anonymous)",detail:"Allegation: vendor onboarding favour. Identity shielded; Audit Committee owns it.",owner:"Audit Committee",status:"investigating"},
+ {id:"POSH-01",kind:"POSH (confidential)",detail:"Case with Internal Committee. No detail in this console — aggregate reporting only.",owner:"IC Presiding Officer",status:"with-ic"},
+ {id:"COI-03",kind:"Conflict declaration",detail:"City Ops lead declared family interest in a fleet vendor — recused from that vendor's payouts.",owner:"CS",status:"declared"}
+];
+var govAttestation={done:86,total:100};
+var govConflicts=[{who:"City Ops Lead (HYD)",interest:"Family member runs a fleet vendor",action:"Recused from vendor approval + payouts"}];
+var govEsop={poolPct:10,fdShares:1000000,granted:42000};
+var govGrants=[
+ {who:"Engineering Lead (first hire)",shares:18000,vest:"4y · 1y cliff",status:"approved"},
+ {who:"City Head HYD (to hire)",shares:12000,vest:"4y · 1y cliff",status:"pending"},
+ {who:"Trust & Safety Head (to hire)",shares:12000,vest:"4y · 1y cliff",status:"pending"}
+];
+var govSuccession=[
+ {role:"Founder / CEO",incumbent:"Rohith",successor:"Board-led interim (investor + city heads)",ready:"emergency-only",risk:"high"},
+ {role:"Engineering Lead",incumbent:"To hire",successor:"Senior backend engineer",ready:"1-year",risk:"medium"},
+ {role:"Trust & Safety Head",incumbent:"To hire",successor:"Support Lead (acting)",ready:"ready-now",risk:"medium"},
+ {role:"Finance Head",incumbent:"To hire",successor:"External CA firm (interim)",ready:"ready-now",risk:"medium"},
+ {role:"City Head VTZ / HYD",incumbent:"To hire",successor:"Airport Ops Lead",ready:"1-year",risk:"low"}
+];
+var govCrisis=[
+ {step:"Detect & acknowledge — SOS ack <1 min, incident commander named",done:true},
+ {step:"Protect people — call rider + driver, police/ambulance if needed",done:true},
+ {step:"Freeze evidence — trip GPS, OTP, recordings, chat (legal hold)",done:false},
+ {step:"Notify — Board within 1h (Sev-1), insurer, airport authority",done:false},
+ {step:"Communicate — one spokesperson, holding statement <1h, no blame",done:false},
+ {step:"Remediate — refunds/credits per DOA, driver action with appeal right",done:false},
+ {step:"Post-mortem in 72h — Safety Committee, actions tracked to closure",done:false}
+];
+var govDrills=[{when:"Dec 2026 (demo)",what:"SOS route-deviation tabletop — VTZ+HYD support + safety",result:"Ack 42s · evidence freeze missed → action IA-07 style"}];
+var govEsg={poolsPerDay:186,riders:3,evShare:18};
+var govInvestorPack=[
+ {item:"Monthly investor update (pools, match, CAC/LTV, burn, runway, asks)",cadence:"Monthly · 7th",status:"due"},
+ {item:"Quarterly board pack (financials, risk, compliance, hiring gates)",cadence:"Quarterly",status:"scheduled"},
+ {item:"Data room current (cap table, licences, LOIs, insurance, policies)",cadence:"Always-on",status:"scheduled"},
+ {item:"Cap table + ESOP register reconciled with CS",cadence:"Monthly",status:"due"},
+ {item:"Related-party + DOA exception log to Audit Committee",cadence:"Quarterly",status:"scheduled"}
+];
+var govPolicies=[
+ {name:"Code of Conduct & Anti-Bribery",owner:"CS / Ethics Committee",version:"v1.0",review:"Dec 2027",status:"current"},
+ {name:"POSH Policy (IC constituted)",owner:"People Lead",version:"v1.0",review:"Dec 2027",status:"current"},
+ {name:"Whistleblower / Vigil Mechanism",owner:"Audit Committee",version:"v1.0",review:"Dec 2027",status:"current"},
+ {name:"Conflict of Interest & Related Party",owner:"CS",version:"v1.0",review:"Jun 2027",status:"current"},
+ {name:"DPDP Privacy, Consent & Retention",owner:"Legal + Security",version:"v1.1",review:"Feb 2027",status:"due-review"},
+ {name:"Information Security & Access Control",owner:"Security Engineering",version:"v1.0",review:"Mar 2027",status:"current"},
+ {name:"Rider Safety & Women-Only Pool",owner:"Trust & Safety",version:"v1.2",review:"Jan 2027",status:"due-review"},
+ {name:"Driver Partner Agreement & Appeals",owner:"Legal + Driver Supply",version:"v1.0",review:"Mar 2027",status:"current"},
+ {name:"Pricing, Surge Fairness & Refunds",owner:"Finance + Product",version:"v1.0",review:"Feb 2027",status:"current"},
+ {name:"Delegation of Authority (DOA)",owner:"Board / Finance",version:"v1.0",review:"On seed close",status:"current"},
+ {name:"Procurement & Vendor Onboarding",owner:"Finance + City Ops",version:"v0.9",review:"Jan 2027",status:"draft"},
+ {name:"Incident, Crisis & BCP",owner:"Safety + DevOps",version:"v1.0",review:"Jun 2027",status:"current"},
+ {name:"ESOP & Compensation",owner:"People & Comp Committee",version:"v0.9",review:"On seed close",status:"draft"},
+ {name:"Social Media & Public Statements",owner:"PR & Brand",version:"v1.0",review:"Dec 2027",status:"current"}
+];
+var govPolicyFilter="All",govPolicyQuery="",govRespFilter="All",govRespQuery="";
+var govAccountable=["Backend Engineering Lead","Mobile Lead","Web Lead","QA Lead (Rohith)","DevOps / SRE Lead","Data Lead","ML & Pricing Lead","Security Lead","Product Lead (Founder)","Design Lead","PM / Research Lead","City Head VTZ","City Head HYD","Driver Supply Head","Airport Ops Lead (Founder)","Support Head","Trust & Safety Head","Quality Lead","Growth Head","Partnerships Lead (Founder)","Corporate Sales Lead","PR Lead","Finance Head (FP&A)","Payments Lead","Legal Head / CS","People Head","Founder / CEO"];
+function govEscalation(team){
+ if(team[1]==="Trust & Safety")return "Safety Lead → Founder in 15 min → Safety Committee";
+ if(team[0]==="Engineering")return "Eng Lead → Founder → Tech & Data Committee";
+ if(team[0]==="Finance")return "Finance Head → Founder → Audit Committee";
+ if(team[0]==="Legal, HR & Strategy")return "Legal/People → Founder → Board / Ethics Committee";
+ if(team[0]==="Operations")return "City Head → Founder (same day) → Risk Committee";
+ return "Team lead → Founder office → Board (monthly pack)";
+}
+function govHealth(){
+ var c=govControls.filter(function(x){return x.tested}).length/govControls.length;
+ var p=govPolicies.filter(function(x){return x.status==="current"}).length/govPolicies.length;
+ var comp=govCompliance.filter(function(x){return x.status!=="overdue"}).length/govCompliance.length;
+ var comm=govCommittees.filter(function(x){return x.reviewed}).length/govCommittees.length;
+ return Math.round((c+p+comp+comm)/4*100);
+}
+function govApprover(cat,amount,requester){
+ var tiers=govDoa[cat].tiers,i=0;
+ while(i<tiers.length&&amount>tiers[i][0])i++;
+ if(i>=tiers.length)i=tiers.length-1;
+ var approver=tiers[i][1];
+ /* No self-approval: escalate one tier if requester is the approver */
+ if(requester&&approver.indexOf(requester)>=0&&i<tiers.length-1)approver=tiers[i+1][1]+" (escalated — no self-approval)";
+ return approver;
+}
+RENDER.governance=function(){
+ var dueSoon=govCompliance.filter(function(c){return c.status==="due-soon"||c.status==="overdue"}).length;
+ var openEthics=govEthics.filter(function(c){return c.status!=="closed"}).length;
+ var poolShares=Math.round(govEsop.fdShares*govEsop.poolPct/100);
+ var esgKg=Math.round(govEsg.poolsPerDay*Math.max(0,govEsg.riders-1)*18*0.12);
+ function stat(v,l){return '<div class="kpi"><div class="k-value" style="font-size:23px">'+v+'</div><div class="k-delta flat">'+l+"</div></div>"}
+ function statusPillGov(s){
+   var m={"active":["Active","green"],"to-appoint":["To appoint","amber"],"post-seed":["Post-seed","violet"],"to-hire":["To hire","amber"],
+   "scheduled":["Scheduled","blue"],"due-soon":["Due soon","amber"],"overdue":["Overdue","red"],"done":["Filed / done","green"],
+   "open":["Open","amber"],"in-progress":["In progress","blue"],"closed":["Closed","green"],
+   "investigating":["Investigating","red"],"with-ic":["With IC","violet"],"declared":["Declared","blue"],
+   "approved":["Approved","green"],"pending":["Pending board","amber"],"due":["Due","amber"],
+   "current":["Current","green"],"due-review":["Review due","amber"],"draft":["Draft","grey"],
+   "ready-now":["Ready now","green"],"1-year":["Ready in 1 yr","amber"],"emergency-only":["Emergency only","red"]};
+   var x=m[s]||[s,"grey"];return pill(x[0],x[1]);
+ }
+ var raciRows=govRaci.filter(function(r){return govRaciFilter==="All"||r.area===govRaciFilter});
+ var compRows=govCompliance.filter(function(c){
+   return govCompFilter==="All"||(govCompFilter==="Action needed"&&(c.status==="due-soon"||c.status==="overdue"))||c.status===govCompFilter});
+ var polRows=govPolicies.filter(function(p){
+   return (govPolicyFilter==="All"||p.status===govPolicyFilter)&&
+     (p.name+" "+p.owner).toLowerCase().indexOf(govPolicyQuery.toLowerCase())>=0});
+ var respRows=TEAMS.map(function(t,i){return {t:t,i:i}}).filter(function(x){
+   return (govRespFilter==="All"||x.t[0]===govRespFilter)&&
+     (x.t[1]+" "+x.t[2]+" "+govAccountable[x.i]).toLowerCase().indexOf(govRespQuery.toLowerCase())>=0});
+
+ $("#panel-governance").innerHTML=
+  anchors([["gov-board","Board & committees"],["gov-raci","RACI"],["gov-doa","Approval limits (DOA)"],["gov-calendar","Compliance calendar"],
+   ["gov-controls","Internal controls & audit"],["gov-ethics","Ethics · POSH · whistleblower"],["gov-esop","ESOP & comp"],
+   ["gov-succession","Succession & crisis"],["gov-esg","ESG"],["gov-investor","Investor reporting"],
+   ["gov-policies","Policy register"],["gov-responsibility","27-team responsibility map"]])+
+  '<div class="demo-banner" role="note"><span aria-hidden="true">◆</span><span>Target corporate-governance structure for FlightPool (Private Limited, pre-seed): only the founder is named — independent directors, CS and CXO seats are marked “to appoint / to hire” with the gate that triggers them. Dates are a planning calendar; confirm every filing with your CA/CS. All actions change this demo page only.</span></div>'+
+  '<div class="stat-strip">'+
+    stat(govHealth()+" / 100","governance health (controls · policies · compliance · committees)")+
+    stat(dueSoon+"","compliance items due soon / overdue")+
+    stat(openEthics+"","ethics / POSH / conflict cases open")+
+    stat(govPolicies.filter(function(p){return p.status==="current"}).length+" / "+govPolicies.length,"policies current")+
+  "</div>"+
+
+  /* Board & committees */
+  '<div class="card" id="gov-board"><div class="card-head"><div><h3>Board of Directors</h3>'+
+  '<p class="hint">Founder-led today, independent oversight before seed money is spent. Reserved matters (city launch, ESOP pool, airport LOI, CXO pay) need board approval — see RACI + DOA.</p></div>'+
+  '<span class="spacer"></span><button class="btn primary" type="button" id="govScheduleBoard">Schedule board meeting</button></div>'+
+  '<div class="table-wrap" style="box-shadow:none"><table><thead><tr><th>Seat</th><th>Who</th><th>Type</th><th>Committees</th><th>Status</th></tr></thead><tbody>'+
+  govBoard.map(function(b){return "<tr>"+td("Seat",'<span class="main-line">'+esc(b.seat)+"</span><small>"+esc(b.note)+"</small>")+
+    td("Who",esc(b.who))+td("Type",esc(b.type))+td("Committees",esc(b.committees))+td("Status",statusPillGov(b.status))+"</tr>"}).join("")+
+  "</tbody></table></div>"+
+  govMeetings.map(function(m){return '<div class="rule-row"><div><b>'+esc(m.when)+"</b><span>"+esc(m.agenda)+"</span></div>"+
+    '<div class="ctl">'+statusPillGov(m.status)+"</div></div>"}).join("")+
+  '<p class="gov-note">Board rhythm: minimum 4 meetings a year, gap ≤120 days, 7-day notice with pack, minutes signed and filed by the CS. Founder recuses on own compensation and ESOP.</p></div>'+
+
+  '<h3 style="margin:4px 0 12px;font-size:18px">Board committees</h3><div class="grid-3" style="margin-bottom:18px">'+
+  govCommittees.map(function(c,i){
+    return '<div class="card committee-card"><h3>'+esc(c.name)+"</h3>"+
+    '<p class="meta"><b>Chair:</b> '+esc(c.chair)+"<br><b>Members:</b> "+esc(c.members)+
+    "<br><b>Cadence:</b> "+esc(c.cadence)+" · <b>Next:</b> "+esc(c.next)+
+    "<br><b>Open actions:</b> "+c.actions+"</p>"+
+    '<p class="hint">'+esc(c.mandate)+"</p>"+
+    (c.reviewed?pill("Charter reviewed","green")+' <button class="btn small" type="button" data-committee-reopen="'+i+'">Reopen review</button>'
+      :pill("Charter review pending","amber")+' <button class="btn small good" type="button" data-committee-review="'+i+'">Mark charter reviewed</button>')+
+    ' <button class="btn small" type="button" data-committee-charter="'+i+'">View charter</button></div>'}).join("")+
+  "</div>"+
+
+  /* RACI */
+  '<div class="card" id="gov-raci"><h3>RACI matrix — who decides what</h3>'+
+  '<p class="hint"><span class="raci raci-r">R</span> Responsible (does it) · <span class="raci raci-a">A</span> Accountable (exactly one — change it and the matrix updates) · <span class="raci raci-c">C</span> Consulted · <span class="raci raci-i">I</span> Informed.</p>'+
+  '<div class="toolbar"><div class="chips">'+["All","Safety","Money","Legal","People","Growth"].map(function(f){
+    return '<button type="button" class="chip'+(govRaciFilter===f?" active":"")+'" data-raci-filter="'+f+'">'+f+"</button>"}).join("")+"</div></div>"+
+  '<div class="table-wrap" style="box-shadow:none"><table><thead><tr><th>Decision</th><th>R — Responsible</th><th>A — Accountable (one)</th><th>C — Consulted</th><th>I — Informed</th></tr></thead><tbody>'+
+  raciRows.map(function(r){var i=govRaci.indexOf(r);
+    return "<tr>"+td("Decision",'<span class="main-line">'+esc(r.d)+"</span><small>"+esc(r.area)+"</small>")+
+    td("R",esc(r.r))+
+    td("A",'<select class="mini-select" data-raci-a="'+i+'" aria-label="Accountable for '+esc(r.d)+'">'+
+      govRoles.map(function(role){return '<option'+(role===r.a?" selected":"")+">"+esc(role)+"</option>"}).join("")+"</select>")+
+    td("C",esc(r.c))+td("I",esc(r.i))+"</tr>"}).join("")+
+  "</tbody></table></div>"+
+  '<p class="gov-note">Rule: if two people think they are “A”, nobody is. Every Sev-1, rupee and licence decision above has one named accountable role.</p></div>'+
+
+  /* DOA */
+  '<div class="card" id="gov-doa"><h3>Delegation of Authority — approval limits</h3>'+
+  '<p class="hint">Try it: pick a category, amount and requester. The checker names the approver, escalates on self-approval, and logs the request to the queue below.</p>'+
+  '<div class="gov-form">'+
+    '<div><label for="doaCat">Category</label><select id="doaCat">'+Object.keys(govDoa).map(function(k){
+      return '<option value="'+k+'"'+(k==="vendor"?" selected":"")+'>'+esc(govDoa[k].label)+"</option>"}).join("")+"</select></div>"+
+    '<div><label for="doaAmount">Amount (₹)</label><input type="number" id="doaAmount" value="18000" min="1" step="100"></div>'+
+    '<div><label for="doaRequester">Requester role</label><select id="doaRequester">'+
+      ["Support Agent","Support Lead","Ops Lead","Growth Lead","Engineering Lead","City Ops Head","Finance Head","Founder / CEO"].map(function(r){
+        return "<option"+(r==="Ops Lead"?" selected":"")+">"+esc(r)+"</option>"}).join("")+"</select></div>"+
+    '<div><label for="doaWhat">Purpose</label><input type="text" id="doaWhat" value="Evening-bank driver guarantee top-up"></div>'+
+  "</div>"+
+  '<div class="approval-result" id="doaResult" aria-live="polite"></div>'+
+  '<div style="margin-top:14px"><button class="btn primary" type="button" id="doaSubmit">Request approval</button></div>'+
+  '<div class="grid-2-eq" style="margin-top:18px"><div>'+
+  '<h3 style="font-size:16px">Limit table</h3>'+
+  Object.keys(govDoa).map(function(k){
+    return '<div class="rule-row"><div><b>'+esc(govDoa[k].label)+"</b><span>"+
+      govDoa[k].tiers.map(function(t){return (t[0]===Infinity?"Above → ":"≤ "+inr(t[0])+" → ")+esc(t[1])}).join(" · ")+
+      '</span></div></div>'}).join("")+
+  '</div><div><h3 style="font-size:16px">Approval queue</h3>'+
+  (govApprovals.length?govApprovals.map(function(a,i){
+    return '<div class="rule-row"><div><b>'+a.id+" · "+esc(a.what)+"</b><span>"+esc(govDoa[a.cat].label)+" · "+inr(a.amount)+
+      " · Requester: "+esc(a.requester)+"<br>Approver: <b>"+esc(a.approver)+"</b></span></div>"+
+      '<div class="ctl">'+(a.status==="pending"
+        ?'<button class="btn small good" type="button" data-apr-ok="'+i+'">Approve</button> <button class="btn small danger" type="button" data-apr-no="'+i+'">Reject</button>'
+        :pill(a.status,a.status==="approved"?"green":"red"))+"</div></div>"}).join("")
+    :'<div class="empty"><b>No approval requests</b>Use the checker above.</div>')+
+  "</div></div></div>"+
+
+  /* Compliance calendar */
+  '<div class="card" id="gov-calendar"><h3>India compliance calendar</h3>'+
+  '<p class="hint">GST, TDS, PF/ESI, ROC, POSH, DPDP, licences and insurance — one owner and one next date each. Planning aid only; your CA/CS confirms actual due dates (holidays shift them).</p>'+
+  '<div class="toolbar"><div class="chips">'+[["All","All"],["Action needed","Action needed"],["scheduled","Scheduled"],["done","Filed / done"]].map(function(f){
+    return '<button type="button" class="chip'+(govCompFilter===f[0]?" active":"")+'" data-comp-filter="'+f[0]+'">'+f[1]+"</button>"}).join("")+"</div></div>"+
+  '<div class="table-wrap" style="box-shadow:none"><table><thead><tr><th>Filing / obligation</th><th>Frequency</th><th>Next due</th><th>Owner</th><th>Status</th></tr></thead><tbody>'+
+  compRows.map(function(c){var i=govCompliance.indexOf(c);
+    return "<tr>"+td("Obligation",'<span class="main-line">'+esc(c.item)+"</span>")+td("Frequency",esc(c.freq))+
+    td("Next due",esc(c.next))+td("Owner",esc(c.owner))+
+    td("Status",statusPillGov(c.status)+(c.status!=="done"
+      ?' <button class="btn small good" type="button" data-comp-done="'+i+'">Mark filed</button>'
+      :' <button class="btn small" type="button" data-comp-reopen="'+i+'">Reopen</button>'))+"</tr>"}).join("")+
+  "</tbody></table></div></div>"+
+
+  /* Controls + audit */
+  '<div class="grid-2-eq"><div class="card" id="gov-controls"><h3>Internal controls</h3>'+
+  '<p class="hint">'+govControls.filter(function(c){return c.tested}).length+" / "+govControls.length+
+  ' controls tested. Mark a control tested only with evidence — that is what an auditor (or Shark) will ask for.</p>'+
+  govControls.map(function(c,i){
+    return '<div class="rule-row"><div><b>'+esc(c.name)+"</b><span>Owner: "+esc(c.owner)+" · "+esc(c.freq)+"<br>Evidence: "+esc(c.evidence)+"</span></div>"+
+    '<div class="ctl">'+(c.tested?pill("Tested","green")+' <button class="btn small" type="button" data-control-reopen="'+i+'">Reopen</button>'
+      :pill("Not tested","amber")+' <button class="btn small good" type="button" data-control-test="'+i+'">Mark tested</button>')+"</div></div>"}).join("")+
+  '</div><div class="card"><h3>Internal audit findings</h3>'+
+  '<p class="hint">Quarterly internal audit (external firm until scale justifies in-house), reporting to the Audit Committee — never to the person audited.</p>'+
+  govFindings.map(function(f,i){
+    return '<div class="rule-row"><div><b>'+f.id+" · "+esc(f.finding)+"</b><span>Owner: "+esc(f.owner)+" · Due: "+esc(f.due)+"</span></div>"+
+    '<div class="ctl">'+pill(f.sev,f.sev==="high"?"red":f.sev==="medium"?"amber":"grey")+" "+statusPillGov(f.status)+
+    (f.status!=="closed"?' <button class="btn small" type="button" data-finding-advance="'+i+'">Advance</button>':"")+"</div></div>"}).join("")+
+  '<p class="gov-note">Statutory audit annually; tax audit if turnover thresholds apply. Auditor independence: no non-audit services without Audit Committee approval.</p></div></div>'+
+
+  /* Ethics */
+  '<div class="grid-2-eq"><div class="card" id="gov-ethics"><h3>Whistleblower · POSH · Code of Conduct</h3>'+
+  '<p class="hint">Anonymous whistleblower channel to the Audit Committee, POSH Internal Committee with an external member, and annual code-of-conduct attestation. Case detail stays out of this console by design.</p>'+
+  govEthics.map(function(c,i){
+    return '<div class="rule-row"><div><b>'+c.id+" · "+esc(c.kind)+"</b><span>"+esc(c.detail)+"<br>Owner: "+esc(c.owner)+"</span></div>"+
+    '<div class="ctl">'+statusPillGov(c.status)+
+    (c.status!=="closed"?' <button class="btn small" type="button" data-ethics-advance="'+i+'">Advance</button>':"")+"</div></div>"}).join("")+
+  '<div class="score-row"><span><b>Code-of-conduct attestation</b><br><small style="color:var(--muted);font-weight:700">'+
+    govAttestation.done+" / "+govAttestation.total+' staff &amp; leads attested</small></span>'+
+    '<span class="progress green"><i style="width:'+Math.round(govAttestation.done/govAttestation.total*100)+'%"></i></span>'+
+    '<span class="num"><b>'+Math.round(govAttestation.done/govAttestation.total*100)+'%</b></span></div>'+
+  '<button class="btn" type="button" id="govAttestRemind">Send attestation reminder</button> '+
+  '<button class="btn" type="button" id="govReportConcern">Report a concern (demo)</button>'+
+  '</div><div class="card"><h3>Conflict-of-interest register</h3>'+
+  '<p class="hint">Declare it, recuse from it, minute it. Annual declaration for board + leadership; ad-hoc declaration whenever a vendor, hire or partner touches family or investments.</p>'+
+  govConflicts.map(function(c){
+    return '<div class="rule-row"><div><b>'+esc(c.who)+"</b><span>"+esc(c.interest)+"<br>"+esc(c.action)+"</span></div>"+
+    '<div class="ctl">'+pill("Declared","blue")+"</div></div>"}).join("")+
+  '<form id="govConflictForm" class="reply-row" style="margin-top:14px;flex-wrap:wrap">'+
+    '<input type="text" id="govConflictWho" required placeholder="Name / role" aria-label="Name or role" style="flex:1;min-width:150px">'+
+    '<input type="text" id="govConflictWhat" required placeholder="Interest to declare" aria-label="Interest to declare" style="flex:2;min-width:180px">'+
+    '<button class="btn primary" type="submit">Declare conflict</button></form>'+
+  '<p class="gov-note">Anti-bribery: no facilitation payments for licences or airport access — every government interaction logged with two staff present.</p></div></div>'+
+
+  /* ESOP + comp */
+  '<div class="grid-2-eq"><div class="card" id="gov-esop"><h3>ESOP governance</h3>'+
+  '<p class="hint">Pool approved by shareholders, grants by the People &amp; Comp Committee / Board, register maintained by the CS. Drag the pool size to model dilution.</p>'+
+  sliderRow("poolPct","ESOP pool (% fully diluted)","Typical pre-seed: 8–12% before the round",govEsop.poolPct,5,15,0.5," %")+
+  '<dl class="kv"><dt>Fully diluted shares</dt><dd>'+govEsop.fdShares.toLocaleString("en-IN")+"</dd>"+
+  '<dt>Pool shares</dt><dd>'+poolShares.toLocaleString("en-IN")+"</dd>"+
+  '<dt>Granted (approved)</dt><dd>'+govEsop.granted.toLocaleString("en-IN")+"</dd>"+
+  '<dt>Available</dt><dd>'+Math.max(0,poolShares-govEsop.granted).toLocaleString("en-IN")+"</dd></dl>"+
+  govGrants.map(function(g,i){
+    return '<div class="rule-row"><div><b>'+esc(g.who)+"</b><span>"+g.shares.toLocaleString("en-IN")+" options · "+esc(g.vest)+"</span></div>"+
+    '<div class="ctl">'+statusPillGov(g.status)+
+    (g.status==="pending"?' <button class="btn small good" type="button" data-grant-approve="'+i+'">Board approve</button>':"")+"</div></div>"}).join("")+
+  '</div><div class="card"><h3>Compensation governance</h3>'+
+  '<p class="hint">Salary bands by level, founder pay set by the committee (founder recused), driver-partner earnings floor reviewed monthly against the guarantee.</p>'+
+  '<div class="table-wrap" style="box-shadow:none"><table><thead><tr><th>Band</th><th>Roles</th><th>Approval</th></tr></thead><tbody>'+
+  [["L1–L2","Support, city ops execs","Team lead within band"],
+   ["L3–L4","Engineers, designers, ops leads","Founder + Finance"],
+   ["L5 / City Head","City heads, safety/finance heads","People & Comp Committee"],
+   ["CXO / Founder","CEO and CXO pay, ESOP top-ups","Board (founder recused)"]]
+   .map(function(r){return "<tr>"+td("Band",'<span class="main-line">'+r[0]+"</span>")+td("Roles",r[1])+td("Approval",r[2])+"</tr>"}).join("")+
+  "</tbody></table></div>"+
+  '<p class="gov-note">No offer above band without committee approval. Variable pay only on audited KPIs (match rate, contribution, safety) — never on GMV alone.</p></div></div>'+
+
+  /* Succession + crisis */
+  '<div class="grid-2-eq"><div class="card" id="gov-succession"><h3>Succession planning</h3>'+
+  '<p class="hint">Every critical role has a named interim. Tap readiness to cycle it as successors are developed.</p>'+
+  govSuccession.map(function(s,i){
+    return '<div class="rule-row"><div><b>'+esc(s.role)+"</b><span>Incumbent: "+esc(s.incumbent)+"<br>Successor: "+esc(s.successor)+"</span></div>"+
+    '<div class="ctl">'+pill("risk: "+s.risk,s.risk==="high"?"red":s.risk==="medium"?"amber":"grey")+
+    ' <button class="btn small" type="button" data-succession-cycle="'+i+'" aria-label="Cycle readiness for '+esc(s.role)+'">'+
+    (s.ready==="ready-now"?"Ready now":s.ready==="1-year"?"Ready in 1 yr":"Emergency only")+"</button></div></div>"}).join("")+
+  '<p class="gov-note">Key-person risk is the founder today: mitigate with documented airport relationships, shared credentials vault, and board-held emergency authority.</p>'+
+  '</div><div class="card"><h3>Crisis management</h3>'+
+  '<p class="hint">Sev-1 = safety, licence, data breach or viral reputation. Incident commander is named per shift; board informed within 1 hour.</p>'+
+  '<ul class="check">'+govCrisis.map(function(s,i){
+    return '<li class="'+(s.done?"done":"doing")+'"><span class="box">'+(s.done?"✓":"◐")+"</span><span>"+esc(s.step)+"</span>"+
+    '<span class="act"><button class="btn small '+(s.done?"":"good")+'" type="button" data-crisis-toggle="'+i+'">'+
+    (s.done?"Reopen":"Mark done")+"</button></span></li>"}).join("")+"</ul>"+
+  '<button class="btn primary" type="button" id="govRunDrill">Run crisis drill (demo)</button>'+
+  govDrills.map(function(d){return '<div class="rule-row"><div><b>'+esc(d.when)+"</b><span>"+esc(d.what)+"<br>"+esc(d.result)+"</span></div></div>"}).join("")+
+  "</div></div>"+
+
+  /* ESG + investor reporting */
+  '<div class="grid-2-eq"><div class="card" id="gov-esg"><h3>ESG — measured, not claimed</h3>'+
+  '<p class="hint">Pooling only helps if seats are filled. Estimate uses 18 km avg airport trip and 0.12 kg CO₂ per car-km for the solo trips avoided — publish the method with the number.</p>'+
+  sliderRow("poolsPerDayEsg","Pools per day","VTZ + HYD combined",govEsg.poolsPerDay,20,800,2,"")+
+  sliderRow("ridersEsg","Riders per pool","Solo trips avoided = riders − 1",govEsg.riders,1,4,0.5,"")+
+  sliderRow("evShare","EV / CNG share of fleet (%)","Partner fleet transition target",govEsg.evShare,0,100,1," %")+
+  '<dl class="kv"><dt>Estimated CO₂ avoided</dt><dd>'+esgKg.toLocaleString("en-IN")+" kg/day · "+Math.round(esgKg*365/1000)+" t/year</dd>"+
+  '<dt>Women drivers (target)</dt><dd>25% of roster · women-only pool supply</dd>'+
+  '<dt>Accessibility</dt><dd>Wheelchair-assist flag, elderly WhatsApp booking, Telugu support</dd>'+
+  '<dt>Driver welfare</dt><dd>Earnings floor, per-trip accident cover, rest/fatigue limits</dd></dl>'+
+  '</div><div class="card" id="gov-investor"><h3>Investor reporting</h3>'+
+  '<p class="hint">Same numbers every month, good or bad: pools/day vs 578 break-even, match rate, contribution/pool, CAC/LTV, burn, runway, safety and compliance exceptions.</p>'+
+  govInvestorPack.map(function(p,i){
+    return '<div class="rule-row"><div><b>'+esc(p.item)+"</b><span>"+esc(p.cadence)+"</span></div>"+
+    '<div class="ctl">'+statusPillGov(p.status)+
+    (p.status!=="done"?' <button class="btn small good" type="button" data-investor-done="'+i+'">Mark sent / done</button>'
+      :' <button class="btn small" type="button" data-investor-reopen="'+i+'">Reopen</button>')+"</div></div>"}).join("")+
+  '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">'+
+  '<button class="btn primary" type="button" id="govGenUpdate">Generate investor update</button>'+
+  '<button class="btn" type="button" id="govDownloadUpdate">Download update (.txt)</button></div>'+
+  "</div></div>"+
+
+  /* Policy register */
+  '<div class="card" id="gov-policies"><h3>Policy register — owner &amp; review date for every policy</h3>'+
+  '<p class="hint">A policy without an owner and review date is a poster. Drafts (procurement, ESOP) must be board-approved before seed.</p>'+
+  '<div class="toolbar"><div class="chips">'+[["All","All"],["current","Current"],["due-review","Review due"],["draft","Draft"]].map(function(f){
+    return '<button type="button" class="chip'+(govPolicyFilter===f[0]?" active":"")+'" data-policy-filter="'+f[0]+'">'+f[1]+"</button>"}).join("")+"</div>"+
+  '<span class="spacer"></span><input type="search" id="govPolicySearch" placeholder="Search policies…" value="'+esc(govPolicyQuery)+'" aria-label="Search policies"></div>'+
+  (polRows.length
+    ?'<div class="table-wrap" style="box-shadow:none"><table><thead><tr><th>Policy</th><th>Owner</th><th>Version</th><th>Review</th><th>Status</th></tr></thead><tbody>'+
+     polRows.map(function(p){var i=govPolicies.indexOf(p);
+       return "<tr>"+td("Policy",'<span class="main-line">'+esc(p.name)+"</span>")+td("Owner",esc(p.owner))+
+       td("Version",esc(p.version))+td("Review",esc(p.review))+
+       td("Status",statusPillGov(p.status)+(p.status!=="current"
+         ?' <button class="btn small good" type="button" data-policy-review="'+i+'">'+(p.status==="draft"?"Approve":"Mark reviewed")+"</button>":""))+"</tr>"}).join("")+
+     "</tbody></table></div>"
+    :'<div class="empty"><b>No policies match</b>Clear the search or pick another status.</div>')+
+  "</div>"+
+
+  /* Responsibility map */
+  '<div class="card" id="gov-responsibility"><h3>Responsibility map — all 27 teams</h3>'+
+  '<p class="hint">One accountable owner, one KPI and one escalation path per team. This is the Organisation tab with names and consequences attached.</p>'+
+  '<div class="toolbar"><div class="chips">'+["All","Engineering","Product","Operations","Business","Finance","Legal, HR & Strategy"].map(function(f){
+    return '<button type="button" class="chip'+(govRespFilter===f?" active":"")+'" data-resp-filter="'+esc(f)+'">'+esc(f)+
+    " ("+(f==="All"?TEAMS.length:TEAMS.filter(function(t){return t[0]===f}).length)+")</button>"}).join("")+"</div>"+
+  '<span class="spacer"></span><input type="search" id="govRespSearch" placeholder="Search teams / owners…" value="'+esc(govRespQuery)+'" aria-label="Search responsibility map"></div>'+
+  (respRows.length
+    ?'<div class="table-wrap" style="box-shadow:none"><table><thead><tr><th>Team</th><th>Accountable</th><th>KPI</th><th>Escalation</th><th></th></tr></thead><tbody>'+
+     respRows.map(function(x){
+       return "<tr>"+td("Team",'<span class="main-line">'+esc(x.t[1])+"</span><small>"+esc(x.t[0])+" · "+esc(x.t[2])+"</small>")+
+       td("Accountable",esc(govAccountable[x.i]))+td("KPI",esc(x.t[3]))+td("Escalation",esc(govEscalation(x.t)))+
+       td("",'<button class="btn small" type="button" data-resp-detail="'+x.i+'">Details</button>')+"</tr>"}).join("")+
+     "</tbody></table></div>"
+    :'<div class="empty"><b>No teams match</b>Clear the search or pick another function.</div>')+
+  '<p class="gov-note">Review cadence: team KPI weekly in the round table, accountable owners monthly with the founder office, full map quarterly at the board.</p></div>';
+
+ /* ---- Bindings: every control works ---- */
+ function rerender(){renderNav();RENDER.governance()}
+ function keepFocus(id){var n=$(id);if(n){n.focus();try{n.setSelectionRange(n.value.length,n.value.length)}catch(e){}}}
+
+ $("#govScheduleBoard").addEventListener("click",function(){
+   govMeetings.push({when:"Next board meeting · date to confirm with CS",agenda:"KPI pack, compliance exceptions, DOA log, safety review",status:"scheduled"});
+   toast("Board meeting added — CS to circulate notice + pack (demo)");rerender();
+   var el=$("#gov-board");if(el)el.scrollIntoView({behavior:"smooth"})});
+ $all("[data-committee-review]").forEach(function(b){b.addEventListener("click",function(){
+   var c=govCommittees[parseInt(b.getAttribute("data-committee-review"),10)];
+   c.reviewed=true;c.actions=Math.max(0,c.actions-1);
+   toast(c.name+" charter reviewed (demo)");rerender()})});
+ $all("[data-committee-reopen]").forEach(function(b){b.addEventListener("click",function(){
+   var c=govCommittees[parseInt(b.getAttribute("data-committee-reopen"),10)];
+   c.reviewed=false;toast(c.name+" charter review reopened (demo)");rerender()})});
+ $all("[data-committee-charter]").forEach(function(b){b.addEventListener("click",function(){
+   var c=govCommittees[parseInt(b.getAttribute("data-committee-charter"),10)];
+   openDrawer('<p class="eyebrow">Committee charter</p><h3>'+esc(c.name)+"</h3>"+
+     '<dl class="kv"><dt>Chair</dt><dd>'+esc(c.chair)+"</dd><dt>Members</dt><dd>"+esc(c.members)+
+     "</dd><dt>Cadence</dt><dd>"+esc(c.cadence)+"</dd><dt>Next</dt><dd>"+esc(c.next)+
+     "</dd><dt>Open actions</dt><dd>"+c.actions+"</dd></dl>"+
+     '<p style="font-weight:700;color:var(--muted);line-height:1.6"><b style="color:var(--ink)">Mandate.</b> '+esc(c.mandate)+
+     '</p><p style="font-weight:700;color:var(--muted);line-height:1.6">Minutes to the board within 7 days; actions tracked in this console until closed.</p>'+
+     '<button class="btn primary" type="button" id="govCharterOk">Done</button>');
+   $("#govCharterOk").addEventListener("click",closeDrawer)})});
+
+ $all("[data-raci-filter]").forEach(function(b){b.addEventListener("click",function(){
+   govRaciFilter=b.getAttribute("data-raci-filter");rerender()})});
+ $all("[data-raci-a]").forEach(function(sel){sel.addEventListener("change",function(){
+   var r=govRaci[parseInt(sel.getAttribute("data-raci-a"),10)];
+   r.a=sel.value;toast("Accountable for “"+r.d+"” → "+r.a+" (demo)");rerender()})});
+
+ function doaPreview(){
+   var cat=$("#doaCat").value,amount=parseFloat($("#doaAmount").value)||0,req=$("#doaRequester").value;
+   var approver=govApprover(cat,amount,req);
+   $("#doaResult").innerHTML="<b>"+esc(govDoa[cat].label)+" · "+inr(amount)+"</b><br>Requester: "+esc(req)+
+     " → Approver: <b>"+esc(approver)+"</b>"+
+     (approver==="Board"?"<br>Board approval required — add to next board pack with business case.":"")+
+     "<br><small>Maker-checker: requester can never approve or release payment for their own request.</small>";
+   return {cat:cat,amount:amount,req:req,approver:approver};
+ }
+ ["doaCat","doaAmount","doaRequester"].forEach(function(id){
+   $("#"+id).addEventListener("input",doaPreview);$("#"+id).addEventListener("change",doaPreview)});
+ doaPreview();
+ $("#doaSubmit").addEventListener("click",function(){
+   var p=doaPreview(),what=$("#doaWhat").value.trim()||govDoa[p.cat].label;
+   if(p.amount<=0){toast("Enter an amount above ₹0");return}
+   govApprovals.unshift({id:"APR-"+(105+govApprovals.length),what:what,cat:p.cat,amount:p.amount,
+     requester:p.req,approver:p.approver,status:"pending"});
+   toast("Approval requested — routed to "+p.approver+" (demo)");rerender()});
+ $all("[data-apr-ok]").forEach(function(b){b.addEventListener("click",function(){
+   var a=govApprovals[parseInt(b.getAttribute("data-apr-ok"),10)];a.status="approved";
+   toast(a.id+" approved by "+a.approver+" (demo)");rerender()})});
+ $all("[data-apr-no]").forEach(function(b){b.addEventListener("click",function(){
+   var a=govApprovals[parseInt(b.getAttribute("data-apr-no"),10)];a.status="rejected";
+   toast(a.id+" rejected — requester notified (demo)");rerender()})});
+
+ $all("[data-comp-filter]").forEach(function(b){b.addEventListener("click",function(){
+   govCompFilter=b.getAttribute("data-comp-filter");rerender()})});
+ $all("[data-comp-done]").forEach(function(b){b.addEventListener("click",function(){
+   var c=govCompliance[parseInt(b.getAttribute("data-comp-done"),10)];c.status="done";
+   toast("Filed: "+c.item+" (demo)");rerender()})});
+ $all("[data-comp-reopen]").forEach(function(b){b.addEventListener("click",function(){
+   var c=govCompliance[parseInt(b.getAttribute("data-comp-reopen"),10)];c.status="due-soon";
+   toast("Reopened: "+c.item+" (demo)");rerender()})});
+
+ $all("[data-control-test]").forEach(function(b){b.addEventListener("click",function(){
+   var c=govControls[parseInt(b.getAttribute("data-control-test"),10)];c.tested=true;
+   toast("Control tested: "+c.name+" (demo)");rerender()})});
+ $all("[data-control-reopen]").forEach(function(b){b.addEventListener("click",function(){
+   var c=govControls[parseInt(b.getAttribute("data-control-reopen"),10)];c.tested=false;
+   toast("Control reopened: "+c.name+" (demo)");rerender()})});
+ $all("[data-finding-advance]").forEach(function(b){b.addEventListener("click",function(){
+   var f=govFindings[parseInt(b.getAttribute("data-finding-advance"),10)];
+   f.status=f.status==="open"?"in-progress":"closed";
+   toast(f.id+" → "+f.status+" (demo)");rerender()})});
+
+ $all("[data-ethics-advance]").forEach(function(b){b.addEventListener("click",function(){
+   var c=govEthics[parseInt(b.getAttribute("data-ethics-advance"),10)];
+   c.status=c.status==="closed"?"closed":(c.kind.indexOf("POSH")===0?"closed":"closed");
+   toast(c.id+" closed with report to committee (demo)");rerender()})});
+ $("#govAttestRemind").addEventListener("click",function(){
+   if(govAttestation.done<govAttestation.total)govAttestation.done=Math.min(govAttestation.total,govAttestation.done+7);
+   toast("Attestation reminder sent — "+govAttestation.done+"/"+govAttestation.total+" attested (demo)");rerender()});
+ $("#govReportConcern").addEventListener("click",function(){
+   govEthics.unshift({id:"WB-"+String(govEthics.length+1).padStart(2,"0"),kind:"Whistleblower (anonymous)",
+     detail:"New concern received via anonymous channel. Identity shielded; Audit Committee owns it.",
+     owner:"Audit Committee",status:"investigating"});
+   toast("Concern logged anonymously to Audit Committee (demo)");rerender()});
+ $("#govConflictForm").addEventListener("submit",function(e){
+   e.preventDefault();
+   var who=$("#govConflictWho").value.trim(),what=$("#govConflictWhat").value.trim();
+   if(!who||!what)return;
+   govConflicts.unshift({who:who,interest:what,action:"Recused from related decisions; minuted by CS"});
+   toast("Conflict declared and recusal recorded (demo)");rerender()});
+
+ var poolSlider=$('[data-slider="poolPct"]');
+ if(poolSlider){poolSlider.addEventListener("input",function(){
+     govEsop.poolPct=parseFloat(poolSlider.value);
+     var out=$("#sv-poolPct");if(out)out.textContent=poolSlider.value+" %"});
+   poolSlider.addEventListener("change",function(){toast("ESOP pool modelled at "+govEsop.poolPct+"% — board approval required to adopt (demo)");rerender()})}
+ $all("[data-grant-approve]").forEach(function(b){b.addEventListener("click",function(){
+   var g=govGrants[parseInt(b.getAttribute("data-grant-approve"),10)];
+   g.status="approved";govEsop.granted+=g.shares;
+   toast("Board approved ESOP grant: "+g.who+" (demo)");rerender()})});
+
+ $all("[data-succession-cycle]").forEach(function(b){b.addEventListener("click",function(){
+   var s=govSuccession[parseInt(b.getAttribute("data-succession-cycle"),10)];
+   s.ready=s.ready==="emergency-only"?"1-year":s.ready==="1-year"?"ready-now":"emergency-only";
+   toast(s.role+" succession → "+s.ready+" (demo)");rerender()})});
+ $all("[data-crisis-toggle]").forEach(function(b){b.addEventListener("click",function(){
+   var s=govCrisis[parseInt(b.getAttribute("data-crisis-toggle"),10)];s.done=!s.done;
+   toast((s.done?"Done: ":"Reopened: ")+s.step+" (demo)");rerender()})});
+ $("#govRunDrill").addEventListener("click",function(){
+   govDrills.unshift({when:"Just now (demo)",what:"Sev-1 tabletop — safety incident + public statement",
+     result:"Board notified in 38 min · holding statement drafted · 2 actions logged"});
+   toast("Crisis drill logged — actions to Safety Committee (demo)");rerender()});
+
+ [["poolsPerDayEsg","poolsPerDay",""],["ridersEsg","riders",""],["evShare","evShare"," %"]].forEach(function(cfg){
+   var el=$('[data-slider="'+cfg[0]+'"]');if(!el)return;
+   el.addEventListener("input",function(){govEsg[cfg[1]]=parseFloat(el.value);
+     var out=$("#sv-"+cfg[0]);if(out)out.textContent=el.value+cfg[2]});
+   el.addEventListener("change",function(){toast("ESG estimate updated with published method (demo)");rerender()})});
+
+ $all("[data-investor-done]").forEach(function(b){b.addEventListener("click",function(){
+   var p=govInvestorPack[parseInt(b.getAttribute("data-investor-done"),10)];p.status="done";
+   toast("Done: "+p.item+" (demo)");rerender()})});
+ $all("[data-investor-reopen]").forEach(function(b){b.addEventListener("click",function(){
+   var p=govInvestorPack[parseInt(b.getAttribute("data-investor-reopen"),10)];p.status="due";
+   toast("Reopened: "+p.item+" (demo)");rerender()})});
+ function investorUpdateText(){
+   return "FlightPool — Investor Update (demo numbers)\n"+
+     "Launch cities: Visakhapatnam VTZ + Hyderabad HYD. All metro cities coming soon.\n"+
+     "Pools/day: "+investorModel.poolsPerDay+" (break-even 578/day at equal VTZ/HYD mix)\n"+
+     "Contribution/pool: "+inr(investorModel.commissionPerPool)+" · Fixed cost/month: "+inr(investorModel.fixedMonthly)+"\n"+
+     "Governance health: "+govHealth()+"/100 · Compliance due soon/overdue: "+dueSoon+
+     " · Policies current: "+govPolicies.filter(function(p){return p.status==="current"}).length+"/"+govPolicies.length+"\n"+
+     "Asks: airport LOI VTZ+HYD, independent directors (finance + safety), seed close.\n"+
+     "Risks: airport permission, safety incident, trademark — mitigations in Risk Register.";
+ }
+ $("#govGenUpdate").addEventListener("click",function(){
+   openDrawer('<p class="eyebrow">Investor reporting</p><h3>Monthly investor update</h3>'+
+     '<pre style="white-space:pre-wrap;font:inherit;font-weight:700;color:var(--muted);line-height:1.6">'+
+     esc(investorUpdateText())+"</pre>"+
+     '<button class="btn primary" type="button" id="govUpdateOk">Done</button>');
+   $("#govUpdateOk").addEventListener("click",closeDrawer)});
+ $("#govDownloadUpdate").addEventListener("click",function(){
+   var blob=new Blob([investorUpdateText()],{type:"text/plain"});
+   var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+   a.download="flightpool-investor-update.txt";document.body.appendChild(a);a.click();
+   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);
+   toast("Investor update downloaded (demo)")});
+
+ $all("[data-policy-filter]").forEach(function(b){b.addEventListener("click",function(){
+   govPolicyFilter=b.getAttribute("data-policy-filter");rerender()})});
+ var polSearch=$("#govPolicySearch");
+ polSearch.addEventListener("input",function(){govPolicyQuery=polSearch.value;rerender();keepFocus("#govPolicySearch")});
+ $all("[data-policy-review]").forEach(function(b){b.addEventListener("click",function(){
+   var p=govPolicies[parseInt(b.getAttribute("data-policy-review"),10)];
+   p.status="current";p.review="Dec 2027";
+   if(p.version.indexOf("0.")>=0)p.version="v1.0";
+   toast(p.name+" → current, next review Dec 2027 (demo)");rerender()})});
+
+ $all("[data-resp-filter]").forEach(function(b){b.addEventListener("click",function(){
+   govRespFilter=b.getAttribute("data-resp-filter");rerender()})});
+ var respSearch=$("#govRespSearch");
+ respSearch.addEventListener("input",function(){govRespQuery=respSearch.value;rerender();keepFocus("#govRespSearch")});
+ $all("[data-resp-detail]").forEach(function(b){b.addEventListener("click",function(){
+   var i=parseInt(b.getAttribute("data-resp-detail"),10),t=TEAMS[i];
+   openDrawer('<p class="eyebrow">'+esc(t[0])+"</p><h3>"+esc(t[1])+"</h3>"+
+     '<dl class="kv"><dt>Mandate</dt><dd>'+esc(t[2])+"</dd><dt>Accountable</dt><dd>"+esc(govAccountable[i])+
+     "</dd><dt>KPI</dt><dd>"+esc(t[3])+"</dd><dt>Staffing gate</dt><dd>"+esc(t[4])+
+     "</dd><dt>Escalation</dt><dd>"+esc(govEscalation(t))+"</dd></dl>"+
+     '<p style="font-weight:700;color:var(--muted);line-height:1.6">Weekly KPI in the round table; monthly review with the founder office; quarterly to the board.</p>'+
+     '<button class="btn primary" type="button" id="govRespOk">Done</button>');
+   $("#govRespOk").addEventListener("click",closeDrawer)})});
 };
 
 
