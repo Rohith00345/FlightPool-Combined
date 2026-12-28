@@ -133,7 +133,7 @@ h2.title{font-size:29px;font-weight:900;margin:6px 0 10px;letter-spacing:-.01em;
 .chip{min-height:44px;padding:11px 17px;border-radius:999px;background:var(--card2);border:1.5px solid var(--border);font-weight:800;font-size:14px}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .chip.pink.on{background:var(--pink);border-color:var(--pink)}
-input[type=text],input[type=tel],input[type=time],select{width:100%;min-height:58px;border-radius:18px;border:1.5px solid var(--border);
+input[type=text],input[type=tel],input[type=time],select,textarea{width:100%;min-height:58px;border-radius:18px;border:1.5px solid var(--border);
  background:var(--input);color:var(--ink);padding:14px 17px;font-size:16px;font-weight:800}
 input::placeholder{color:var(--muted);font-weight:700}
 label.f{display:block;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 9px}
@@ -328,6 +328,8 @@ details p{margin:0 0 18px;color:var(--muted);font-weight:700;line-height:1.65;fo
 .vs-row:last-child{border-bottom:none}
 .warn-box{background:#FFF6E0;border:1.5px solid #F0D48A;color:#7A5200;border-radius:18px;padding:15px 17px;font-weight:800;line-height:1.55;font-size:14px}
 [data-theme="dark"] .warn-box,[data-theme="amoled"] .warn-box{background:#38290A;border-color:#6B5518;color:#FFCE6B}
+textarea{width:100%;min-height:96px;border-radius:18px;border:1.5px solid var(--border);background:var(--input);color:var(--ink);padding:14px 17px;font-size:16px;font-weight:700;font-family:inherit;resize:vertical}
+.gov-sec{scroll-margin-top:10px}
 @media(max-width:520px){.city-grid{gap:8px}.city-card{padding:12px 10px;min-height:82px}.city-card .cc{font-size:17px}}
 </style>
 </head>
@@ -2157,7 +2159,7 @@ function scrAbout(){
  h+='<div class="card"><b style="font-size:16.5px">📱 The full FlightPool platform</b>'
   +'<p class="sub" style="margin:7px 0 13px">Rider app, driver app, admin/ops, airport partner portal, fleet portal, public website and support console — all in the Apps tab.</p>'
   +'<button class="btn blue" onclick="goTab(\'apps\')">Open all apps &amp; sites →</button></div>';
- h+='<div class="card"><b style="font-size:16.5px">🏢 Company, security & scale</b>'
+ h+='<div class="card"><b style="font-size:16.5px">🏛️ Company, governance, security & scale</b>'
   +'<p class="sub" style="margin:7px 0 4px">Everything behind the app, in the app — check each one:</p>'
   +coMenuRows('about')+'</div>';
  h+='<div class="card"><b style="font-size:16.5px">🎬 Every flow, demoed</b>'
@@ -2636,12 +2638,12 @@ function scrApps(){
     +'<span class="link-btn" style="min-height:30px;padding:2px 0;font-size:13.5px">'+a[4]+' →</span></span></button>';
  }).join('');
  h+='<div class="eyebrow" style="margin:22px 0 6px">Company & trust</div>'
-  +'<h2 class="title" style="font-size:24px">Security, legal, teams & scale</h2>'
-  +'<p class="sub" style="margin:0 0 16px">The full company behind the app — firewall and hacker protection, policies, support SOPs with Telugu FAQ, the 27-team organisation, marketing plan and app-store preparation.</p>'
+  +'<h2 class="title" style="font-size:24px">Governance, security, legal, teams & scale</h2>'
+  +'<p class="sub" style="margin:0 0 16px">The full company behind the app — corporate governance &amp; responsibility, firewall and hacker protection, policies, support SOPs with Telugu FAQ, the 27-team organisation, marketing plan and app-store preparation.</p>'
   +'<div class="card">'+coMenuRows('apps')+'</div>';
  h+='<div class="card flat" style="background:var(--pale);border-color:transparent"><b>How they connect</b>'
   +'<p class="sub" style="margin:7px 0 0">A rider books in the rider app → the pool appears in Ops and the driver app → '
-  +'the airport portal sees demand by flight → support can step into any live trip. Security, legal, organisation and marketing sit behind all of it. All simulated here, in one demo.</p></div>';
+  +'the airport portal sees demand by flight → support can step into any live trip. Governance, security, legal, organisation and marketing sit behind all of it. All simulated here, in one demo.</p></div>';
  return h;
 }
 
@@ -3323,8 +3325,9 @@ function scrPitch(){
   +'<div class="policy-row"><span>Phase 3</span><b>Metros coming soon · OTA / airline bundles</b></div>'
   +'<p class="step-sub" style="font-size:12.5px;margin:11px 0 0">Demo teaser with illustrative figures — not an investment offer.</p></div>';
  body+='<div class="ccard"><b style="font-size:16px">🏢 Built like Ola / Rapido / Uber — inside this app</b>'
-  +'<p class="step-sub" style="font-size:13px;margin:7px 0 12px">27-team organisation, security & firewall, marketing/CAC plan, legal, support SOPs and app-store preparation — tap through each one.</p>'
+  +'<p class="step-sub" style="font-size:13px;margin:7px 0 12px">Corporate governance &amp; responsibility, 27-team organisation, security &amp; firewall, marketing/CAC plan, legal, support SOPs and app-store preparation — tap through each one.</p>'
   +'<div class="chips">'
+  +'<button class="chip" onclick="openCo(\'governance\',\'pitch\')">🏛️ Governance &amp; RACI</button>'
   +'<button class="chip" onclick="openCo(\'org\',\'pitch\')">🏢 27 teams</button>'
   +'<button class="chip" onclick="openCo(\'security\',\'pitch\')">🔐 Security</button>'
   +'<button class="chip" onclick="openCo(\'marketing\',\'pitch\')">📣 Marketing & CAC</button>'
@@ -3507,7 +3510,7 @@ function scrScenarios(){
    organisation, marketing & scale, and app-store/install preparation.
    Reachable from Apps, About, Profile and the investor pitch. */
 var coReturn='apps';
-function openCo(scr,from){coReturn=from||'apps';go(scr);}
+function openCo(scr,from){coReturn=from||'apps';if(typeof BACK!=='undefined')BACK[scr]=coReturn;go(scr);}
 function coHead(icon,title,sub){
  var back=coReturn==='about'?['‹ About',"goTab('about')"]
   :coReturn==='profile'?['‹ Profile',"go('profile')"]
@@ -3522,7 +3525,8 @@ function pr(k,v){return '<div class="policy-row"><span>'+k+'</span><b style="tex
 function mr(icon,title,sub){return '<div class="menu-row"><span class="ic">'+icon+'</span><span class="grow"><b>'+title+'</b>'
  +'<div class="sub" style="font-size:13px">'+sub+'</div></span></div>';}
 function coMenuRows(from){
- return [['security','🔐','Security & hacker protection','Firewall/WAF, OTP lockout, JWT, payment verification, backups, pen-test'],
+ return [['governance','🏛️','Corporate Governance & Responsibility','Board & committees, RACI, delegation checker, compliance, audit, ethics/POSH, ESOP, crisis/ESG, policy register'],
+  ['security','🔐','Security & hacker protection','Firewall/WAF, OTP lockout, JWT, payment verification, backups, pen-test'],
   ['legal','⚖️','Legal & policies','Terms, privacy (DPDP), refunds, driver agreement, grievance officer'],
   ['support','🎧','Support, SOPs & Telugu FAQ','SLA table, meet-point SOP, incident playbook, తెలుగు ప్రశ్నలు'],
   ['org','🏢','Organisation — 27 teams','Ola/Rapido/Uber-style teams, round-table decisions, KPIs'],
@@ -3708,8 +3712,257 @@ function scrOrg(){
   +pr('7 · CAC discipline','Kill any channel above ₹150 CAC within 2 weeks')
   +pr('8 · Field first','Sit at VTZ arrivals for 30 days; fix friction the same day')
   +'</div>';
- h+='<button class="btn blue" onclick="openCo(\'marketing\',coReturn)">📣 Marketing & scale plan →</button>';
+ h+='<div class="grid2"><button class="btn" style="min-height:54px" onclick="openCo(\'governance\',coReturn)">🏛️ Governance &amp; responsibility</button>'
+  +'<button class="btn blue" style="min-height:54px" onclick="openCo(\'marketing\',coReturn)">📣 Marketing &amp; scale</button></div>';
  return h;
+}
+
+/* ---------- Corporate Governance & Responsibility ----------
+   Full organisation-level governance inside the Combined app, matching
+   Admin/Website: board & committees, RACI finder, delegation checker,
+   India compliance calendar, internal controls & audit, whistleblower /
+   POSH, ESOP & succession, crisis & ESG, investor reporting, the
+   25-policy register and the 27-team responsibility map.
+   Framework to adopt at incorporation — no invented directors, auditors
+   or filings; CA/CS/legal counsel confirm before legal reliance. */
+var gov={amt:75000,cat:'spend',raci:'airport',wbCat:'fraud',anon:true,wbText:'',wbSent:false,crisis:'safety'};
+function govJump(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function govInr(n){return '₹'+Number(n).toLocaleString('en-IN');}
+var GOV_RACI=[
+ ['airport','Airport LOI / pickup rights','City Ops + Airport Ops','CEO','Legal, Finance, Trust & Safety','Board, all city teams'],
+ ['fare','Fare or commission change','ML & Pricing + Product','CEO (Board if &gt;10% corridor impact)','Finance, Driver Supply, Support','Riders & drivers via app notice'],
+ ['deactivate','Driver deactivation','Driver Supply + Quality','Head of Operations','Trust & Safety, Legal','Support (appeal window 7 days)'],
+ ['safety','Safety incident / SOS escalation','Trust & Safety desk','Head of Trust & Safety','Legal, PR, City Ops','CEO immediately; Board if serious'],
+ ['breach','Data breach / DPDP incident','Security team','DPO / CTO','Legal, PR, Support','Board; regulator assessment with counsel'],
+ ['city','New city launch (metros)','Strategy + City Ops','Board','Finance, Legal, Growth','Investors, all teams'],
+ ['refund','Refund exception above policy','Support / CX','Head of CX within delegation limits','Payments & Risk, Finance','Rider with ticket ID'],
+ ['campaign','Marketing campaign / influencer deal','Growth & Marketing','CEO within delegation limits','Finance, Legal, Product','City Ops'],
+ ['hire','Senior hire / ESOP grant','People / HR','Board via Nomination & Remuneration Committee','Finance, Legal','Team (role-level announcement)'],
+ ['fundraise','Fundraise / investor terms','Founder / CEO','Board & shareholders as required','Legal, Finance (FP&A)','Employees at the right stage'],
+ ['release','App release to production','Mobile + QA & Automation','Head of Engineering','Security, Product, Support','Drivers & riders via release notes'],
+ ['partner','Airline / OTA / hotel partnership','Partnerships','CEO','Legal, Product, Finance','Board in monthly update']
+];
+var GOV_CRISIS={
+ safety:['🆘 Safety incident','0–60s: SOS desk calls rider, location + trip record frozen as evidence','Driver stops at nearest safe public place; support stays on line','112 handoff pack: location, plate, driver, co-passengers; emergency contact notified','CEO informed same hour; Board + insurer within 24h if serious','Aftercare, fare waived, review before any party pools again, written post-mortem in 72h'],
+ breach:['🔐 Data breach','Contain: revoke tokens/keys, isolate affected service, preserve logs','Security + DPO assess scope: what data, whose, how many','Legal assesses DPDP notification duties with counsel — no guessing','Affected users told plainly: what happened, what we did, what to do','Board notified; pen-test + control fixes tracked to closure'],
+ outage:['📴 App / matching outage in a flight bank','SRE declares incident, status banner in app + WhatsApp to waiting pools','Manual fallback: support matches by phone at meet point, guarantee honoured','Drivers staged by queue position; no rider left without a cab plan','CEO update every 30 min until pools clear','Post-mortem in 72h: cause, blast radius, prevention owner'],
+ protest:['🚕 Driver protest / supply shock','City Ops + Driver Supply meet driver reps same day — listen first','Check facts: earnings, queue fairness, dead-km data on the table','Interim guarantee top-up only with CEO approval under delegation','No retaliation for peaceful representation; deactivation rules unchanged','Written summary to drivers + Board note if city supply is at risk'],
+ permission:['🛬 Airport permission / licence risk','Stop-and-check: no operations beyond what permission allows','Legal + CEO engage airport authority / transport dept with compliance file','Riders with bookings: proactive refund + alternative cab guidance','Board + investors informed with timeline and options','Restart only on written clearance — permission is the moat, protect it']
+};
+function govApprover(){
+ if(gov.cat==='safety')return ['Head of Trust & Safety','Safety overrides spend limits. CEO informed immediately; Board within 24 hours if serious injury, police case or media attention.'];
+ if(gov.cat==='data')return ['DPO / CTO + Security Lead','CEO and Board notified the same day. Legal assesses DPDP reporting with counsel before any external statement.'];
+ if(gov.amt<=25000)return ['Team Lead','Within the ₹25,000 lead limit. Maker-checker still applies: requester ≠ approver, bill/invoice attached.'];
+ if(gov.amt<=500000)return ['CEO','Above lead limit, within the ₹5 lakh CEO limit. Finance verifies budget head and GST/TDS treatment before release.'];
+ return ['Board','Above ₹5 lakh: Board approval (or Board-approved budget line) required. Related-party interest must be declared and minuted.'];
+}
+function scrGovernance(){
+ var back=coReturn==='about'?['‹ About',"goTab('about')"]
+  :coReturn==='profile'?['‹ Profile',"go('profile')"]
+  :coReturn==='pitch'?['‹ Pitch',"go('pitch')"]
+  :['‹ Apps',"goTab('apps')"];
+ var body='';
+ /* honest framing + stage gates */
+ body+='<div class="ccard" style="background:linear-gradient(135deg,#102A43,#1E88E5);color:#fff;border:none">'
+  +'<div class="row between"><b style="font-size:16.5px">🏛️ Governed like a real company, from day one</b><span class="badge b-amber">FRAMEWORK</span></div>'
+  +'<p style="margin:8px 0 0;font-weight:700;line-height:1.55;opacity:.94">Board, committees, RACI, money limits, compliance, audit, ethics and investor reporting — '
+  +'stage-gated from Vizag pilot to Hyderabad scale to metros. This is the framework to adopt at incorporation: no invented directors, auditors or filings, '
+  +'and a CA / CS / lawyer confirms every legal item before reliance.</p></div>';
+ body+='<div class="chips" role="navigation" aria-label="Governance sections">'
+  +[['gov-board','🏛️ Board'],['gov-raci','🧭 RACI'],['gov-approve','💸 Approvals'],['gov-compliance','🗓️ Compliance'],
+    ['gov-ethics','📣 Ethics & POSH'],['gov-people','🌱 ESOP & ESG'],['gov-policies','📜 Policies'],['gov-teams','🏢 27 teams']]
+   .map(function(c){return '<button class="chip" onclick="govJump(\''+c[0]+'\')">'+c[1]+'</button>';}).join('')+'</div>';
+ body+='<div class="ccard"><b style="font-size:16.5px">🪜 Governance maturity — stage gates</b>'
+  +pr('Stage 1 · Vizag pilot','Founder + advisors · monthly governance review · delegation + maker-checker live')
+  +pr('Stage 2 · Hyderabad scale','Board meets quarterly · Audit/Risk + Safety committees active · internal audit starts')
+  +pr('Stage 3 · Fundraise / metros','Investor + independent director · full committee set · statutory audit · ESOP pool formalised')
+  +pr('Rule','No metro launch until match rate 80%, safety SLA proven and compliance calendar green for 2 quarters')
+  +'</div>';
+
+ /* board & committees */
+ body+='<div class="ccard gov-sec" id="gov-board"><b style="font-size:16.5px">🏛️ Board of Directors</b>'
+  +mr('👤','Founder / CEO — Rohith Yadav Nambaru','Strategy, airport partnerships, product. Accountable to the Board for pools/day, safety and cash')
+  +mr('💼','Investor director (post-fundraise)','Appointed under shareholder agreement; reserved matters need investor consent')
+  +mr('🧑‍⚖️','Independent director (Stage 3)','Chairs Audit & Risk; no business relationship with the company')
+  +mr('🗓️','Board rhythm','Quarterly meetings + monthly written update; 7-day notice, agenda + board pack in advance, minutes signed and stored')
+  +mr('⚖️','Fiduciary basics','Declare conflicts, related-party transactions only at arm’s length with Board approval, no personal use of company assets')
+  +'</div>';
+ body+='<div class="ccard"><b style="font-size:16.5px">👥 Six Board committees</b>'
+  +mr('🔍','1 · Audit & Risk','Quarterly · financials, internal controls, fraud, insurance, risk register')
+  +mr('🌱','2 · Nomination & Remuneration','Half-yearly · senior hires, comp bands, ESOP grants, succession')
+  +mr('🛡️','3 · Safety & Trust','Monthly in pilot · SOS SLA, women-only enforcement, incident reviews')
+  +mr('🔐','4 · Technology & Data (DPDP)','Quarterly · security, pen-tests, data retention, AI/pricing fairness')
+  +mr('📣','5 · Ethics, POSH & ICC','As needed + annual report · whistleblower cases, POSH complaints, code of conduct')
+  +mr('🌍','6 · ESG & Driver Welfare','Half-yearly · EV share, dead-km, driver earnings floor, accessibility')
+  +'<p class="sub" style="margin:11px 0 0">Committees recommend; the Board decides. Every committee has a written charter, a named chair role and minutes.</p></div>';
+
+ /* RACI finder */
+ var raci=GOV_RACI.filter(function(r){return r[0]===gov.raci;})[0]||GOV_RACI[0];
+ body+='<div class="ccard gov-sec" id="gov-raci"><b style="font-size:16.5px">🧭 RACI finder — who owns this decision?</b>'
+  +'<p class="sub" style="margin:7px 0 0">32-decision RACI in the governance package; the 12 that matter most, here. One <b style="color:var(--ink)">A</b>ccountable owner per decision — never two.</p>'
+  +'<label class="f" for="govRaciSel">Decision</label>'
+  +'<select id="govRaciSel" onchange="gov.raci=this.value;render()">'
+  +GOV_RACI.map(function(r){return '<option value="'+r[0]+'"'+(gov.raci===r[0]?' selected':'')+'>'+r[1]+'</option>';}).join('')+'</select>'
+  +'<div style="margin-top:14px">'
+  +pr('🟢 R — Responsible (does it)',raci[2])
+  +pr('🟠 A — Accountable (owns it)',raci[3])
+  +pr('🔵 C — Consulted (before)',raci[4])
+  +pr('⚪ I — Informed (after)',raci[5])
+  +'</div></div>';
+
+ /* delegation checker */
+ var ap=govApprover();
+ body+='<div class="ccard gov-sec" id="gov-approve"><b style="font-size:16.5px">💸 Delegation checker — who can approve this?</b>'
+  +'<label class="f" for="govCat">Type of decision</label>'
+  +'<select id="govCat" onchange="gov.cat=this.value;render()">'
+  +[['spend','Spend / purchase'],['contract','Contract / vendor commitment'],['hire','Hire / salary commitment'],
+    ['refund','Refund / compensation exception'],['safety','Safety incident response'],['data','Data breach / security incident']]
+   .map(function(c){return '<option value="'+c[0]+'"'+(gov.cat===c[0]?' selected':'')+'>'+c[1]+'</option>';}).join('')+'</select>'
+  +'<label class="f" for="govAmt">Value / commitment — <span style="color:var(--orange)">'+govInr(gov.amt)+'</span></label>'
+  +'<input type="range" id="govAmt" aria-label="Commitment value in rupees" min="5000" max="2000000" step="5000" value="'+gov.amt+'" oninput="gov.amt=+this.value;render()">'
+  +'<div class="map-info" style="margin-top:6px">✅ Approver: <b>'+ap[0]+'</b><div class="sub" style="font-size:13.5px;margin-top:4px">'+ap[1]+'</div></div>'
+  +'<div style="margin-top:12px">'
+  +pr('Team Lead','Up to ₹25,000')
+  +pr('CEO','₹25,001 – ₹5,00,000')
+  +pr('Board','Above ₹5,00,000 · related-party items at any value')
+  +pr('Never delegated','Safety stand-down, data-breach disclosure, airport-permission commitments')
+  +'</div></div>';
+
+ /* compliance calendar */
+ body+='<div class="ccard gov-sec" id="gov-compliance"><b style="font-size:16.5px">🗓️ India compliance calendar</b>'
+  +'<p class="sub" style="margin:7px 0 4px">Owner: Legal & Compliance, with external CA/CS. Dates confirmed by the CA/CS each year — this is the checklist, not legal advice.</p>'
+  +pr('Monthly','GST returns & payment · TDS deduction/payment · PF/ESI (when applicable) · driver payout TDS')
+  +pr('Quarterly','TDS returns · Board meeting & minutes · advance tax · aggregator-licence conditions review (AP & Telangana)')
+  +pr('Half-yearly','DPDP consent & retention audit · access-rights review · BCP/DR drill · committee reports to Board')
+  +pr('Annually','MCA annual filings & financial statements · statutory audit · income-tax return · POSH annual report · insurance renewal · trademark watch')
+  +pr('Event-based','Director/share changes · ESOP grants · new city licence · data-breach assessment · airport LOI milestones')
+  +pr('Always on','Fare-cap compliance · grievance SLA (ack 24h, resolve 15 days) · women-only enforcement audit')
+  +'</div>';
+
+ /* controls & audit */
+ body+='<div class="ccard"><b style="font-size:16.5px">🔍 Internal controls & audit</b>'
+  +mr('✋','Maker-checker on money','Requester ≠ approver ≠ payer for refunds, payouts and vendor payments')
+  +mr('🧾','Fare & refund audit trail','Every fare change, surge and refund logged with who + when + reason')
+  +mr('🔑','Access control','Least-privilege admin roles, quarterly access review, instant revocation on exit')
+  +mr('📦','Reconciliations','Daily Razorpay ↔ bank ↔ trips; weekly driver payout statement; cash-deposit tracking')
+  +mr('🧪','Internal audit','Quarterly from Stage 2: safety, refunds, driver KYC, data deletion requests')
+  +mr('🏦','Statutory audit','Independent CA firm from first full financial year / fundraise, whichever is earlier')
+  +'</div>';
+
+ /* whistleblower + POSH */
+ body+='<div class="ccard gov-sec" id="gov-ethics"><b style="font-size:16.5px">📣 Whistleblower & ethics</b>'
+  +'<p class="sub" style="margin:7px 0 0">Fraud, safety cover-ups, bribery, harassment, data misuse — report without fear. '
+  +'Anti-retaliation is Board policy: nobody is punished for a good-faith report. Cases go to the Audit & Risk / Ethics committee, not your manager.</p>'
+  +'<label class="f">Category</label><div class="chips">'
+  +[['fraud','💰 Fraud'],['safety','🛡️ Safety'],['bribery','🎁 Bribery / gifts'],['harassment','🚫 Harassment'],['data','🔐 Data misuse'],['other','📝 Other']]
+   .map(function(c){return '<button class="chip'+(gov.wbCat===c[0]?' on':'')+'" onclick="gov.wbCat=\''+c[0]+'\';gov.wbSent=false;render()">'+c[1]+'</button>';}).join('')+'</div>'
+  +'<div class="row between" style="padding:14px 0 4px"><span style="font-weight:800">Report anonymously</span>'
+  +'<button class="switch'+(gov.anon?' on':'')+'" role="switch" aria-checked="'+gov.anon+'" aria-label="Report anonymously" onclick="gov.anon=!gov.anon;render()"></button></div>'
+  +'<label class="f" for="govWbText">What happened? (demo — nothing is sent)</label>'
+  +'<textarea id="govWbText" placeholder="Facts, dates, who was involved. Do not include passwords or OTPs." oninput="gov.wbText=this.value">'+esc(gov.wbText)+'</textarea>'
+  +(gov.wbSent
+    ?'<div class="map-info" style="margin-top:14px">✅ Demo report recorded · Ref <b>FP-GOV-DEMO-001</b> · '+(gov.anon?'Anonymous':'Named')+' · Category: '+gov.wbCat
+      +'<div class="sub" style="font-size:13.5px;margin-top:4px">In the real system: acknowledged in 48 hours, investigated by the Ethics committee, outcome shared with the reporter where possible. Nothing was transmitted from this demo.</div></div>'
+    :'<button class="btn blue" style="margin-top:14px" onclick="gov.wbSent=true;render();toast(\'Demo whistleblower report recorded — nothing sent\')">Submit demo report</button>')
+  +'</div>';
+ body+='<div class="ccard"><b style="font-size:16.5px">🚺 POSH — prevention of sexual harassment</b>'
+  +pr('Internal Committee (ICC)','Constituted as POSH Act requires, with an external member; names published in office + app')
+  +pr('Who can complain','Any employee, driver partner or rider — in-app, email or in person; Telugu/Hindi support')
+  +pr('Timelines','Complaint window and inquiry timelines per POSH Act, confirmed by counsel; interim relief available')
+  +pr('Confidentiality','Strict — identities protected; retaliation is a disciplinary offence')
+  +pr('Training','Annual POSH + code-of-conduct training for staff and driver partners')
+  +'</div>';
+
+ /* ESOP, comp, succession */
+ body+='<div class="ccard gov-sec" id="gov-people"><b style="font-size:16.5px">🌱 ESOP, compensation & succession</b>'
+  +pr('ESOP pool','Created at fundraise (Board + shareholder approved); grants only via Nomination & Remuneration Committee')
+  +pr('Vesting (illustrative)','4 years with 1-year cliff, monthly thereafter — final terms in the ESOP scheme document')
+  +pr('Comp bands','Role-level bands, reviewed annually; no individual salary negotiation outside band without CEO + NRC')
+  +pr('Founder comp','Set by Board/NRC, disclosed to investors — no informal drawings')
+  +pr('Succession','Named deputy for CEO, City Ops and Trust & Safety; emergency authority matrix if a leader is unreachable')
+  +pr('Key-person risk','Documented playbooks + shared credentials vault so no single person is a single point of failure')
+  +'</div>';
+
+ /* crisis drill + ESG */
+ var cr=GOV_CRISIS[gov.crisis]||GOV_CRISIS.safety;
+ body+='<div class="ccard"><b style="font-size:16.5px">🚨 Crisis drill — pick a scenario</b>'
+  +'<div class="chips" style="margin-top:12px">'
+  +Object.keys(GOV_CRISIS).map(function(k){return '<button class="chip'+(gov.crisis===k?' on':'')+'" onclick="gov.crisis=\''+k+'\';render()">'+GOV_CRISIS[k][0]+'</button>';}).join('')+'</div>'
+  +cr.slice(1).map(function(step,i){return mr((i+1)+'️⃣',step,'');}).join('')
+  +'<p class="sub" style="margin:11px 0 0">One spokesperson (CEO or nominee), facts only, no blame in public. Drill half-yearly; post-mortem within 72 hours of any real incident.</p></div>';
+ body+='<div class="ccard"><b style="font-size:16.5px">🌍 ESG & responsibility</b>'
+  +pr('Emissions','Pooling cuts cars per flight bank; report pools, shared km and estimated CO₂ saved (method disclosed)')
+  +pr('EV transition','EV driver incentives + charging windows between flight banks; EV share tracked quarterly')
+  +pr('Dead-km','Return-pool matching keeps empty running under 20% — good for drivers and air')
+  +pr('Driver welfare','Earnings floor in pilot, fatigue cap 11h/day, insurance, appeal rights, Telugu training')
+  +pr('Accessibility','Parents/elderly booking, wheelchair-aware matching, large-type + voice support')
+  +pr('Community','Mana Vizag / Hyderabad hiring first; airport-area jobs and agent network')
+  +'</div>';
+
+ /* investor reporting */
+ body+='<div class="ccard"><b style="font-size:16.5px">📈 Investor reporting</b>'
+  +pr('Monthly update','Pools/day, match rate, CAC, commission/pool, cash runway, safety incidents, top 3 risks')
+  +pr('Quarterly board pack','P&L vs plan, unit economics, compliance status, hiring vs KPI gates, decisions needed')
+  +pr('Honest numbers','Break-even ~578 pools/day at equal VTZ/HYD mix (~400 only if HYD-heavy) — never rounded in our favour')
+  +pr('Cap table','Single source of truth, updated on every grant/transfer; no side letters without Board knowledge')
+  +pr('Data room','Incorporation, licences, LOI, contracts, audits, policy register — always investor-ready')
+  +'<button class="btn ghost" style="margin-top:13px;min-height:50px" onclick="go(\'pitch\')">🦈 See the investor pitch</button></div>';
+
+ /* policy register */
+ var policies=[
+  ['Code of conduct & ethics','People','Annual'],['Anti-bribery, gifts & hospitality','Legal','Annual'],
+  ['Whistleblower & vigil mechanism','Audit & Risk Cttee','Annual'],['POSH','ICC / People','Annual'],
+  ['DPDP privacy & data retention','DPO','Half-yearly'],['Information security','Security','Half-yearly'],
+  ['IT acceptable use & assets','DevOps / SRE','Annual'],['Delegation of authority','Finance / Board','Annual'],
+  ['Procurement & vendor management','Finance','Annual'],['Related-party transactions','Board','Annual'],
+  ['Confidentiality & insider information','Legal','Annual'],['Driver partner code & deactivation appeals','Operations','Quarterly (pilot)'],
+  ['Rider safety & women-only pools','Trust & Safety','Quarterly'],['Refunds & compensation','CX / Finance','Quarterly'],
+  ['Grievance redressal','Grievance Officer','Quarterly'],['Social media & PR','Communications','Annual'],
+  ['Hiring, compensation & ESOP','NRC / People','Annual'],['Performance & PIP','People','Annual'],
+  ['Leave, attendance & remote work','People','Annual'],['Travel & expenses','Finance','Annual'],
+  ['ESG, EV & driver welfare','Strategy / Ops','Annual'],['Business continuity & disaster recovery','SRE','Half-yearly drill'],
+  ['Incident & crisis communication','CEO Office','Half-yearly drill'],['Records retention & audit','Finance / Legal','Annual'],
+  ['Investor reporting & cap table','Founder Office','Quarterly']];
+ body+='<div class="ccard gov-sec" id="gov-policies"><b style="font-size:16.5px">📜 Policy register — 25 policies</b>'
+  +'<p class="sub" style="margin:7px 0 4px">Every policy has an owner and a review date. Overdue reviews escalate to the Board.</p>'
+  +policies.map(function(pol,i){return pr((i+1)+'. '+pol[0],pol[1]+' · '+pol[2]);}).join('')
+  +'</div>';
+
+ /* 27-team responsibility map */
+ var teams=[
+  ['Backend','Eng Lead','Uptime, match latency'],['Mobile','Mobile Lead','Crash-free sessions'],
+  ['Web / PWA','Web Lead','Booking conversion'],['QA & Automation','QA Lead','Escaped defects'],
+  ['DevOps / SRE','SRE Lead','Zero downtime in flight banks'],['Data Engineering','Data Lead','Forecast accuracy'],
+  ['ML & Pricing','Pricing Lead','Pool fill rate, fare fairness'],['Security','Security Lead','Incidents, OTP abuse'],
+  ['Product Management','Product Head','Match rate 80%'],['Design (UI/UX)','Design Lead','Booking completion'],
+  ['User Research','Research Lead','Friction fixes / week'],['City Ops — Vizag','Vizag City Head','Pools/day (pilot)'],
+  ['City Ops — Hyderabad','HYD City Head','Commission/day'],['Driver Supply','Supply Head','Drivers online at banks'],
+  ['Airport Ops','Airport Ops Lead','Pickup time, LOI milestones'],['Support / CX','CX Head','SLA adherence'],
+  ['Trust & Safety','Head of T&S','SOS pickup under 60s'],['Quality & Training','Quality Lead','Rider rating 4.8★'],
+  ['Growth & Marketing','Growth Head','CAC under ₹150'],['Partnerships','Partnerships Lead','Partner pools/day'],
+  ['Corporate Sales','Sales Lead','Corporate trips'],['PR & Communications','Comms Lead','Earned reach, crisis comms'],
+  ['FP&A','Finance Head','Burn vs plan, break-even path'],['Payments & Risk','Payments Lead','Refund time, chargebacks'],
+  ['Legal & Compliance','Legal Head / CS','Zero compliance misses'],['People / HR','People Head','Time-to-hire, POSH training'],
+  ['Strategy / Founder Office','CEO','Milestone gates, investor updates']];
+ body+='<div class="ccard gov-sec" id="gov-teams"><b style="font-size:16.5px">🏢 27-team responsibility map</b>'
+  +'<p class="sub" style="margin:7px 0 4px">One accountable owner role per team, one headline KPI, escalation to the CEO — then the Board. Headcount only on KPI gates.</p>'
+  +teams.map(function(tm,i){return pr((i+1)+'. '+tm[0],tm[1]+' · '+tm[2]);}).join('')
+  +'<button class="btn ghost" style="margin-top:13px;min-height:50px" onclick="openCo(\'org\',coReturn)">🏢 Full 27-team organisation</button></div>';
+ body+='<div class="ccard" style="background:var(--pale);border-color:transparent"><b>Honest status</b>'
+  +'<p class="sub" style="margin:7px 0 0">Governance framework for the pilot-to-scale journey, mirrored in Admin and on the website. '
+  +'Directors, committees, ICC and auditors are appointed at incorporation / fundraise — nothing here claims they already exist. '
+  +'CA, CS and legal counsel confirm filings, POSH and DPDP duties before launch.</p></div>';
+
+ var foot='<button class="btn" onclick="openCo(\'org\',coReturn)">🏢 27-team responsibility in full →</button>'
+  +'<button class="btn ghost" style="min-height:48px" onclick="'+back[1]+'">'+back[0].replace('‹ ','Back to ')+'</button>';
+ return '<div class="step"><div class="step-head"><div class="prog-row">'
+  +'<button class="back-btn" onclick="'+back[1]+'" aria-label="Back">'+back[0]+'</button>'
+  +'<div class="prog-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><i style="width:100%"></i></div>'
+  +'<span class="prog-lbl">Governance</span></div>'
+  +'<div class="step-title">Corporate Governance &amp; Responsibility 🏛️</div>'
+  +'<div class="step-sub">Board, RACI, money limits, compliance, ethics and accountability — the company behind the cab, inside the app.</div>'
+  +'</div><div class="step-body">'+body+'</div>'
+  +'<div class="step-foot">'+foot+'</div></div>';
 }
 
 /* ---------- Marketing & scale ---------- */
@@ -3887,7 +4140,8 @@ function adminExtra(){
   +pr('Hotels & agents','Desk cards + ₹50/agent pool live in pilot plan')
   +pr('Top risks','Permission delay · safety incident · copy by Uber/Ola — mitigations in pitch')
   +'<div class="grid2" style="margin-top:13px"><button class="btn ghost" style="min-height:50px" onclick="openCo(\'org\',\'apps\')">🏢 27 teams</button>'
-  +'<button class="btn ghost" style="min-height:50px" onclick="openCo(\'security\',\'apps\')">🔐 Security</button></div></div>';
+  +'<button class="btn ghost" style="min-height:50px" onclick="openCo(\'security\',\'apps\')">🔐 Security</button>'
+  +'<button class="btn ghost" style="min-height:50px" onclick="openCo(\'governance\',\'apps\')">🏛️ Governance</button></div></div>';
  return h;
 }
 
@@ -3899,10 +4153,10 @@ var SCREENS={onboard:scrOnboard,login:scrLogin,find:scrFind,flights:scrFlights,b
  plan:scrPlan,alerts:scrAlerts,rules:scrRules,scenarios:scrScenarios,scenario:scrScenario,safety:scrSafety,verify:scrVerify,pitch:scrPitch,
  rewards:scrRewards,trips:scrTrips,about:scrAbout,profile:scrProfile,apps:scrApps,
  driverapp:scrDriverApp,admin:scrAdmin,partner:scrPartner,fleet:scrFleet,website:scrWebsite,supportconsole:scrSupportConsole,
- security:scrSecurity,legal:scrLegal,support:scrSupport,org:scrOrg,marketing:scrMarketing,appstore:scrAppStore};
+ security:scrSecurity,legal:scrLegal,support:scrSupport,org:scrOrg,marketing:scrMarketing,appstore:scrAppStore,governance:scrGovernance};
 var BACK={flights:'find',boarding:'flights',pickup:'boarding',corridor:'pickup',
  droppin:'corridor',party:'droppin',fare:'party',pools:'fare',poolpeople:'pools',poolfare:'poolpeople',startpool:'pools',
- identity:'poolfare',profile:'find',plan:'find',alerts:'find',rules:'about',scenarios:'find',scenario:'scenarios',safety:'find',verify:'safety',pitch:'about'};
+ identity:'poolfare',profile:'find',governance:'apps',plan:'find',alerts:'find',rules:'about',scenarios:'find',scenario:'scenarios',safety:'find',verify:'safety',pitch:'about'};
 function go(screen){
  if(screen==='flights'&&!loading){loading=true;S.screen=screen;render();
   later(function(){loading=false;if(S.screen==='flights')render();},650);return;}
@@ -3916,7 +4170,7 @@ function goTab(tab){
 function renderTabs(){
  var tabs=[['find','✈',t('find')],['rewards','★',t('rewards')],['trips','🧳',t('trips')],['apps','▦',t('apps')],['about','ⓘ',t('about')]];
  var active=['login','find','flights','boarding','pickup','corridor','droppin','party','fare','pools','poolpeople','poolfare','startpool','identity','poolwait','dispatch','driver','arriving','tracking','pay','rate','invoice','cancelled','plan','alerts','rules','scenarios','scenario','safety','verify','pitch'].indexOf(S.screen)>-1?'find'
-  :['driverapp','admin','partner','fleet','website','supportconsole','security','legal','support','org','marketing','appstore'].indexOf(S.screen)>-1?'apps':S.screen;
+  :['driverapp','admin','partner','fleet','website','supportconsole','security','legal','support','org','marketing','appstore','governance'].indexOf(S.screen)>-1?'apps':S.screen;
  $('tabbar').innerHTML=tabs.map(function(x){
   return '<button class="'+(active===x[0]?'on':'')+'" onclick="goTab(\''+x[0]+'\')" aria-current="'+(active===x[0])+'">'
    +'<span class="ic">'+x[1]+'</span>'+x[2]+'</button>';}).join('');
