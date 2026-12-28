@@ -843,6 +843,9 @@ header .wrap{width:min(1280px,100% - 32px)}
       <a href="#teams">Organisation — 27 teams</a>
       <a href="#investors">Investors &amp; Shark Tank Q&amp;A</a>
       <a href="#risks">Risk, safety policy &amp; compliance</a>
+      <a href="#security">Security &amp; firewall</a>
+      <a href="#operations">Driver app &amp; admin in detail</a>
+      <a href="#support">Support &amp; తెలుగు FAQ</a>
       <a href="#faq">FAQ</a>
       <a href="#download">Get the app</a>
     </div>
@@ -1475,6 +1478,36 @@ header .wrap{width:min(1280px,100% - 32px)}
     </div>
   </section>
 
+  <!-- SECURITY / FIREWALL -->
+  <section id="security" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Security &amp; hacker protection</span>
+        <h2>Firewall, fraud and privacy — built like a bank, priced for a pilot</h2>
+        <p class="lede">FlightPool holds live location, payments and women-safety data, so security is not a later phase. These are the layers designed into the product from day one — the same stack Ola, Rapido and Uber run, sized for Vizag + Hyderabad first.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal"><span class="pill pill-blue">Firewall &amp; infrastructure</span><h3>Cloud firewall + WAF in front of everything</h3><p>Cloudflare WAF and DDoS shield in front of the app and API, bot management, and geo/IP rules for suspicious traffic. The database is never public — private network only, reachable only by the backend. Daily automated backups, encrypted at rest, with a tested restore. Pilot cost: roughly ₹0–2,000/month on free/low tiers.</p></article>
+        <article class="feature-card reveal"><span class="pill pill-orange">App &amp; API protection</span><h3>OTP lockout, rate limits, locked CORS</h3><p>HTTPS everywhere with HSTS and secure headers (Helmet: CSP, frame and sniffing protection). JWT sessions with short 1-hour expiry and refresh rotation; OTPs stored hashed, maximum 3 tries then lockout. API rate limiting per user and IP stops bot flooding; CORS is locked to FlightPool domains only — an unknown origin is blocked, not warned. Input validation and parameterised queries close SQL-injection and XSS doors.</p></article>
+        <article class="feature-card reveal"><span class="pill pill-green">Payment security</span><h3>We never touch your card</h3><p>Razorpay handles UPI, cards and wallets — card data never touches FlightPool servers, so PCI-DSS sits with the payment provider. Every payment webhook is signature-verified, so a forged “payment succeeded” call is rejected. Idempotent payment handling means a retried UPI tap can never double-charge you, and refunds return only to the original payment method.</p></article>
+        <article class="feature-card reveal"><span class="pill pill-blue">Location &amp; DPDP privacy</span><h3>Live location that expires</h3><p>Live location exists only during your trip and auto-expires at drop. Co-passengers see your first name and corridor only — never your phone number (masked calling) or exact address. Consent records, data-deletion on request and DPDP Act rights are built in, and every access to trip or SOS data is audit-logged: who viewed what, when.</p></article>
+        <article class="feature-card reveal"><span class="pill pill-orange">Driver &amp; passenger fraud</span><h3>Fake pools don't pay</h3><p>KYC document verification for drivers, fake-GPS and GPS-spoofing detection, route verification against the corridor, and device fingerprinting so one person can't farm referral or first-ride offers with ten accounts. Commission and referral rewards pay only on completed, paid pools — a fake booking earns nobody anything.</p></article>
+        <article class="feature-card reveal"><span class="pill pill-green">Monitoring &amp; response</span><h3>Alerts before passengers notice</h3><p>Error and intrusion alerts go straight to the founder's phone; admin actions are audit-logged; dependencies are scanned and updated continuously. Secrets live in a vault/environment, never in code or GitHub. Before scale: a professional penetration test (budgeted ₹50k–1.5 lakh), an incident-response playbook, and a DPDP breach-notification process.</p></article>
+      </div>
+      <div class="light-panel reveal">
+        <span class="pill pill-blue">Engineering behind it</span>
+        <h3 style="font-size:1.45rem;margin-top:12px">Data, DevOps and testing — the round-table build</h3>
+        <p>Every funnel step is tracked from day one (flight search → PNR verify → pool formed → OTP start → drop → rating), with flight-bank demand forecasting and driver-supply prediction feeding the matching engine. CI/CD with staging and production environments, Redis-backed OTP/rate limits and WebSocket live tracking at scale, push notifications, Sentry-style error monitoring and uptime alerts — zero downtime during flight banks is the target. QA is the founder's own domain: Playwright end-to-end tests for the full booking flow (including the GITAM exact drop), API contract tests, a load test at peak-bank concurrency, and payment-failure chaos tests, all running in CI before any release.</p>
+        <ul class="checklist">
+          <li>Cloudflare WAF + DDoS shield</li><li>Helmet headers, HSTS, CSP</li><li>JWT 1-hour expiry + refresh rotation</li>
+          <li>OTP hashed, 3-try lockout</li><li>Per-user/IP API rate limiting</li><li>CORS locked to FlightPool domains</li>
+          <li>Razorpay webhook signature check</li><li>Masked calls, first-name-only view</li><li>Location auto-expires after trip</li>
+          <li>Encrypted backups, private database</li><li>Audit logs for admin &amp; SOS access</li><li>Pen-test before scale</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ECOSYSTEM -->
   <section id="ecosystem" style="padding-top:10px">
     <div class="wrap">
@@ -1692,6 +1725,53 @@ header .wrap{width:min(1280px,100% - 32px)}
     </div>
   </section>
 
+
+  <!-- DRIVER APP + ADMIN/OPS IN DETAIL -->
+  <section id="operations" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Driver app &amp; admin — in detail</span>
+        <h2>Behind the passenger flow: the driver and ops machinery</h2>
+        <p class="lede">A pool only forms if drivers trust the queue and ops can see every rupee. This is the full driver-app and admin feature set, not the summary version.</p>
+      </div>
+      <div class="split-grid" style="margin-top:0">
+        <div class="panel-card reveal">
+          <span class="pill pill-orange">Driver app</span>
+          <h3 style="margin-top:12px">Queue, quests and a fair day's work</h3>
+          <p><b>Airport queue:</b> first-in, first-out by check-in time at the holding bay, with live queue position and expected wait shown in the app — no rank fights, no favouritism, and queue-jumping is impossible because assignment is automatic. <b>Quests:</b> “complete 4 pools in the evening bank, earn ₹300 extra”, first-trip bonus for new drivers, and streak rewards — always on top of the 85% fare share, never instead of it. <b>Earnings guarantee:</b> first 100 drivers per city get the daily floor modelled above, topped up automatically.</p>
+          <p><b>KYC &amp; documents:</b> licence, RC, insurance, permit and fitness verified at onboarding, then document-expiry alerts at 30/15/3 days so nothing lapses mid-shift; vehicle inspection scheduling with a checklist (tyres, AC, boot space, cleanliness) before a car carries its first pool. <b>Training:</b> a short driver training manual and in-person induction — meet-pillar SOP, name-board meet &amp; greet, luggage help, Telugu passenger phrases, women-safety conduct, and what to do in an incident.</p>
+          <p><b>Money, honestly:</b> per-trip earnings breakup, weekly payouts, dead-km compensation on long empty return legs, and cash reconciliation — if a passenger pays cash, the amount is logged against your next payout so neither side is short. Fleet drivers see the transparent owner–driver earnings split before accepting. EV drivers get charging-aware scheduling so a green pool never strands a low battery.</p>
+          <p><b>Fairness &amp; rest:</b> fatigue rules cap driving hours with mandatory breaks; rating fairness filters out one unfair 1-star; deactivation always comes with a reason and an appeals process with human review and a response timeline. Report passenger misbehaviour in-app, with support follow-up — protection runs both ways.</p>
+          <ul class="checklist">
+            <li>Fair airport queue, live position</li><li>Incentive quests &amp; streaks</li><li>Earnings-guarantee top-up</li>
+            <li>KYC + document-expiry alerts</li><li>Vehicle inspection checklist</li><li>Dead-km compensation</li>
+            <li>Cash reconciliation</li><li>Fleet owner–driver split shown</li><li>EV charging-aware scheduling</li>
+            <li>Fatigue caps &amp; mandatory rest</li><li>Training manual &amp; induction</li><li>Deactivation appeals, human review</li>
+          </ul>
+        </div>
+        <div class="panel-card reveal">
+          <span class="pill pill-blue">Admin &amp; ops dashboard</span>
+          <h3 style="margin-top:12px">Mission control for pools, pricing and trust</h3>
+          <p><b>Matching &amp; pricing engine:</b> same flight first, then the next arrival on your corridor; drop points inside the corridor only, ordered to minimise detour; luggage and car size matched before seats are sold; wait-vs-save shown before the passenger commits. Fares are fixed per corridor with a hard surge cap of zero — Priority Pool (+₹50) changes match order only, never the base fare. Supply forecasting per flight bank pre-positions drivers before wheels touch down, and a peak-bank playbook covers the 9–11 pm arrival rush, weather disruption and mass flight delays.</p>
+          <p><b>Money &amp; compliance:</b> refund approval limits with fraud checks, GST invoicing and TDS handling, driver payout runs, cash reconciliation reports, aggregator-licence and document compliance calendar, and DPDP operations — consent records, deletion requests, breach playbook. <b>Fraud:</b> fake-pool and OTP-sharing detection, GPS-spoofing anomalies, referral-farming flags, chargeback tracking.</p>
+          <p><b>Growth &amp; quality:</b> funnel analytics for every booking step, A/B testing (wait-time copy, referral amounts, Priority price), churn win-back offers for lapsed riders, coupon/promo-code controls with abuse limits, and FlightPool Plus subscription management. Support SLA dashboard — SOS under 1 minute, payment under 1 hour, general under 24 hours — plus lost-property tracking from driver drop-off at the airport hub to courier delivery.</p>
+          <p><b>Investor metrics, defined:</b> pools/day, match rate within 15 minutes, wait p90, driver utilisation, CAC by channel, commission per pool, repeat rate (return trips, parents, corporate) — targets labelled as targets until real pools prove them. The partnerships pipeline (airport LOI → airlines/OTA → agents → hotels → corporate) and the full risk register are tracked in the same dashboard, so nothing lives in a spreadsheet.</p>
+          <ul class="checklist">
+            <li>Matching &amp; pricing engine rules</li><li>Zero-surge cap, fare controls</li><li>Flight-bank supply forecasting</li>
+            <li>Peak-bank &amp; weather playbook</li><li>Fraud, refunds &amp; chargebacks</li><li>GST, TDS &amp; payout runs</li>
+            <li>DPDP consent &amp; deletion ops</li><li>Funnel analytics &amp; A/B tests</li><li>Win-back, coupons &amp; Plus</li>
+            <li>Support SLA dashboard</li><li>Lost-property chain tracking</li><li>Investor metrics &amp; risk register</li>
+          </ul>
+        </div>
+      </div>
+      <div class="light-panel reveal">
+        <span class="pill pill-green">Growth &amp; ops rules</span>
+        <h3 style="font-size:1.45rem;margin-top:12px">Referral, agents, corporate, OTA — and the rules underneath</h3>
+        <p>Growth channels, all paid on completed pools only: traveller referral (₹100 both sides), travel-agent QR commission (₹50), corporate accounts with GST billing and policy controls, airline/OTA flight + pool bundle at ticket checkout, Priority Pool, lounge and airport-retail offers while a pool forms, and anonymised B2B arrival-demand data for airports and airlines — never personal data. Coupon codes exist for launch offers with per-user and per-device limits so they can't be farmed.</p>
+        <p>Operating rules passengers can hold us to: offline pass and WhatsApp booking when there's no network or no app; push notifications only at four moments (landed, belt announced, pool forming, driver at pillar) plus instant terminal-change alerts; accessibility compliance — large text, screen-reader support, step-free cars, extra boarding time, unaccompanied-minor handover checks and pet-friendly pools; rating fairness for drivers and passengers alike; and a published win-back promise — if we fail your pool, the guarantee, credit and a human follow-up happen without you asking twice.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- ROADMAP & REVENUE SCALE -->
   <section id="roadmap" style="padding-top:10px">
@@ -1953,6 +2033,7 @@ header .wrap{width:min(1280px,100% - 32px)}
         <span><b>Repeat</b> return trip + parents + corporate</span>
       </div>
       <p class="model-note">Targets, not claimed results. FlightPool is pre-launch: no paid pools, airport LOI or revenue are claimed anywhere on this page. The first milestone that matters is exactly what a shark would demand — an airport letter of intent plus 1,000 paid pools.</p>
+      <p class="model-note"><b>Honest break-even correction:</b> the detailed finance model puts break-even at <b>~578 pools/day</b> at an equal Vizag/Hyderabad mix once support, insurance, payment and guarantee costs are fully loaded. The ~400 pools/day figure used in the calculators above only holds with a Hyderabad-heavy mix and full 3-seat pools. Both numbers are shown so the pitch never depends on the friendlier one — drag the Hyderabad-share slider and watch which world you're in.</p>
 
       <div class="split-grid">
         <div class="panel-card reveal">
@@ -1986,7 +2067,7 @@ header .wrap{width:min(1280px,100% - 32px)}
           <details><summary>“Uber can copy this tomorrow. What's your moat? Why do drivers switch?”<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div class="a"><span class="q">Founder:</span> Airport pickup rights, flight-bank matching and corridor density — not the app. Drivers switch for a guaranteed airport queue, an earnings floor for the first 100 per city, 85% of the fare shown per trip, and no empty return leg. Speed plus airport partnership is the moat; we say so openly.</div></details>
           <details><summary>“Unit economics batao. Vizag commission is ~₹108 a pool — bachta kya hai?”<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="a"><span class="q">Founder:</span> Correct — Vizag is the pilot, Hyderabad is the money: ₹520 × 3 = ₹1,560 a pool, ₹234 commission at 15%. Break-even is ~400 pools/day blended, modelled above with the sliders. Convenience fee, Priority Pool, Plus subscriptions and corporate contracts are margin on top, not the base case.</div></details>
+            <div class="a"><span class="q">Founder:</span> Correct — Vizag is the pilot, Hyderabad is the money: ₹520 × 3 = ₹1,560 a pool, ₹234 commission at 15%. Break-even is ~578 pools/day at an equal Vizag/Hyderabad mix in the detailed model — ~400 only with a Hyderabad-heavy mix and full 3-seat pools; both are modelled above with the sliders, and we pitch the honest one. Convenience fee, Priority Pool, Plus subscriptions and corporate contracts are margin on top, not the base case.</div></details>
           <details><summary>“Airport permission hai? Without it you're a WhatsApp group with an app.”<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div class="a"><span class="q">Founder:</span> Agreed — Phase 0 opens the conversation, then a formal proposal to VTZ/HYD airport authorities with revenue share, dedicated bays and congestion reporting. No pickup rights, no launch — that discipline is exactly what makes the asset valuable later.</div></details>
           <details><summary>“1 am, a woman alone, strangers in a cab, unknown brand. Why trust you over Uber?”<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -2039,7 +2120,7 @@ header .wrap{width:min(1280px,100% - 32px)}
           <ul>
             <li>Cold start — no drivers, no passengers<span>Supply first: earnings guarantee for first 100 drivers/city; partnership CAC, not ads.</span><span class="status now">In plan</span></li>
             <li>Uber/Ola copy + price war<span>Airport rights, corridor density and Telugu trust as moat; speed over scale.</span><span class="status watch">Monitored</span></li>
-            <li>Thin Vizag economics, cash burn<span>Vizag = pilot, Hyderabad = revenue; break-even modelled at ~400 pools/day.</span><span class="status now">In plan</span></li>
+            <li>Thin Vizag economics, cash burn<span>Vizag = pilot, Hyderabad = revenue; break-even ~578 pools/day at equal city mix (~400 only if Hyderabad-heavy) — see investor correction.</span><span class="status now">In plan</span></li>
             <li>Driver churn &amp; incentive wars<span>85% share, queue fairness, quests, dead-km pay, rating fairness.</span><span class="status now">Built in</span></li>
             <li>Payment fraud, chargebacks, fake pools<span>Idempotent payments, commission only on completed pools, fraud detection.</span><span class="status now">Built in</span></li>
             <li>Seasonality, flight cuts, cyclones<span>Weather disruption mode, mass reschedule, honest ETAs, two-city balance.</span><span class="status now">Built in</span></li>
@@ -2075,6 +2156,10 @@ header .wrap{width:min(1280px,100% - 32px)}
             <div class="a">Draft placeholder for the pre-launch concept: eligibility, booking and pool-formation rules, fare and payment terms, cancellation/no-show fees, driver partner terms, liability and insurance scope, dispute resolution under Indian law, and governing jurisdiction (Visakhapatnam / Hyderabad). Final terms will be published here before any commercial booking is accepted.</div></details>
           <details class="reveal"><summary>Privacy policy — placeholder (DPDP)<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div class="a">Draft placeholder: what we collect (phone, PNR/flight, drop location, trip records), why, how long we keep it, and your DPDP rights — access, correction, deletion and grievance redressal. Location and PNR data are never sold; arrival-demand insights for partners are anonymised and aggregated. Final policy and grievance officer details will be published before launch.</div></details>
+          <details class="reveal"><summary>Driver partner agreement (summary)<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="a">Draft summary for the pre-launch concept: drivers join as independent partners keeping 85% of every pool fare with a per-trip breakup and weekly payouts; KYC, licence/RC/insurance/permit validity and vehicle inspection are conditions of staying online; queue fairness, fatigue caps and the meet-pillar SOP are contractual, not optional; the first-100 earnings guarantee, dead-km compensation and cash-reconciliation rules are written into the agreement; deactivation requires a stated reason with a human appeals process; TDS and GST treatment are shown on every payout statement. The full agreement, in English and తెలుగు, is signed at onboarding — no driver is onboarded on a verbal promise.</div></details>
+          <details class="reveal"><summary>Grievance, nodal officer &amp; consumer protection<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="a">Before commercial launch FlightPool will publish a named grievance officer and nodal contact (name, email, phone, working hours) for passenger, driver and DPDP complaints, with acknowledgement and resolution timelines under Indian consumer-protection and IT rules. Until then, every policy on this page is labelled a draft summary, fares are indicative, and no booking or payment is accepted — nothing here asks for your money on the strength of a placeholder.</div></details>
         </div>
       </div>
     </div>
@@ -2179,7 +2264,7 @@ header .wrap{width:min(1280px,100% - 32px)}
 
         <details class="reveal">
           <summary>Is FlightPool raising money? What are the unit economics?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="a">The illustrative pitch is ₹50 lakh to secure airport partnerships, guarantee early driver earnings and prove 1,000 paid pools. A Vizag pool earns ~₹108 commission, a Hyderabad pool ~₹234 at 15%; break-even is modelled at ~400 pools/day. Full model, CAC logic and Shark Tank Q&amp;A are in the <a href="#investors">investor section</a>. No traction is claimed — targets are labelled as targets.</div>
+          <div class="a">The illustrative pitch is ₹50 lakh to secure airport partnerships, guarantee early driver earnings and prove 1,000 paid pools. A Vizag pool earns ~₹108 commission, a Hyderabad pool ~₹234 at 15%; break-even is ~578 pools/day at an equal Vizag/Hyderabad mix in the detailed model (~400 only Hyderabad-heavy). Full model, CAC logic and Shark Tank Q&amp;A are in the <a href="#investors">investor section</a>. No traction is claimed — targets are labelled as targets.</div>
         </details>
         <details class="reveal">
           <summary>What are the biggest risks — safety, licence, copyright?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -2193,6 +2278,68 @@ header .wrap{width:min(1280px,100% - 32px)}
           <summary>How do referral, Priority Pool and corporate billing work?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
           <div class="a">Refer a friend and you both get ₹100 off a pool. Priority Pool (+₹50) puts you first in the matching queue. Companies get GST invoices, monthly billing and travel-policy controls.</div>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT, TELUGU FAQ, SOPs, APP-STORE LISTING -->
+  <section id="support" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Support &amp; help</span>
+        <h2>Help in తెలుగు, English and हिन्दी — with published response times</h2>
+        <p class="lede">Support is a product feature, not a mailbox. Every request type has a service-level target, and the common questions are answered in Telugu first, because that's who lands at VTZ.</p>
+      </div>
+      <div class="split-grid" style="margin-top:0">
+        <div class="panel-card reveal">
+          <span class="pill pill-green">Support SLA</span>
+          <h3 style="margin-top:12px">How fast a human answers</h3>
+          <div class="fare-rows">
+            <div><span>SOS / safety emergency</span><b>&lt; 1 minute</b></div>
+            <div><span>Live-trip problem (driver, pillar, OTP)</span><b>&lt; 5 minutes</b></div>
+            <div><span>Payment, refund, double-charge</span><b>&lt; 1 hour</b></div>
+            <div><span>Lost &amp; found</span><b>Same day</b></div>
+            <div><span>General question</span><b>&lt; 24 hours</b></div>
+            <div class="total"><span>Channels</span><b>In-app chat · WhatsApp · phone IVR · email</b></div>
+          </div>
+          <p>Telugu-speaking desk for VTZ/HYD, Hindi and English alongside. Reach us at <a href="mailto:help@flightpool.in">help@flightpool.in</a>, drivers at <a href="mailto:drivers@flightpool.in">drivers@flightpool.in</a> — a support phone/WhatsApp number is published at pilot launch.</p>
+          <h3 style="margin-top:22px">Lost &amp; found — a chain, not a shrug</h3>
+          <p>Report from your trip receipt; the driver drops the item at the airport hub the same shift; you track it in-app through hub check-in to courier dispatch and door delivery. Every handover is logged against your trip, and unclaimed items follow the airport's lost-property process after 30 days.</p>
+        </div>
+        <div class="panel-card reveal">
+          <span class="pill pill-orange">తెలుగు FAQ</span>
+          <h3 style="margin-top:12px">తరచుగా అడిగే ప్రశ్నలు</h3>
+          <div class="faq" style="max-width:none;margin-top:14px">
+            <details><summary>నా ఫ్లైట్ ఆలస్యమైతే ఏమవుతుంది?</summary><div class="a">ఏమీ కాదు. మీ ఫ్లైట్‌ను మేము లైవ్‌గా ట్రాక్ చేస్తాం, కాబట్టి మీ పూల్ మరియు డ్రైవర్ మీరు నిజంగా దిగిన సమయానికి మారుతారు. వెయిటింగ్ ఛార్జీ లేదు, మళ్లీ బుక్ చేయాల్సిన అవసరం లేదు.</div></details>
+            <details><summary>సహ-ప్రయాణికుల కోసం ఎంతసేపు వేచి ఉండాలి?</summary><div class="a">మీ ఫ్లైట్ నుండే పూల్ ఏర్పడుతుంది, కాబట్టి అందరూ కొన్ని నిమిషాల్లోనే పికప్ పాయింట్‌కు చేరుకుంటారు. 15 నిమిషాల్లో పూల్ ఏర్పడకపోతే, పూల్ ధరకే సోలో క్యాబ్ లేదా పూర్తి రీఫండ్ — మీ ఇష్టం.</div></details>
+            <details><summary>నేను ఎవరితో ప్రయాణిస్తాను? సురక్షితమేనా?</summary><div class="a">మీ ఫ్లైట్‌లోని ప్రయాణికులతోనే — PNR మరియు ఫోన్ OTPతో ధృవీకరించబడినవారు, పేర్లు మరియు రేటింగ్‌లు ముందే కనిపిస్తాయి. డ్రైవర్లు KYC చెక్ చేయబడతారు, ప్రతి ట్రిప్‌లో లైవ్ ట్రాకింగ్, SOS మరియు ఇన్సూరెన్స్ ఉంటాయి.</div></details>
+            <details><summary>నా సామాను (లగేజ్) సరిపోతుందా?</summary><div class="a">బుక్ చేసేటప్పుడు మీ బ్యాగుల సంఖ్య చెప్పండి. కారిడార్‌తో పాటు బూట్ స్పేస్ బట్టి కూడా పూల్ మ్యాచ్ అవుతుంది — పెద్ద పూల్‌కు 6–7 సీటర్ కారు వస్తుంది.</div></details>
+            <details><summary>చెల్లింపు ఎలా? ధర ఎలా పంచుకుంటారు?</summary><div class="a">మీ వాటా బోర్డ్ చేయడానికి ముందే చూపించి లాక్ చేస్తాం — సర్జ్ లేదు, టోల్‌లు కలిసే ఉంటాయి. ట్రిప్ తర్వాత UPI, కార్డ్ లేదా వాలెట్‌తో చెల్లించండి; ఎవరి దగ్గరా నగదు వసూలు చేయాల్సిన అవసరం లేదు.</div></details>
+            <details><summary>అమ్మానాన్నల కోసం బుక్ చేయవచ్చా?</summary><div class="a">అవును — నేమ్ బోర్డ్ మీట్ &amp; గ్రీట్, తెలుగులో డ్రైవర్ కాల్, సామాను సహాయం, మీకు లైవ్ ట్రాకింగ్. వారికి యాప్ కూడా అవసరం లేదు: WhatsApp బుకింగ్ సరిపోతుంది.</div></details>
+          </div>
+        </div>
+      </div>
+      <div class="split-grid">
+        <div class="panel-card reveal">
+          <span class="pill pill-blue">Meet-point SOP</span>
+          <h3 style="margin-top:12px">From baggage belt to pillar, step by step</h3>
+          <p>1) Flight lands → pool members get belt and pillar by push/WhatsApp. 2) Driver checks into the holding bay and joins the queue. 3) Pool locks → driver moves to the numbered arrivals pillar, name board up for meet-&amp;-greet bookings. 4) Each passenger confirms with OTP — nobody boards the wrong cab. 5) Pillar wait is capped at 3 minutes for a late co-passenger; the pool leaves on time and the late passenger is rematched free. 6) Drops happen in corridor order, exact pin each time. Airport-ops staff audit pillar discipline in the first 30 days at VTZ — forward-deployed, fixing friction the same day.</p>
+        </div>
+        <div class="panel-card reveal">
+          <span class="pill pill-orange">Incident playbook</span>
+          <h3 style="margin-top:12px">After SOS, not just SOS</h3>
+          <p>One tap freezes the trip record, alerts support in under a minute, shares live location with your emergency contacts (and police if needed), and preserves route, chat and OTP evidence for insurance. Trip recording happens only with clear prior consent — never silently. Women-only pools are enforced with verified accounts, not a toggle anyone can flip. After any incident: a human follow-up within 24 hours, insurance-claim help with the preserved record, driver/co-passenger review with appeal rights, and a written outcome to the person who reported it. Safety audits and driver background re-checks run on a fixed cadence, not after headlines.</p>
+        </div>
+      </div>
+      <div class="light-panel reveal">
+        <span class="pill pill-blue">App-store listing — ready for pilot</span>
+        <h3 style="font-size:1.45rem;margin-top:12px">Play Store &amp; App Store, prepared before launch</h3>
+        <p><b>Listing copy:</b> “FlightPool — Pool your airport cab. Landing in Vizag or Hyderabad? Share one cab with passengers from your own flight, split the fare, skip the surge. PNR-verified co-passengers, 15-minute pool guarantee, women-only pools, per-trip insurance, తెలుగు / English / हिन्दी.” <b>Screenshots:</b> the real one-step flow — flight search, GITAM exact drop, wait-vs-save, live tracking, OTP offline pass — no mockup screens the app doesn't have. <b>Keywords:</b> airport cab Vizag, Hyderabad airport taxi, cab sharing, VTZ, HYD, pool cab.</p>
+        <p><b>Data-safety / privacy labels:</b> phone number, flight/PNR and trip location collected for booking and safety; location only during trips; no data sold; deletion available in-app — declared identically on Google Play Data Safety and Apple privacy nutrition labels, matching the DPDP privacy policy above. <b>Release order:</b> website first (you're here), installable PWA pilot for VTZ + HYD, then native Play Store and App Store listings after the first 100 real pools — with in-app review prompts only after a completed, on-time pool.</p>
+        <ul class="checklist">
+          <li>Listing title, copy &amp; keywords</li><li>Real-flow screenshots</li><li>Play Data Safety declaration</li>
+          <li>Apple privacy labels</li><li>Accessibility statement (large text, screen reader)</li><li>Review prompt after good pools only</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -2280,7 +2427,10 @@ header .wrap{width:min(1280px,100% - 32px)}
           <li><a href="mailto:drivers@flightpool.in">drivers@flightpool.in</a></li>
           <li><a href="mailto:partners@flightpool.in">partners@flightpool.in</a></li>
           <li><a href="mailto:invest@flightpool.in">invest@flightpool.in</a></li>
-          <li><a href="#risks">Safety policy · Terms · Privacy</a></li>
+          <li><a href="#risks">Safety policy · Terms · Privacy · Driver agreement</a></li>
+          <li><a href="#security">Security &amp; firewall</a></li>
+          <li><a href="#operations">Driver app &amp; admin</a></li>
+          <li><a href="#support">Support &amp; తెలుగు FAQ</a></li>
         </ul>
       </div>
     </div>
