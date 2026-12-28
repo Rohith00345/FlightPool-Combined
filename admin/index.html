@@ -396,6 +396,9 @@ details.qa p b{color:var(--ink)}
     <section class="panel" id="panel-compliance" aria-label="Compliance and partnerships"></section>
     <section class="panel" id="panel-investor" aria-label="Investor metrics and Shark Tank readiness"></section>
     <section class="panel" id="panel-risks" aria-label="Risk register and incident management"></section>
+    <section class="panel" id="panel-org" aria-label="Organisation 27 teams"></section>
+    <section class="panel" id="panel-marketing" aria-label="Marketing and growth"></section>
+    <section class="panel" id="panel-security" aria-label="Security firewall and hacker protection"></section>
   </main>
 </div>
 
@@ -688,7 +691,10 @@ var SECTIONS=[
   {id:"fleet",label:"Fleet Portal",labelTe:"ఫ్లీట్ పోర్టల్",group:"Partners",groupTe:"భాగస్వాములు",eyebrow:"Partner view · Fleet Vendors",eyebrowTe:"భాగస్వామి వీక్షణ · ఫ్లీట్ విక్రేతలు",sub:"What a cab vendor sees: their cars, drivers, utilisation and payouts.",subTe:"క్యాబ్ విక్రేత చూసేది: వారి కార్లు, డ్రైవర్లు, వినియోగం మరియు చెల్లింపులు."},
   {id:"compliance",label:"Compliance & Partnerships",labelTe:"కంప్లయన్స్ & భాగస్వామ్యాలు",group:"Partners",groupTe:"భాగస్వాములు",eyebrow:"Legal & partnerships",eyebrowTe:"చట్టపరమైన & భాగస్వామ్యాలు",sub:"DPDP privacy and data retention, AP/Telangana licence tracker, partnership pipeline, trademark and domain checklist.",subTe:"DPDP గోప్యత మరియు డేటా నిలుపుదల, AP/తెలంగాణ లైసెన్స్ ట్రాకర్, భాగస్వామ్య పైప్‌లైన్, ట్రేడ్‌మార్క్ మరియు డొమైన్ చెక్‌లిస్ట్."},
   {id:"investor",label:"Investor & Shark Tank",labelTe:"పెట్టుబడిదారు & షార్క్ ట్యాంక్",group:"Investor & Risk",groupTe:"పెట్టుబడి & ప్రమాదం",eyebrow:"Investor metrics · VTZ + HYD",eyebrowTe:"పెట్టుబడిదారు కొలమానాలు · VTZ + HYD",sub:"CAC, LTV, pools/day, match rate, burn, break-even and acquisition readiness — the numbers a Shark would demand.",subTe:"CAC, LTV, రోజుకు పూల్‌లు, మ్యాచ్ రేటు, బర్న్, బ్రేక్-ఈవెన్ మరియు కొనుగోలు సిద్ధత."},
-  {id:"risks",label:"Risk Register & Incidents",labelTe:"ప్రమాద నమోదు & సంఘటనలు",group:"Investor & Risk",groupTe:"పెట్టుబడి & ప్రమాదం",eyebrow:"Risk mitigation · Safety, legal, IP, business, tech, reputation",eyebrowTe:"ప్రమాద తగ్గింపు",sub:"Every risk with severity, owner and mitigation status — plus live incident management for Vizag and Hyderabad.",subTe:"ప్రతి ప్రమాదం తీవ్రత, యజమాని మరియు తగ్గింపు స్థితితో — ప్లస్ లైవ్ సంఘటన నిర్వహణ."}
+  {id:"risks",label:"Risk Register & Incidents",labelTe:"ప్రమాద నమోదు & సంఘటనలు",group:"Investor & Risk",groupTe:"పెట్టుబడి & ప్రమాదం",eyebrow:"Risk mitigation · Safety, legal, IP, business, tech, reputation",eyebrowTe:"ప్రమాద తగ్గింపు",sub:"Every risk with severity, owner and mitigation status — plus live incident management for Vizag and Hyderabad.",subTe:"ప్రతి ప్రమాదం తీవ్రత, యజమాని మరియు తగ్గింపు స్థితితో — ప్లస్ లైవ్ సంఘటన నిర్వహణ."},
+  {id:"org",label:"Organisation · 27 Teams",labelTe:"సంస్థ · 27 బృందాలు",group:"Company",groupTe:"కంపెనీ",eyebrow:"Company · Ola / Rapido / Uber-style org",eyebrowTe:"కంపెనీ · సంస్థ నిర్మాణం",sub:"All 27 teams — mandate, KPI and first hire for each. Functions first, headcount only when KPI gates are hit.",subTe:"అన్ని 27 బృందాలు — ప్రతిదానికి విధి, KPI మరియు మొదటి నియామకం."},
+  {id:"marketing",label:"Marketing & Growth",labelTe:"మార్కెటింగ్ & వృద్ధి",group:"Company",groupTe:"కంపెనీ",eyebrow:"Growth · VTZ + HYD",eyebrowTe:"వృద్ధి · VTZ + HYD",sub:"CAC calculator, channels, campaigns and the 90-day launch calendar for Vizag and Hyderabad.",subTe:"CAC కాలిక్యులేటర్, ఛానెల్‌లు, ప్రచారాలు మరియు 90-రోజుల ప్రారంభ క్యాలెండర్."},
+  {id:"security",label:"Security & Firewall",labelTe:"భద్రత & ఫైర్‌వాల్",group:"Company",groupTe:"కంపెనీ",eyebrow:"Security · Hacker protection",eyebrowTe:"భద్రత · హ్యాకర్ రక్షణ",sub:"Firewall/WAF, DDoS and rate limits, OTP abuse, encryption, access control, backups and audit log.",subTe:"ఫైర్‌వాల్/WAF, DDoS మరియు రేట్ పరిమితులు, OTP దుర్వినియోగం, ఎన్‌క్రిప్షన్, యాక్సెస్ నియంత్రణ, బ్యాకప్‌లు మరియు ఆడిట్ లాగ్."}
 ];
 var current="overview";
 function badgeFor(id){
@@ -700,6 +706,7 @@ function badgeFor(id){
   if(id==="finance")return gstInvoices.filter(function(g){return g.status==="pending"}).length;
   if(id==="compliance")return deletionRequests.filter(function(d){return d.status==="open"}).length;
   if(id==="risks")return riskRegister.filter(function(r){return r.severity==="critical"&&r.status!=="mitigated"}).length+incidents.filter(function(i){return i.status!=="closed"&&i.status!=="resolved"}).length;
+  if(id==="security")return threats.filter(function(t){return t.status==="open"}).length;
   if(id==="support")return tickets.filter(function(t){return t.status==="open"}).length+sosAlerts.filter(function(a){return a.status==="active"}).length;
   return null;
 }
@@ -1968,7 +1975,7 @@ RENDER.compliance=function(){
     a.status="paid";toast(inr(a.due)+" paid to "+a.agent+" (demo)");RENDER.compliance()})});
 };
 /* ---------- Investor & Shark Tank ---------- */
-var investorModel={poolsPerDay:186,commissionPerPool:95,fixedMonthly:1140000};
+var investorModel={poolsPerDay:186,commissionPerPool:100,fixedMonthly:1734000}; /* 1734000/(100*30)=578 pools/day break-even at equal VTZ/HYD mix */
 var poolsTrend=[{label:"Mon",v:142},{label:"Tue",v:151},{label:"Wed",v:158},{label:"Thu",v:166},{label:"Fri",v:189},{label:"Sat",v:204},{label:"Sun",v:197},{label:"Mon",v:161},{label:"Tue",v:170},{label:"Wed",v:176},{label:"Thu",v:183},{label:"Fri",v:198},{label:"Sat",v:212},{label:"Today",v:186}];
 var cacChannels=[
   {channel:"Travel agent / hotel QR",cac:30,share:38,note:"₹30–40 per pooled rider, paid only on ride"},
@@ -1989,7 +1996,7 @@ var readiness=[
 var sharkQA=[
   {q:"Namita: “CAC? Airport passengers don't repeat weekly.”",a:"We don't buy users. <b>Travel agents, hotel desks, airline QR and the arrivals board</b> — blended CAC ₹62, paid only when a rider pools. Every flight bank is fresh demand, daily."},
   {q:"Aman: “Uber copies this tomorrow. Moat?”",a:"<b>Airport rights + flight-bank matching + corridor density.</b> Uber optimises city rides; pooling needs meet points, luggage logic, PNR verification and a driver queue. Drivers stay for the earnings floor and no dead return trips."},
-  {q:"Peyush: “Unit economics batao. Bachta kya hai?”",a:"Hyderabad is the money: <b>₹525 × 3 riders, 15% commission ≈ ₹236/pool</b> before support, insurance and gateway. Vizag fares are thin — it is the pilot, HYD pays. Break-even ≈ 400 pools/day across both cities (calculator below)."},
+  {q:"Peyush: “Unit economics batao. Bachta kya hai?”",a:"Hyderabad is the money: <b>₹525 × 3 riders, 15% commission ≈ ₹236/pool</b> before support, insurance and gateway. Vizag fares are thin — it is the pilot, HYD pays. Break-even ≈ 578 pools/day at an equal Vizag/HYD mix; ~400 only with a HYD-heavy mix or 3 seats filled per pool (calculator below)."},
   {q:"Anupam: “Airport permission hai?”",a:"Honestly: <b>not yet — that is Phase 1.</b> Formal proposal with revenue share to VTZ/HYD authorities. No launch without pickup rights; the LOI tracker lives in Compliance."},
   {q:"Vineeta: “1am, woman alone, strangers, unknown brand — trust?”",a:"<b>PNR-verified co-passengers, women-only pool, live trip share, SOS with incident playbook, per-trip insurance, driver KYC.</b> Safer than a random airport taxi — and the risk register tracks every failure mode."},
   {q:"Verdict: “Come back with airport LOI + 1,000 paid pools.”",a:"Accepted as the gate. <b>Build to be bought or profitable — same work.</b> Like Blinkit/Zepto forced Swiggy/Zomato to acquire, owning VTZ+HYD airport pooling deeply makes FlightPool buyable by Uber/Ola/Rapido, MakeMyTrip/Ixigo, IndiGo or the airport operators."}
@@ -2012,13 +2019,13 @@ RENDER.investor=function(){
       kpi("Match rate","81%","p90 wait 11 min","up",81)+
       kpi("Blended CAC","₹62","partnership-led","up",72)+
       kpi("LTV (contribution)","₹420","LTV / CAC 6.8×","up",65)+
-      kpi("Monthly net burn","₹6.1L","fixed cost minus contribution","down",38)+
-      kpi("Break-even","400/day",Math.round(186/400*100)+"% of the way there","flat",46)+
+      kpi("Monthly net burn","₹11.8L","fixed cost minus contribution","down",38)+
+      kpi("Break-even","578/day",Math.round(186/578*100)+"% of the way there · equal VTZ/HYD mix","flat",32)+
     "</div>"+
     '<div class="grid-2"><div>'+
     '<div class="card"><h3>Pools per day — last 14 days</h3><p class="hint">Weekend flight banks peak; HYD carries volume, Vizag carries learning.</p>'+
       barChart(poolsTrend,{label:"Pools per day, last 14 days",step:50,everyLabel:true})+
-      '<p class="chart-note">Target line in the pitch: 400 pools/day = break-even at current commission and fixed costs.</p></div>'+
+      '<p class="chart-note">Honest target: 578 pools/day = break-even at an equal VTZ/HYD mix. 400/day only works HYD-heavy or with 3 seats filled — state the mix in the pitch.</p></div>'+
     '<div class="card" id="inv-economics"><h3>Unit economics per pool</h3>'+
     '<div class="table-wrap" style="box-shadow:none"><table><thead><tr><th>City</th><th>Fare × riders</th><th>Commission 15%</th><th>Costs / pool</th><th>Contribution</th></tr></thead><tbody>'+
       "<tr>"+td("City",'<span class="main-line">Hyderabad HYD</span><small>HITEC / Gachibowli corridors</small>')+td("Fare","₹525 × 3 = ₹1,575","num")+td("Commission","₹236","num")+td("Costs","₹74 support+insurance+gateway","num")+td("Contribution",pill("+₹162","green"))+"</tr>"+
@@ -2038,7 +2045,7 @@ RENDER.investor=function(){
       '<dt>Gap to break-even</dt><dd>'+(gap>0?inr(gap)+" short":inr(-gap)+" surplus")+'</dd>'+
       '<dt>Break-even pools/day</dt><dd>'+breakEvenPools+'</dd></dl>'+
       '<div class="gate"><i class="'+(m.poolsPerDay>=breakEvenPools?"":"short")+'" style="width:'+Math.min(100,Math.round(m.poolsPerDay/breakEvenPools*100))+'%"></i></div>'+
-      '<p class="chart-note">'+Math.round(m.poolsPerDay/breakEvenPools*100)+'% of break-even volume. HYD-first revenue, Vizag-first learning — do not split focus equally.</p></div>'+
+      '<p class="chart-note">'+Math.round(m.poolsPerDay/breakEvenPools*100)+'% of break-even volume (578/day at equal mix). HYD-first revenue, Vizag-first learning — do not split focus equally.</p></div>'+
     '<div class="card" id="inv-readiness"><h3>Acquisition-readiness scorecard</h3>'+
     '<p class="hint">The Blinkit ending: prove the niche, own the airport asset, make giants fear losing airport passengers. Overall <b>'+readyScore+' / 100</b> today.</p>'+
     readiness.map(function(r){
@@ -2138,6 +2145,212 @@ RENDER.risks=function(){
     cityFilter=$("#incCity").value;$("#cityFilter").value=cityFilter;
     toast("Incident logged — owner paged (demo)");renderNav();RENDER.risks()});
 };
+
+/* ---------- Organisation · 27 teams ---------- */
+var TEAMS=[
+["Engineering","Backend Engineering","Bookings, pool matching, payments and driver assignment APIs","p95 API < 300 ms · uptime 99.9%","First hire: senior backend engineer"],
+["Engineering","Mobile App (Rider + Driver)","One-step journey flow, live tracking, OTP boarding, SOS","Crash-free 99.5% · store rating 4.5+","First hire: React Native / Flutter dev"],
+["Engineering","Web & PWA","Website first, installable PWA, SEO for flight corridors","Install conversion · LCP < 2.5 s","Founder + contractor initially"],
+["Engineering","QA & Automation","Playwright E2E (incl. GITAM drop), API tests, release gates","42+ tests green · zero P0 escapes","Rohith-led — SDET strength"],
+["Engineering","DevOps / SRE","CI/CD, Docker, monitoring, backups, incident response","Deploy daily · MTTR < 30 min","First hire after 100 pools/day"],
+["Engineering","Data Engineering","Analytics events, funnel/CAC/LTV, flight-bank forecast","Dashboards fresh < 1 hr","Shared with ML initially"],
+["Engineering","ML & Pricing","Demand forecast per flight bank, surge within caps, ETA","Match rate 81% → 90%","Data engineer doubles up"],
+["Engineering","Security Engineering","Firewall/WAF, pen tests, DPDP, fraud signals","Zero critical findings open > 7 days","External audit + founder"],
+["Product","Product Management","PRD, roadmap, KPI dashboard, city-launch gates","Pools/day · match rate","Founder as PM until seed"],
+["Product","UI/UX Design","Sky-blue design system, boarding-pass cards, pinned CTA","Booking completion 65%+","Contract designer"],
+["Product","User Research","Airport intercepts VTZ/HYD, driver interviews, Telugu testing","10 interviews / month","PM-led initially"],
+["Operations","City Ops — Visakhapatnam VTZ","Corridors, meet points, evening bank staffing","VTZ pools/day · wait p90","City lead = first ops hire"],
+["Operations","City Ops — Hyderabad HYD","HITEC/Gachibowli corridors, ORR toll handling","HYD pools/day · contribution","City lead hire #2"],
+["Operations","Driver Supply","Recruitment, KYC, training, earnings floor, retention","Online drivers per bank","Fleet vendors first"],
+["Operations","Airport Ops","Pickup bays, arrivals board, airport authority liaison","LOI signed VTZ + HYD","Founder-led"],
+["Operations","Support CX","Tickets, Telugu desk, SOS ack < 1 min, lost & found","CSAT 4.6+ · SLA met 95%","2 agents + Telugu desk"],
+["Operations","Trust & Safety","Women-only verification, fraud, appeals, incident playbook","SOS ack < 1 min · fraud < 0.5%","Safety lead hire"],
+["Operations","Quality","Trip audits, rating fairness, mystery rides","Rating fairness appeals < 2%","Ops-shared"],
+["Business","Growth & Marketing","Agent/hotel QR, referrals, CAC discipline, 90-day calendar","Blended CAC ≤ ₹62","Growth lead after LOI"],
+["Business","Partnerships","Airlines, hotels, travel agents, GITAM/campus, corporates","Partner bookings share 60%+","Founder-led"],
+["Business","Corporate Sales","GST invoicing, employee airport transfers, monthly billing","Corporate pools / month","After HYD density"],
+["Business","PR & Brand","Mana Vizag creators, launch PR, safety storytelling","Earned reach · brand search","Freelance PR"],
+["Finance","FP&A","Unit economics, break-even 578 tracker, burn, fundraising","Runway months · contribution/pool","CA + founder"],
+["Finance","Payments & Risk","UPI/cards, refunds, chargebacks, driver payouts, GST/TDS","Payout on time 100%","Finance ops hire"],
+["Legal, HR & Strategy","Legal & Compliance","Aggregator licence AP/Telangana, DPDP, driver agreements","Licences filed · zero notices","Transport lawyer on retainer"],
+["Legal, HR & Strategy","People / HR","Hiring gates, driver-partner onboarding, culture","Time-to-hire · attrition","Founder until 15 staff"],
+["Legal, HR & Strategy","Strategy & Founder Office","Metro expansion gates, acquisition readiness, Shark Tank","578 pools/day gate","Rohith"]
+];
+var orgFilter="All", orgQuery="";
+RENDER.org=function(){
+  var depts=["All","Engineering","Product","Operations","Business","Finance","Legal, HR & Strategy"];
+  var list=TEAMS.filter(function(t){return (orgFilter==="All"||t[0]===orgFilter)&&
+    (t[1]+" "+t[2]).toLowerCase().indexOf(orgQuery.toLowerCase())>=0});
+  $("#panel-org").innerHTML=
+    anchors([["org-teams",L("27 teams","27 బృందాలు")],["org-rituals",L("Rituals & gates","ఆచారాలు & గేట్లు")]])+
+    '<div class="stat-strip">'+
+    [["27",L("teams · 6 functions","బృందాలు · 6 విభాగాలు")],["8",L("engineering teams","ఇంజనీరింగ్ బృందాలు")],
+     ["7",L("operations teams","కార్యకలాపాల బృందాలు")],["578/day",L("break-even gate before metro hiring","మెట్రో నియామకానికి ముందు బ్రేక్-ఈవెన్ గేట్")]]
+     .map(function(x){return '<div class="kpi"><div class="k-value">'+x[0]+'</div><div class="k-delta flat">'+x[1]+'</div></div>'}).join("")+"</div>"+
+    '<div class="toolbar"><div class="chips">'+depts.map(function(d){
+      return '<button type="button" class="chip'+(orgFilter===d?" active":"")+'" data-dept="'+esc(d)+'">'+esc(d)+
+      " ("+(d==="All"?TEAMS.length:TEAMS.filter(function(t){return t[0]===d}).length)+")</button>"}).join("")+"</div>"+
+    '<span class="spacer"></span><input type="search" id="orgSearch" placeholder="'+L("Search teams…","బృందాలను వెతకండి…")+
+    '" value="'+esc(orgQuery)+'" aria-label="Search teams"></div>'+
+    '<div class="card" id="org-teams"><h3>'+L("All 27 teams","అన్ని 27 బృందాలు")+" · "+list.length+" "+L("shown","చూపబడ్డాయి")+'</h3>'+
+    '<p class="hint">'+L("How Ola/Rapido/Uber are organised, scaled to a lean launch: functions first, headcount only when KPI gates hit.",
+      "Ola/Rapido/Uber తరహా నిర్మాణం, లీన్ ప్రారంభానికి అనుగుణంగా.")+"</p>"+
+    (list.length?list.map(function(t,i){
+      return '<div class="rule-row"><div><b>'+esc(t[1])+'</b> '+pill(t[0],"blue")+
+      '<span>'+esc(t[2])+'</span><span><b>KPI:</b> '+esc(t[3])+" · "+esc(t[4])+"</span></div>"+
+      '<div class="ctl"><button class="btn small" type="button" data-team="'+esc(t[1])+'">'+L("Owner & ritual","యజమాని & ఆచారం")+"</button></div></div>"}).join("")
+      :'<div class="empty"><b>'+L("No teams match","సరిపోయే బృందాలు లేవు")+"</b>"+L("Clear the search or pick another function.","వెతుకులాట తుడిచేయండి.")+"</div>")+
+    "</div>"+
+    '<div class="grid-2-eq"><div class="card" id="org-rituals"><h3>'+L("Operating rituals","నిర్వహణ ఆచారాలు")+'</h3><ul class="check">'+
+    [[L("Daily ops stand-up 09:30","రోజువారీ ఆప్స్ స్టాండ్-అప్ 09:30"),L("Yesterday pools, match rate, SOS, driver supply for tonight's bank","నిన్నటి పూల్‌లు, మ్యాచ్ రేటు, SOS, డ్రైవర్ సరఫరా")],
+     [L("Weekly round table — all functions","వారపు రౌండ్ టేబుల్ — అన్ని విభాగాలు"),L("Data, DevOps, design, testing, ops, marketing decisions logged with owners","నిర్ణయాలు యజమానులతో నమోదు")],
+     [L("Monthly KPI & hiring-gate review","నెలవారీ KPI & నియామక గేట్ సమీక్ష"),L("Hire only when the gate metric is hit — no vanity headcount","గేట్ కొలమానం చేరుకున్నప్పుడే నియామకం")]]
+     .map(function(x){return '<li class="done"><span class="box">✓</span><span>'+x[0]+"<small>"+x[1]+"</small></span></li>"}).join("")+
+    '</ul></div><div class="card"><h3>'+L("Escalation ladder","ఎస్కలేషన్ నిచ్చెన")+'</h3><ul class="check">'+
+    [[L("SOS / safety","SOS / భద్రత"),L("Support → Safety lead → Founder, ack < 1 min","సపోర్ట్ → భద్రతా లీడ్ → ఫౌండర్")],
+     [L("Airport / licence","ఎయిర్‌పోర్ట్ / లైసెన్స్"),L("City Ops → Founder + lawyer, same day","సిటీ ఆప్స్ → ఫౌండర్ + న్యాయవాది")],
+     [L("Payments / refunds","చెల్లింపులు / రీఫండ్‌లు"),L("Agent ₹200 → Lead ₹1,000 → Manager ₹5,000 → Founder","ఏజెంట్ ₹200 → లీడ్ ₹1,000 → మేనేజర్ ₹5,000")]]
+     .map(function(x){return '<li class="doing"><span class="box">◐</span><span>'+x[0]+"<small>"+x[1]+"</small></span></li>"}).join("")+
+    "</ul></div></div>";
+  $all("[data-dept]").forEach(function(b){b.addEventListener("click",function(){orgFilter=b.getAttribute("data-dept");RENDER.org()})});
+  var inp=$("#orgSearch");inp.addEventListener("input",function(){orgQuery=inp.value;var pos=inp.selectionStart;RENDER.org();
+    var n=$("#orgSearch");n.focus();n.setSelectionRange(pos,pos)});
+  $all("[data-team]").forEach(function(b){b.addEventListener("click",function(){
+    var t=TEAMS.filter(function(x){return x[1]===b.getAttribute("data-team")})[0];
+    openDrawer("<h3>"+esc(t[1])+"</h3><p class='hint'>"+esc(t[0])+"</p><dl class='kv'>"+
+      "<dt>Mandate</dt><dd>"+esc(t[2])+"</dd><dt>KPI</dt><dd>"+esc(t[3])+"</dd>"+
+      "<dt>Staffing</dt><dd>"+esc(t[4])+"</dd><dt>Ritual</dt><dd>Daily stand-up · weekly round table</dd>"+
+      "<dt>Escalation</dt><dd>Team → Founder office</dd></dl>"+
+      '<button class="btn primary" type="button" id="teamOk">Done</button>');
+    $("#teamOk").addEventListener("click",closeDrawer)})});
+};
+
+/* ---------- Marketing & Growth ---------- */
+var mktModel={spend:62000,newRiders:1000,repeatTrips:6,contribution:70};
+var campaigns=[
+ {name:"Mana Vizag creator outreach",city:"VTZ",channel:"Instagram / YouTube",status:"live",cac:48,note:"Vizag-first storytelling, arrivals meet-point reels"},
+ {name:"GITAM campus exact-drop",city:"VTZ",channel:"Campus + WhatsApp",status:"live",cac:35,note:"Students landing VTZ → GITAM gate drop, semester peaks"},
+ {name:"Hotel & travel-agent QR",city:"all",channel:"Partner QR",status:"live",cac:30,note:"Paid only on pooled ride — the moat channel"},
+ {name:"Arrivals pool board + desk",city:"all",channel:"Airport OOH",status:"planned",cac:45,note:"Needs airport permission (Compliance tracker)"},
+ {name:"Parents / elderly WhatsApp booking",city:"all",channel:"WhatsApp",status:"live",cac:55,note:"No app install; Telugu-first copy"},
+ {name:"HITEC City corporate desks",city:"HYD",channel:"Corporate sales",status:"planned",cac:80,note:"GST invoicing + monthly billing"},
+ {name:"Referral ₹100 both sides",city:"all",channel:"Referral",status:"live",cac:100,note:"PNR-checked, capped, fraud queue in Trust"},
+ {name:"Paid ads test (capped)",city:"all",channel:"Meta / Google",status:"paused",cac:240,note:"Auto-pause if CAC > ₹150"}];
+var launch90=[
+ ["Days 1–30","Airport LOI push VTZ+HYD, agent/hotel QR in 50 outlets, driver supply for evening bank",true],
+ ["Days 31–60","GITAM + campus peaks, Mana Vizag creators, Telugu FAQ + WhatsApp booking push",true],
+ ["Days 61–90","HYD corporate desks, referral scale-up, 578 pools/day gate review before metros",false]];
+RENDER.marketing=function(){
+  var m=mktModel,cac=m.newRiders?m.spend/m.newRiders:0,ltv=m.repeatTrips*m.contribution;
+  var list=campaigns.filter(function(c){return cityFilter==="all"||c.city==="all"||c.city===cityFilter});
+  $("#panel-marketing").innerHTML=
+    anchors([["mkt-cac","CAC calculator"],["mkt-campaigns",L("Campaigns","ప్రచారాలు")],["mkt-90",L("90-day calendar","90-రోజుల క్యాలెండర్")]])+
+    '<div class="stat-strip">'+
+    [[inr(cac),L("blended CAC (calculator)","మిశ్రమ CAC")],[inr(ltv),L("LTV contribution","LTV సహకారం")],
+     [(cac?(ltv/cac).toFixed(1):"0")+"×","LTV / CAC"],["578/day",L("break-even gate, equal mix","బ్రేక్-ఈవెన్ గేట్")]]
+     .map(function(x){return '<div class="kpi"><div class="k-value">'+x[0]+'</div><div class="k-delta flat">'+x[1]+'</div></div>'}).join("")+"</div>"+
+    '<div class="grid-2"><div class="card" id="mkt-cac"><h3>'+L("CAC calculator","CAC కాలిక్యులేటర్")+'</h3>'+
+    '<p class="hint">'+L("Drag the levers. Partnership CAC near zero is the pitch — paid ads stay a capped test.",
+      "లివర్లు లాగండి. భాగస్వామ్య CAC దాదాపు సున్నా.")+"</p>"+
+    sliderRow("spend","Monthly spend","All channels, VTZ + HYD",m.spend,10000,300000,1000," ₹")+
+    sliderRow("newRiders","New pooled riders / month","First pooled ride, PNR-verified",m.newRiders,100,5000,50,"")+
+    sliderRow("repeatTrips","Trips per rider (lifetime)","Airport trips are infrequent — be honest",m.repeatTrips,1,20,1,"")+
+    sliderRow("contribution","Contribution / trip","After driver, support, insurance, gateway",m.contribution,20,200,5," ₹")+
+    '<dl class="kv"><dt>CAC</dt><dd>'+inr(cac)+'</dd><dt>LTV</dt><dd>'+inr(ltv)+'</dd>'+
+    '<dt>Payback</dt><dd>'+(m.contribution?Math.ceil(cac/m.contribution):0)+' trips</dd>'+
+    '<dt>Verdict</dt><dd>'+(ltv/cac>=3?pill("Healthy ≥3×","green"):pill("Fix CAC first","amber"))+"</dd></dl></div>"+
+    '<div class="card" id="mkt-90"><h3>'+L("90-day launch calendar","90-రోజుల ప్రారంభ క్యాలెండర్")+'</h3><ul class="check">'+
+    launch90.map(function(x,i){return '<li class="'+(x[2]?"done":"doing")+'"><span class="box">'+(x[2]?"✓":"◐")+
+      '</span><span><b>'+x[0]+'</b><small>'+esc(x[1])+'</small></span><span class="act">'+
+      '<button class="btn small '+(x[2]?"":"good")+'" type="button" data-90="'+i+'">'+(x[2]?L("Reopen","మళ్ళీ తెరవండి"):L("Mark done","పూర్తయింది"))+"</button></span></li>"}).join("")+
+    '</ul><p class="chart-note">'+L("All metro cities stay coming soon until the 578/day gate and airport LOIs are real.",
+      "578/రోజు గేట్ వచ్చేవరకు మెట్రో నగరాలు త్వరలోనే.")+"</p></div></div>"+
+    '<div class="card" id="mkt-campaigns"><h3>'+L("Campaigns","ప్రచారాలు")+" · "+
+    (cityFilter==="all"?L("VTZ + HYD","VTZ + HYD"):cityLabel(cityFilter))+'</h3>'+
+    '<div class="table-wrap" style="box-shadow:none"><table><thead><tr><th>Campaign</th><th>Channel</th><th>CAC</th><th>Status</th><th>Action</th></tr></thead><tbody>'+
+    list.map(function(c){var i=campaigns.indexOf(c);
+      return "<tr>"+td("Campaign",'<span class="main-line">'+esc(c.name)+"</span><small>"+esc(c.note)+"</small>")+
+      td("Channel",esc(c.channel)+(c.city==="all"?" · VTZ+HYD":" · "+c.city))+td("CAC",inr(c.cac),"num")+
+      td("Status",pill(c.status,c.status==="live"?"green":c.status==="paused"?"red":"amber"))+
+      td("Action",'<button class="btn small" type="button" data-camp="'+i+'">'+
+        (c.status==="live"?L("Pause","ఆపండి"):c.status==="paused"?L("Resume","కొనసాగించండి"):L("Launch","ప్రారంభించండి"))+"</button>")+"</tr>"}).join("")+
+    "</tbody></table></div></div>";
+  bindSliders(mktModel,{spend:" ₹",newRiders:"",repeatTrips:"",contribution:" ₹"},RENDER.marketing);
+  $all("[data-camp]").forEach(function(b){b.addEventListener("click",function(){
+    var c=campaigns[parseInt(b.getAttribute("data-camp"),10)];
+    c.status=c.status==="live"?"paused":"live";toast(c.name+" → "+c.status+" (demo)");RENDER.marketing()})});
+  $all("[data-90]").forEach(function(b){b.addEventListener("click",function(){
+    var x=launch90[parseInt(b.getAttribute("data-90"),10)];x[2]=!x[2];
+    toast(x[0]+(x[2]?" done":" reopened")+" (demo)");RENDER.marketing()})});
+};
+
+/* ---------- Security & Firewall ---------- */
+var secRules={waf:true,ddos:true,rateLimit:true,otpAbuse:true,mfa:true,encryption:true,backups:true,auditLog:true,penTest:false,bugBounty:false};
+var threats=[
+ {id:"THR-41",type:"Credential stuffing",source:"185.220.••.14",hits:"1,240 login attempts / hr",status:"open"},
+ {id:"THR-42",type:"OTP pumping",source:"+91 numbers, 1 device",hits:"86 OTPs / 10 min",status:"open"},
+ {id:"THR-43",type:"Scraping fares API",source:"45.148.••.9",hits:"9,800 req / hr, no PNR",status:"blocked"},
+ {id:"THR-44",type:"Fake driver app clone",source:"APK sideload reports",hits:"3 rider reports",status:"open"}];
+var auditLog=[
+ ["23:04","rohit (founder)","Approved KYC — Divya Sri (VTZ)","MFA ✓"],
+ ["22:47","support-lead","Refund ₹180 approved (DSP-311 queue)","MFA ✓"],
+ ["22:31","ops-hyd","Surge cap checked HYD 1.5×","MFA ✓"],
+ ["21:58","system","Nightly backup verified + restore test","Automated"]];
+var lastScan="Today 06:00 · 2 medium findings";
+RENDER.security=function(){
+  var on=Object.keys(secRules).filter(function(k){return secRules[k]}).length;
+  var score=Math.round(on/Object.keys(secRules).length*100);
+  $("#panel-security").innerHTML=
+    anchors([["sec-firewall",L("Firewall & hacker protection","ఫైర్‌వాల్ & హ్యాకర్ రక్షణ")],["sec-threats",L("Live threats","లైవ్ ముప్పులు")],["sec-audit",L("Audit log","ఆడిట్ లాగ్")]])+
+    '<div class="stat-strip">'+
+    [[score+" / 100",L("security posture score","భద్రతా స్కోరు")],
+     [threats.filter(function(t){return t.status==="open"}).length+"",L("open threats","తెరిచిన ముప్పులు")],
+     ["WAF + DDoS",L("edge protection","ఎడ్జ్ రక్షణ")],[lastScan.split("·")[0],L("last vulnerability scan","చివరి స్కాన్")]]
+     .map(function(x){return '<div class="kpi"><div class="k-value" style="font-size:21px">'+x[0]+'</div><div class="k-delta flat">'+x[1]+'</div></div>'}).join("")+"</div>"+
+    '<div class="grid-2"><div class="card" id="sec-firewall"><h3>'+L("Firewall & hacker protection","ఫైర్‌వాల్ & హ్యాకర్ రక్షణ")+'</h3>'+
+    '<p class="hint">'+L("Every layer an Ola/Uber-grade platform runs. Toggle to see the posture score move — demo only, nothing deploys.",
+      "ప్రతి పొర. టోగుల్ చేస్తే స్కోరు మారుతుంది — డెమో మాత్రమే.")+"</p>"+
+    toggleRow("waf","Web application firewall (WAF)","Blocks SQL injection, XSS and bad bots at the edge before they reach the API.",secRules.waf)+
+    toggleRow("ddos","DDoS protection","Traffic scrubbing so a flood on flight-bank night cannot take bookings down.",secRules.ddos)+
+    toggleRow("rateLimit","API rate limiting","Per-IP and per-account limits on fares, PNR lookup and booking endpoints.",secRules.rateLimit)+
+    toggleRow("otpAbuse","OTP abuse guard","Caps OTPs per number/device; blocks pumping that burns SMS budget.",secRules.otpAbuse)+
+    toggleRow("mfa","Admin MFA + role-based access","Support, ops, finance and founder roles — least privilege, MFA on every admin login.",secRules.mfa)+
+    toggleRow("encryption","Encryption in transit + at rest","TLS everywhere; PNR, phone and location encrypted at rest (DPDP).",secRules.encryption)+
+    toggleRow("backups","Backups + restore tests","Daily backups, weekly restore drill, point-in-time recovery.",secRules.backups)+
+    toggleRow("auditLog","Immutable audit log","Every refund, KYC approval and surge change logged with who + MFA.",secRules.auditLog)+
+    toggleRow("penTest","Quarterly penetration test","External pen test before metro launch; criticals fixed in 7 days.",secRules.penTest)+
+    toggleRow("bugBounty","Bug bounty","Responsible-disclosure page + rewards for verified reports.",secRules.bugBounty)+
+    '<div class="gate"><i class="'+(score>=80?"":"short")+'" style="width:'+score+'%"></i></div>'+
+    '<p class="chart-note">'+L("Last scan: ","చివరి స్కాన్: ")+esc(lastScan)+'</p>'+
+    '<button class="btn primary" type="button" id="scanBtn">'+L("Run security scan (demo)","భద్రతా స్కాన్ నడపండి (డెమో)")+"</button></div>"+
+    '<div><div class="card" id="sec-threats"><h3>'+L("Live threat feed","లైవ్ ముప్పుల ఫీడ్")+"</h3>"+
+    threats.map(function(t,i){
+      return '<div class="rule-row"><div><b>'+esc(t.id)+" · "+esc(t.type)+"</b> "+
+        pill(t.status,t.status==="open"?"red":"green")+
+        '<span>'+esc(t.source)+" · "+esc(t.hits)+"</span></div>"+
+        '<div class="ctl">'+(t.status==="open"
+          ?'<button class="btn danger small" type="button" data-block="'+i+'">'+L("Block source","మూలాన్ని బ్లాక్ చేయండి")+"</button>"
+          :'<button class="btn small" type="button" data-unblock="'+i+'">'+L("Unblock","అన్‌బ్లాక్")+"</button>")+"</div></div>"}).join("")+
+    '<p class="chart-note">'+L("Blocked sources are pushed to the WAF deny-list and logged in the audit trail.",
+      "బ్లాక్ చేసిన మూలాలు WAF డెనై-లిస్ట్‌కు వెళ్తాయి.")+"</p></div>"+
+    '<div class="card" id="sec-audit"><h3>'+L("Admin audit log","అడ్మిన్ ఆడిట్ లాగ్")+'</h3><ul class="feed">'+
+    auditLog.map(function(a){return '<li><span class="ic blue">◈</span><span><b>'+esc(a[2])+"</b><span>"+
+      esc(a[1])+" · "+esc(a[3])+"</span></span><time>"+esc(a[0])+"</time></li>"}).join("")+
+    "</ul></div></div></div>";
+  bindToggles(secRules,RENDER.security);
+  $all("[data-block]").forEach(function(b){b.addEventListener("click",function(){
+    var t=threats[parseInt(b.getAttribute("data-block"),10)];t.status="blocked";
+    auditLog.unshift(["now","rohit (founder)","Blocked "+t.id+" — "+t.type,"MFA ✓"]);
+    toast(t.id+" blocked at firewall (demo)");renderNav();RENDER.security()})});
+  $all("[data-unblock]").forEach(function(b){b.addEventListener("click",function(){
+    var t=threats[parseInt(b.getAttribute("data-unblock"),10)];t.status="open";
+    toast(t.id+" unblocked (demo)");renderNav();RENDER.security()})});
+  $("#scanBtn").addEventListener("click",function(){
+    lastScan="Just now · "+(secRules.penTest?"0 critical, 1 medium":"2 medium — enable pen test to close");
+    auditLog.unshift(["now","system","Security scan completed","Automated"]);
+    toast("Scan complete (demo): "+lastScan);RENDER.security()});
+};
+
 
 </script>
 
