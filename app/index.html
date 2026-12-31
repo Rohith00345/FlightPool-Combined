@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="description" content="Poolish — share an airport cab home from Vizag (VTZ) & Hyderabad (HYD). Compatible co-passengers, exact drop, indicative fares — final fare confirmed at launch."><meta name="theme-color" content="#7FB8E8"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta property="og:title" content="Poolish — Vizag & Hyderabad Airport Cab Sharing (VTZ · HYD)"><meta property="og:description" content="Share an airport cab home. Compatible co-passengers, exact drop, indicative fares — final fare confirmed at launch."><meta property="og:image" content="../assets/app/logo.jpg"><link rel="apple-touch-icon" href="../assets/app/logo.jpg">
+<link rel="icon" href="../assets/app/logo.jpg">
+<title>Poolish — Vizag &amp; Hyderabad Airport Cab Sharing (VTZ · HYD)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="../assets/app/app.css?v=20261231guesttheme1">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet">
+
+
+
+
+
+
+
+<!--POOLISH-THEME-HEAD--><script>try{var __poolishTheme=localStorage.getItem('poolish-theme-v1');if(__poolishTheme==='dark'||__poolishTheme==='amoled'||__poolishTheme==='light')document.documentElement.setAttribute('data-theme',__poolishTheme);}catch(e){}</script><!--/POOLISH-THEME-HEAD-->
+
+<style id="poolish-splash-logo-20261231">
+/* Poolish splash + animated main logo 2026-12-31: single controller, smooth transform/opacity only */
+.fp-splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;background:linear-gradient(180deg,var(--sky1,#8FC4EE) 0%,var(--sky2,#C9E5F8) 42%,var(--sky3,#EFF7FE) 100%);font-family:Inter,system-ui,sans-serif}
+html[data-theme="dark"] .fp-splash{background:linear-gradient(180deg,#0B2A4A,#07182E)}
+html[data-theme="amoled"] .fp-splash{background:#000}
+.fp-splash-stage{position:relative;width:min(230px,64vw)}
+.fp-splash-logo{width:100%;display:block;object-fit:contain;background:transparent;border:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 18px 34px rgba(16,60,110,.28));animation:fpSplashLogo 1.4s cubic-bezier(.22,.9,.3,1) both}
+@keyframes fpSplashLogo{from{opacity:0;transform:scale(.88) translateY(18px)}60%{opacity:1;transform:scale(1.015) translateY(0)}to{opacity:1;transform:none}}
+.fp-splash-route{position:absolute;left:-14%;right:-14%;top:-34px;height:74px;pointer-events:none;overflow:visible}
+.fp-splash-route path{fill:none;stroke:var(--blue,#1E88E5);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:5 7;stroke-dashoffset:120;animation:fpSplashRoute 1.5s .25s cubic-bezier(.22,.9,.3,1) both}
+@keyframes fpSplashRoute{to{stroke-dashoffset:0}}
+.fp-splash-plane{position:absolute;top:-40px;right:-16%;color:var(--orange,#C2410C);display:flex;animation:fpSplashPlane 1.5s .25s cubic-bezier(.22,.9,.3,1) both}
+@keyframes fpSplashPlane{from{opacity:0;transform:translate(-120px,36px) rotate(24deg) scale(.85)}to{opacity:1;transform:translate(0,0) rotate(38deg) scale(1)}}
+/* Flight lighting (founder 2026-12-31): soft plane glow + illuminated route trail as plane travels; pin pop retained. */
+.fp-splash-route .poolish-route-glow{fill:none;stroke:#FDBA74;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;opacity:.5;filter:blur(2px) drop-shadow(0 0 8px rgba(249,115,22,.8));animation:poolishRouteGlow 2.8s .25s cubic-bezier(.22,.9,.3,1) both}
+@keyframes poolishRouteGlow{0%{stroke-dashoffset:100;opacity:0}16%{opacity:.5}72%{opacity:.46}100%{stroke-dashoffset:0;opacity:.34}}
+.fp-splash-plane{filter:drop-shadow(0 0 6px rgba(249,115,22,.85)) drop-shadow(0 0 16px rgba(253,186,116,.55))}
+.fp-splash-plane::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(253,186,116,.5) 0%,rgba(249,115,22,.18) 45%,transparent 70%);animation:poolishPlaneHalo 1.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes poolishPlaneHalo{from{opacity:.4;transform:scale(.88)}to{opacity:.8;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.fp-splash-route .poolish-route-glow{animation:none!important;stroke-dashoffset:0;opacity:.35}.fp-splash-plane::after{animation:none!important;opacity:.5}}
+
+.fp-splash-tyres{display:flex;align-items:center;justify-content:center;animation:fpSplashTag .35s .45s ease both}
+.fp-splash-tyres i{position:relative;width:36px;height:36px;border-radius:50%;border:7px solid #102A43;box-shadow:inset 0 0 0 2px rgba(255,255,255,.65)}
+.fp-splash-tyres i+i{margin-left:-10px;border-color:var(--blue,#1E88E5)}
+html[data-theme="dark"] .fp-splash-tyres i,html[data-theme="amoled"] .fp-splash-tyres i{border-color:#EDF6FF}
+html[data-theme="dark"] .fp-splash-tyres i+i,html[data-theme="amoled"] .fp-splash-tyres i+i{border-color:var(--blue,#1E88E5)}
+.fp-splash-tag{margin:0;font-size:14px;font-weight:650;color:var(--muted,#31536E);letter-spacing:.01em;animation:fpSplashTag 1.2s 1.7s ease both}
+html[data-theme="dark"] .fp-splash-tag,html[data-theme="amoled"] .fp-splash-tag{color:#B9D6EE}
+@keyframes fpSplashTag{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#poolishSplash{opacity:1;visibility:visible}
+#poolishSplash.poolish38-leaving,#poolishSplash.leaving{opacity:0!important;pointer-events:none!important;animation:poolishSplashLeave .55s cubic-bezier(.22,.9,.3,1) both!important;transition:opacity .55s cubic-bezier(.22,.9,.3,1)}
+@keyframes poolishSplashLeave{to{opacity:0;transform:scale(1.015)}}
+#poolishSplash .fp-splash-bar,#poolishSplash .poolish38-bar{width:150px;height:4px;border-radius:99px;background:rgba(16,42,67,.14);overflow:hidden}
+#poolishSplash .fp-splash-bar i,#poolishSplash .poolish38-bar i{display:block;height:100%;width:100%!important;border-radius:99px;background:#C2410C;transform:scaleX(0);transform-origin:left center;animation:poolishSplashBar 3.3s cubic-bezier(.22,.9,.3,1) both!important;will-change:transform}
+@keyframes poolishSplashBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#poolishSplash .fp-splash-lane,#poolishSplash .poolish38-lane{display:flex;gap:10px;justify-content:center;overflow:hidden;width:150px;animation:fpSplashTag 1.2s 1.85s ease both}
+#poolishSplash .fp-splash-lane i,#poolishSplash .poolish38-lane i{width:18px;height:4px;border-radius:99px;background:#1E88E5;opacity:.55;animation:fpLaneDots 1.5s linear infinite!important;will-change:transform}
+@keyframes fpLaneDots{from{transform:translateX(28px)}to{transform:translateX(-28px)}}
+@keyframes fpCarOrbit{from{transform:translate(calc(-50% - 1.5px),calc(-50% + 1px)) rotate(-3deg)}50%{transform:translate(-50%,calc(-50% - 1.5px)) rotate(0)}to{transform:translate(calc(-50% + 1.5px),calc(-50% + 1px)) rotate(3deg)}}
+/* Lane inside the O (founder 2026-12-31): printed dashes+car removed from asset; overlay lane dashes sit exactly on the ring centreline (measured centre/radii) and rotate; car wheels on inner track edge, tangent-aligned, gentle rock. No duplicate dots, no floating. */
+.poolish-o-wrap{position:relative;display:inline-flex;flex:none;line-height:0}
+.poolish-o-wrap img{object-fit:contain!important;padding:0!important}
+.poolish-o-lane{position:absolute;left:14.75%;top:53.65%;width:40.9%;aspect-ratio:1;pointer-events:none}
+.poolish-o-lane--full{left:34.55%;top:40.95%;width:20.9%}
+.poolish-o-lane--splash{left:29.8%;top:38.7%;width:27.2%;animation:fpSplashLogo 1.4s cubic-bezier(.22,.9,.3,1) both}
+.poolish-o-lane--splash-icon{left:14.8%;top:54%;width:40.9%;animation:fpSplashLogo 1.4s cubic-bezier(.22,.9,.3,1) both}
+#poolishSplash .poolish-o-lane--splash,#poolishSplash .poolish-o-lane--splash-icon{animation-duration:2.6s!important}
+.poolish-o-lane svg{width:100%;height:100%;display:block;overflow:visible}
+.poolish-o-dashes{stroke:#fff;transform-origin:50% 50%;animation:poolishOLane 6s linear infinite;will-change:transform}
+html[data-theme="dark"] .poolish-o-lane--splash .poolish-o-dashes,html[data-theme="amoled"] .poolish-o-lane--splash .poolish-o-dashes{stroke:#102A43}
+.poolish-o-rock{filter:drop-shadow(0 0 1.6px rgba(255,255,255,.95)) drop-shadow(0 1px 2px rgba(16,42,67,.45));transform-box:fill-box;transform-origin:50% 85%;animation:poolishOCarRock 3s cubic-bezier(.37,0,.63,1) infinite alternate;will-change:transform}
+@keyframes poolishOLane{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+@keyframes poolishOCarRock{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes fpCarInLane{from{transform:translate(-50%,-50%) rotate(29deg)}to{transform:translate(-50%,-50%) rotate(35deg)}}
+
+/* Splash pin pop + lower OO true interlock weave (founder 2026-12-31): pin pops up after logo settles; OO rings weave over/under like passengers connecting; plain solid rings below, no car/dashes there; car+lane only in main O beside P. */
+.poolish-pin-wrap{position:absolute;inset:0;pointer-events:none;animation:fpSplashLogo 1.4s cubic-bezier(.22,.9,.3,1) both}
+#poolishSplash .poolish-pin-wrap{animation-duration:2.6s!important}
+.poolish-pin{position:absolute;left:60.9%;top:69.9%;width:6.6%;height:auto;display:block;transform-origin:50% 100%;opacity:0;animation:poolishPinPop .65s 1.2s cubic-bezier(.34,1.56,.64,1) both;will-change:transform,opacity;filter:drop-shadow(0 0 7px rgba(249,115,22,.65)) drop-shadow(0 3px 5px rgba(194,65,12,.3))}
+@keyframes poolishPinPop{0%{opacity:0;transform:translateY(38%) scale(0)}55%{opacity:1;transform:translateY(-6%) scale(1.15)}78%{opacity:1;transform:translateY(2%) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.poolish-pin--header{left:58.2%;top:65.1%;width:5.2%;animation-delay:.55s;animation-duration:.6s}
+.poolish-oo2{position:relative;width:150px;height:56px;margin:0 auto;transform-origin:50% 50%;animation:poolishOO2Pulse 1.9s 1.15s cubic-bezier(.45,0,.2,1) 1 both;will-change:transform}
+.poolish-oo2-ring{position:absolute;top:2px;width:52px;height:52px;line-height:0;transform-origin:50% 50%;will-change:transform}
+.poolish-oo2-ring svg{width:52px;height:52px;display:block;overflow:visible}
+.poolish-oo2-left{left:31.5px;color:#122A44;transform:translateX(-28px);animation:poolishOO2Left 1.9s 1.15s cubic-bezier(.45,0,.2,1) 1 both}
+.poolish-oo2-right,.poolish-oo2-arc{left:66.5px;color:#1E88C7;transform:translateX(28px);animation:poolishOO2Right 1.9s 1.15s cubic-bezier(.45,0,.2,1) 1 both}
+.poolish-oo2-arc{filter:drop-shadow(-1px 1.5px 1.5px rgba(16,42,67,.35))}
+html[data-theme="dark"] .poolish-oo2-left,html[data-theme="amoled"] .poolish-oo2-left{color:#EDF6FF}
+@keyframes poolishOO2Left{0%,16%{transform:translateX(-28px);opacity:1}48%{transform:translateX(-14px);opacity:1}78%,100%{transform:translateX(0);opacity:1}}
+@keyframes poolishOO2Right{0%,16%{transform:translateX(28px);opacity:1}48%{transform:translateX(14px);opacity:1}78%,100%{transform:translateX(0);opacity:1}}
+@keyframes poolishOO2Pulse{0%,74%{transform:scale(1)}84%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+/* Final polish 2026-12-31: pin pop glow ring + P-tip flight glow */
+.poolish-pin-wrap::after{content:"";position:absolute;left:64.2%;top:73.4%;width:9%;aspect-ratio:1;border:2px solid rgba(249,115,22,.75);border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;filter:drop-shadow(0 0 6px rgba(249,115,22,.55));animation:poolishPinGlow 1.1s 1.2s cubic-bezier(.22,1,.36,1) both}
+.poolish-p-plane-glow{position:absolute;left:71.5%;top:16.5%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(253,186,116,.55) 0%,rgba(249,115,22,.22) 42%,transparent 70%);pointer-events:none;animation:poolishPPlaneGlow 1.8s .7s ease-in-out infinite alternate}
+.poolish-p-plane-glow--icon{left:79%;top:11%;width:24%}
+.poolish-pin-glow{position:absolute;left:60.8%;top:69.4%;width:8%;aspect-ratio:1;border:2px solid rgba(249,115,22,.75);border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;filter:drop-shadow(0 0 5px rgba(249,115,22,.5));animation:poolishPinGlow 1s .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes poolishPinGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}28%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
+@keyframes poolishPPlaneGlow{from{opacity:.45;transform:translate(-50%,-50%) scale(.88)}to{opacity:.9;transform:translate(-50%,-50%) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.poolish-pin-wrap::after,.poolish-pin-glow{animation:none!important;opacity:0}.poolish-p-plane-glow{animation:none!important;opacity:.55}}
+@media(prefers-reduced-motion:reduce){.poolish-pin{animation:none!important;opacity:1;transform:none}.poolish-pin-wrap{animation:none!important}.poolish-oo2,.poolish-oo2-ring{animation:none!important;transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.poolish-o-dashes,.poolish-o-rock{animation:none!important}}
+
+.poolish-top-wrap{position:relative;display:inline-flex;align-items:center;gap:12px;flex:none;min-width:0}
+
+
+a.logo{position:relative}
+.brand{position:relative}
+header .brand{overflow:hidden}
+.sr-banner{position:relative}
+@media(prefers-reduced-motion:reduce){#poolishSplash *,#poolishSplash *::before{animation:none!important}.poolish-o-rotor{animation:none!important}}
+</style>
+<style id="poolish-splash-darkfix-20261231">
+/* Dark/AMOLED splash: white final-logo variant + distinct OO rings (founder video 2026-12-31). Light splash unchanged. */
+#poolishSplash .fp-splash-logo--dark{display:none!important}
+html[data-theme="dark"] #poolishSplash .fp-splash-logo:not(.fp-splash-logo--dark),html[data-theme="amoled"] #poolishSplash .fp-splash-logo:not(.fp-splash-logo--dark){display:none!important}
+html[data-theme="dark"] #poolishSplash .fp-splash-logo--dark,html[data-theme="amoled"] #poolishSplash .fp-splash-logo--dark{display:block!important;filter:drop-shadow(0 18px 34px rgba(56,189,248,.22))}
+html[data-theme="dark"] #poolishSplash .poolish-oo2-left,html[data-theme="amoled"] #poolishSplash .poolish-oo2-left{color:#DCEFFF!important}
+html[data-theme="dark"] #poolishSplash .poolish-oo2-right,html[data-theme="amoled"] #poolishSplash .poolish-oo2-right,html[data-theme="dark"] #poolishSplash .poolish-oo2-arc,html[data-theme="amoled"] #poolishSplash .poolish-oo2-arc{color:#38BDF8!important}
+html[data-theme="dark"] #poolishSplash .poolish-oo2-arc,html[data-theme="amoled"] #poolishSplash .poolish-oo2-arc{filter:drop-shadow(-1px 1.5px 1.5px rgba(0,0,0,.65))}
+html[data-theme="dark"] #poolishSplash .fp-splash-tag,html[data-theme="amoled"] #poolishSplash .fp-splash-tag{color:#C7E3F7!important}
+html[data-theme="dark"] #poolishSplash .fp-splash-route path:not(.poolish-route-glow),html[data-theme="amoled"] #poolishSplash .fp-splash-route path:not(.poolish-route-glow){stroke:#38BDF8}
+html[data-theme="dark"] #poolishSplash .fp-splash-plane,html[data-theme="amoled"] #poolishSplash .fp-splash-plane{color:#FB923C}
+html[data-theme="dark"] #poolishSplash .fp-splash-bar,html[data-theme="amoled"] #poolishSplash .fp-splash-bar{background:rgba(255,255,255,.18)}
+</style></head>
+<body><div style="display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid #e6f0fa;position:relative;z-index:9999"><img src="../assets/app/logo.jpg" alt="Poolish" style="height:56px;width:56px;object-fit:contain;border-radius:12px"><div><strong style="font-size:20px;color:#0b2a4a">Namaste 🙏</strong><div style="font-size:12px;color:#C2410C;letter-spacing:.08em">Poolish • hop in, split the fare</div></div></div>
+<div class="layout">
+ <div class="phone" id="phone">
+  <main id="screen" aria-live="polite"></main>
+  <nav id="tabbar" aria-label="Main"></nav>
+  <div id="overlay"></div>
+  <div id="toast" role="status"></div>
+ </div>
+</div>
+
+
+<!--POOLISH-FLOATING-START-->
+
+
+<!--POOLISH-FLOATING-END-->
+<!--POOLISH-THEME-SPLASH-->
+<select id="poolishThemeToggle" aria-label="Theme"><option value="light">☀ Light</option><option value="dark">🌙 Dark</option><option value="amoled">⬛ AMOLED</option></select>
+<section class="fp-splash" id="poolishSplash" aria-label="Poolish"><div class="fp-splash-stage"><svg class="fp-splash-route" viewBox="0 0 320 74" aria-hidden="true"><path class="poolish-route-glow" pathLength="100" d="M8 66 C 90 8, 220 2, 306 30"/><path d="M8 66 C 90 8, 220 2, 306 30"/></svg><span class="fp-splash-plane" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="poolish-p-plane-glow" aria-hidden="true"></span><img class="fp-splash-logo" id="poolishSplashLogo" src="../assets/app/splash-logo-light-lane-nopin.png" alt="Poolish logo"><img class="fp-splash-logo fp-splash-logo--dark" src="../assets/app/splash-logo-dark-lane-nopin.png" alt="" aria-hidden="true"><span class="poolish-pin-wrap" aria-hidden="true"><svg class="poolish-pin" viewBox="0 0 24 32" aria-hidden="true"><path fill-rule="evenodd" fill="#F97316" d="M12 31.2C12 31.2 2.2 20.6 2.2 12.2a9.8 9.8 0 1 1 19.6 0C21.8 20.6 12 31.2 12 31.2ZM12 16.4a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Z"/></svg></span><span class="poolish-o-lane poolish-o-lane--splash" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="poolishLaneMask"><rect x="-10" y="-10" width="130" height="120" fill="#fff"/><circle cx="103.9" cy="51.1" r="40.8" fill="none" stroke="#000" stroke-width="17.2"/></mask></defs><g mask="url(#poolishLaneMask)"><circle class="poolish-o-dashes" cx="50" cy="50" r="40.6" fill="none" stroke-width="2.8" stroke-dasharray="6.4 7.77" stroke-linecap="round"/></g><g transform="translate(33.5 71.5) rotate(34)"><g class="poolish-o-rock"><g transform="translate(-24 -12) scale(.66)"><path d="M3.6 23.4C3.1 19.6 5.6 16.9 11 15.7L19.4 13.9C23.4 8.3 29 4.9 36.5 4.9C44 4.9 49.6 8.1 54.6 13.1L62.4 15.1C67.4 16.3 69.9 19.1 69.5 23.2C69.3 26 67.3 27.6 64.5 27.6L61.3 27.6A6.9 6.9 0 0 0 47.5 27.6L25.5 27.6A6.9 6.9 0 0 0 11.7 27.6L7.3 27.6C5.1 27.6 3.9 26.1 3.6 23.4Z" fill="#F97316"/><path d="M3.8 23.8C10 25.6 20 26.2 36 26.2C50 26.2 62 25.4 69.4 23.4C69.2 26 67.3 27.6 64.5 27.6L61.3 27.6A6.9 6.9 0 0 0 47.5 27.6L25.5 27.6A6.9 6.9 0 0 0 11.7 27.6L7.3 27.6C5.2 27.6 4 26.2 3.8 23.8Z" fill="#EA580C" opacity=".55"/><path d="M23.2 13.1C26.2 9.1 30.2 6.9 35.2 6.8L35.2 13.1Z" fill="#173F63"/><path d="M37.6 6.8C43.1 7 47.6 9.3 51.1 13.1L37.6 13.1Z" fill="#173F63"/><path d="M25.5 12.6L31.5 7.6L33.6 7.4L28.2 12.6Z" fill="#DFF2FE" opacity=".5"/><path d="M40.5 12.6L46 8.2L47.8 9.2L43.4 12.6Z" fill="#DFF2FE" opacity=".4"/><path d="M8 19.5C20 17.8 44 17.6 64 19.8" fill="none" stroke="#FFEDD5" stroke-width="1.1" stroke-linecap="round" opacity=".65"/><path d="M36.4 14.6L36.4 25.4" stroke="#C2410C" stroke-width=".9" opacity=".55"/><rect x="39.5" y="16" width="4.6" height="1.3" rx=".65" fill="#9A3412" opacity=".7"/><path d="M63.8 17.2C66.2 17.7 67.8 18.8 68.4 20.4L63.6 20.2Z" fill="#FEF3C7"/><path d="M4.6 18.6L8.2 17.9L8 20.4L4.8 20.6Z" fill="#DC2626" opacity=".85"/><circle cx="18.6" cy="27.6" r="5.7" fill="#102A43"/><circle cx="18.6" cy="27.6" r="2.9" fill="#E8F2FA"/><circle cx="18.6" cy="27.6" r="1" fill="#7C93A8"/><path d="M18.6 25.2L18.6 30M16.2 27.6L21 27.6M16.9 25.9L20.3 29.3M20.3 25.9L16.9 29.3" stroke="#7C93A8" stroke-width=".8"/><circle cx="54.4" cy="27.6" r="5.7" fill="#102A43"/><circle cx="54.4" cy="27.6" r="2.9" fill="#E8F2FA"/><circle cx="54.4" cy="27.6" r="1" fill="#7C93A8"/><path d="M54.4 25.2L54.4 30M52 27.6L56.8 27.6M52.7 25.9L56.1 29.3M56.1 25.9L52.7 29.3" stroke="#7C93A8" stroke-width=".8"/></g></g></g></svg></span></div><div class="fp-splash-tyres" aria-hidden="true"><!--poolish-oo2-start--><div class="poolish-oo2"><span class="poolish-oo2-ring poolish-oo2-right"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22.5" fill="none" stroke="currentColor" stroke-width="7"/></svg></span><span class="poolish-oo2-ring poolish-oo2-left"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22.5" fill="none" stroke="currentColor" stroke-width="7"/></svg></span><span class="poolish-oo2-ring poolish-oo2-arc"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M13.7 44.9 A22.5 22.5 0 0 1 5 34.1" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="butt"/></svg></span></div><!--poolish-oo2-end--></div><p class="fp-splash-tag">Airport cab sharing · Vizag &amp; Hyderabad first</p><div class="fp-splash-bar" aria-hidden="true"><i></i></div></section>
+<!--/POOLISH-THEME-SPLASH-->
+
+
+
+
+
+
+
+
+
+
+
+
+<!--POOLISH-PREMIUM-START-->
+
+
+<!--/POOLISH-PREMIUM-END-->
+
+<!--POOLISH-FIX-2026-12-30B--><!--POOLISH-MASTER-2026-12-30-->
+<!--/POOLISH-MASTER-2026-12-30-->
+
+<!--POOLISH-SPLASH-38-2026-12-30: Rohith restored 3.8s splash on all sites; overrides master <=1s timings-->
+
+
+<script>
+/* Poolish lazy map loader (bundle only): HatchMaps (~1.3MB) + MapHelpers +
+   MapLibre CSS load on first map need, not on initial page load.
+   The proxy mirrors the MapHelpers surface the app uses; the real
+   map-helpers.js replaces window.MapHelpers once loaded. Load failure
+   calls onUnavailable -> the app's existing static-map fallback. */
+(function(){
+ var loading=null;
+ function loadCss(){return new Promise(function(res){
+   var l=document.createElement('link');l.rel='stylesheet';l.href='../assets/app/map.css?v=20261231guesttheme1';
+   l.onload=function(){res()};l.onerror=function(){res()};
+   var appCss=document.querySelector('link[href*="app.css"]');
+   if(appCss&&appCss.parentNode)appCss.parentNode.insertBefore(l,appCss);
+   else document.head.appendChild(l);});}
+ function loadScript(src){return new Promise(function(res,rej){
+   var s=document.createElement('script');s.src=src;
+   s.onload=function(){res()};s.onerror=function(){rej(new Error('load '+src))};
+   document.head.appendChild(s);});}
+ function load(){
+   if(!loading)loading=loadCss()
+     .then(function(){return loadScript('../assets/app/hatchmaps.js?v=20261231guesttheme1')})
+     .then(function(){return loadScript('../assets/app/map-helpers.js?v=20261231guesttheme1')});
+   return loading;}
+ window.__poolishLoadMap=load;
+ var proxy={
+  mountMap:function(el,opts,onUnavailable){
+   var real=null,destroyed=false;
+   load().then(function(){
+     if(destroyed||!document.body.contains(el))return;
+     try{real=window.MapHelpers.mountMap(el,opts,onUnavailable);
+         if(destroyed&&real&&real.destroy)real.destroy();}
+     catch(e){if(onUnavailable)onUnavailable();}
+   }).catch(function(){if(!destroyed&&onUnavailable)onUnavailable();});
+   return {destroy:function(){destroyed=true;
+             if(real&&real.destroy)try{real.destroy()}catch(e){}},
+           selectPlace:function(i){if(real&&real.selectPlace)real.selectPlace(i);}};
+  },
+  mapsSearchUrl:function(place){
+   if(place&&typeof place.lat==='number'&&typeof place.lng==='number')
+     return 'https://www.google.com/maps/search/?api=1&query='+
+       encodeURIComponent(place.lat+','+place.lng);
+   return null;}
+ };
+ window.MapHelpers=proxy;
+})();
+</script>
+<script src="../assets/app/app.js?v=20261231guesttheme1"></script>
+<style id="poolish-p0-truth">.poolish-truth-pill{position:relative;flex:none;width:100%;box-sizing:border-box;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));background:#FFF4E0;color:#8A5A00;border-bottom:1px solid #E8C87A;font:600 14px/20px Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;text-align:center;pointer-events:none}html[data-theme=dark] .poolish-truth-pill,html[data-theme=amoled] .poolish-truth-pill{background:#3A2A08;color:#FFD08A;border-bottom-color:#6B4E12}@media(prefers-color-scheme:dark){html:not([data-theme=light]) .poolish-truth-pill{background:#3A2A08;color:#FFD08A;border-bottom-color:#6B4E12}}</style><div class="poolish-truth-pill" role="status" aria-label="Pre-launch demo. Simulated data. No live bookings or trips.">Pre-launch demo · Simulated data</div><script id="poolish-p0-truth-place">(function(){var b=document.querySelector('.poolish-truth-pill');if(!b)return;function place(){var h=document.getElementById('poolishTop')||document.body.firstElementChild;if(h&&b.previousElementSibling!==h){h.after(b);return true}return !!h}if(!place()){var n=0,i=setInterval(function(){if(place()||++n>50)clearInterval(i)},100)}})();</script><script id="poolish-oo-waapi">(function(){function play(root){var scope=root&&root.querySelector?root:document;var L=scope.querySelector('.poolish-oo2-left'),R=scope.querySelectorAll('.poolish-oo2-right,.poolish-oo2-arc'),C=scope.querySelector('.poolish-oo2');if(!L||!R.length||!C||C.dataset.ooPlayed)return;C.dataset.ooPlayed='1';if(matchMedia('(prefers-reduced-motion: reduce)').matches){[L].concat([].slice.call(R)).forEach(function(e){e.style.transform='none'});return}var opt={duration:2100,delay:350,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'};function go(e,from){if(e.getAnimations)e.getAnimations().forEach(function(a){a.cancel()});e.animate([{transform:'translateX('+from+'px)',offset:0},{transform:'translateX('+from+'px)',offset:.286},{transform:'translateX(0px)',offset:.81},{transform:'translateX(0px)',offset:1}],opt)}go(L,-28);R.forEach(function(e){go(e,28)});if(C.getAnimations)C.getAnimations().forEach(function(a){a.cancel()});C.animate([{transform:'scale(1)',offset:0},{transform:'scale(1)',offset:.81},{transform:'scale(1.05)',offset:.88},{transform:'scale(1)',offset:1}],opt)}window.poolishOOPlay=play;function boot(){play(document);new MutationObserver(function(){play(document)}).observe(document.body,{childList:true,subtree:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()})();</script>
+<style id="poolish-theme-placement-20261231">
+/* Theme placement (founder 2026-12-31): top-right, directly below language, premium pill, never floating/overlapping. Profile/settings clones stay in sync. */
+.poolish-theme-stack{display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:4px!important;margin-left:auto!important;flex:none!important}
+.poolish-theme-stack>.poolish-lang-row{display:flex!important;align-items:center!important;gap:6px!important}
+#poolishThemeToggle,.poolish-theme-clone{position:static!important;display:block!important;visibility:visible!important;width:124px!important;min-width:124px!important;max-width:124px!important;height:32px!important;min-height:32px!important;margin:0!important;padding:4px 10px!important;border-radius:999px!important;border:1px solid var(--line,#B9D6F2)!important;background:var(--card,var(--surface,#fff))!important;color:var(--ink,#102A43)!important;font:600 12px Inter,system-ui,sans-serif!important;box-shadow:0 4px 14px rgba(8,40,74,.12)!important;cursor:pointer!important;z-index:auto!important;opacity:1!important;pointer-events:auto!important}
+html[data-theme="dark"] #poolishThemeToggle,html[data-theme="dark"] .poolish-theme-clone{background:var(--input,#0E2438)!important;color:var(--ink,#EAF4FF)!important;border-color:var(--line,#2A4A66)!important}
+html[data-theme="amoled"] #poolishThemeToggle,html[data-theme="amoled"] .poolish-theme-clone{background:#050505!important;color:#F2F8FF!important;border-color:#243242!important}
+#poolishTop,header .selectors,.top-actions,header .nav{align-items:flex-start!important}
+#poolishLang{margin:0!important}
+#masterThemeSlot .poolish-theme-clone,#drawerTools .poolish-theme-clone{width:100%!important;min-width:0!important;max-width:none!important;height:44px!important;min-height:44px!important;border-radius:12px!important;font-size:14px!important}
+@media(max-width:640px){#poolishThemeToggle{width:112px!important;min-width:112px!important;max-width:112px!important;font-size:11.5px!important;padding:4px 8px!important}}
+</style>
+
+<style id="poolish-header-fix-20261231">
+/* Header fix: theme pill inside header, zero overlap with banner/content */
+.poolish-theme-stack{position:static!important;transform:none!important;z-index:auto!important}
+#poolishThemeToggle{height:32px!important;min-height:32px!important;width:112px!important;min-width:112px!important;max-width:112px!important;font-size:11.5px!important}
+.poolish-truth-pill{position:static!important;clear:both!important;margin:0!important;z-index:auto!important;transform:none!important}
+.top-actions,.selectors{flex-wrap:wrap!important;align-items:flex-start!important}
+header,.wrap.nav,.top-actions{height:auto!important;max-height:none!important;overflow:visible!important}
+#langseg button,#poolishLang button{min-height:32px!important;height:32px!important;padding:2px 8px!important;font-size:11px!important;line-height:1!important}
+</style>
+<script id="poolish-theme-placement-js-20261231">
+(function(){
+ var KEY='poolish-theme-v1',placing=false;
+ function ensureSel(){
+  var sel=document.getElementById('poolishThemeToggle');
+  if(sel)return sel;
+  sel=document.createElement('select');sel.id='poolishThemeToggle';sel.setAttribute('aria-label','Theme');
+  sel.innerHTML='<option value="light">☀ Light</option><option value="dark">🌙 Dark</option><option value="amoled">⬛ AMOLED</option>';
+  document.body.appendChild(sel);
+  function apply(t){if(['light','dark','amoled'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);sel.value=t;try{localStorage.setItem(KEY,t)}catch(e){}var img=document.getElementById('poolishSplashLogo');if(img)img.src=(t==='light'?'../assets/app/splash-logo-light-lane-nopin.png':'../assets/app/splash-logo-dark-lane-nopin.png');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='amoled'?'#000000':t==='dark'?'#0B2239':'#dff1fd');}
+  var saved='light';try{saved=localStorage.getItem(KEY)||'light'}catch(e){}apply(saved);
+  sel.addEventListener('change',function(){apply(sel.value)});
+  return sel;
+ }
+ function syncClones(sel){document.querySelectorAll('.poolish-theme-clone').forEach(function(c){if(c.value!==sel.value)c.value=sel.value})}
+ function addClone(host,sel){
+  if(!host||host.querySelector('.poolish-theme-clone'))return;
+  var c=document.createElement('select');c.className='poolish-theme-clone';c.setAttribute('aria-label','Theme');
+  c.innerHTML=sel.innerHTML;c.value=sel.value;
+  c.addEventListener('change',function(){sel.value=c.value;sel.dispatchEvent(new Event('change',{bubbles:true}));syncClones(sel)});
+  host.appendChild(c);
+ }
+ function place(){
+  if(placing||!document.body)return;placing=true;
+  try{
+   var sel=ensureSel();
+   sel.hidden=false;sel.removeAttribute('aria-hidden');sel.tabIndex=0;sel.style.display='block';
+   var lang=document.getElementById('poolishLang')||document.getElementById('langseg')||document.getElementById('langFilter');
+   var join=document.querySelector('header .nav-join');
+   var anchor=lang||join;
+   if(anchor&&anchor.parentNode){
+    var stack=document.querySelector('.poolish-theme-stack');
+    if(!stack){stack=document.createElement('div');stack.className='poolish-theme-stack'}
+    if(lang&&lang.id==='langFilter'){
+     var row=stack.querySelector('.poolish-lang-row');
+     if(!row){row=document.createElement('span');row.className='poolish-lang-row'}
+     var label=document.getElementById('langLabel');
+     if(stack.parentNode!==anchor.parentNode&&!(row.contains(anchor)))anchor.parentNode.insertBefore(stack,anchor);
+     if(label&&label.parentNode!==row)row.appendChild(label);
+     if(lang.parentNode!==row)row.appendChild(lang);
+     if(row.parentNode!==stack)stack.insertBefore(row,stack.firstChild);
+    }else{
+     if(stack.parentNode!==anchor.parentNode&&anchor.parentNode!==stack)anchor.parentNode.insertBefore(stack,anchor);
+     if(anchor.parentNode!==stack)stack.appendChild(anchor);
+    }
+    if(sel.parentNode!==stack)stack.appendChild(sel);
+   }
+   /* Theme top beside language only: no Profile/drawer clones. */
+   if(!sel.dataset.poolishThemeSync){sel.dataset.poolishThemeSync='1';sel.addEventListener('change',function(){syncClones(sel)})}
+   syncClones(sel);
+  }finally{placing=false}
+ }
+ var t;function queue(){clearTimeout(t);t=setTimeout(place,40)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);else place();
+ new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true});
+ window.addEventListener('resize',queue);
+})();
+</script>
+
+<style id="poolish-theme-beside-language-20261231">
+/* Founder 2026-12-31: theme BESIDE language, same row top-right (not below,
+   not middle Profile). Language pill compacted to fit without crowding
+   logo+Namaste. Header in-flow, zero overlap with banner/content. */
+.poolish-theme-stack{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;margin-left:auto!important;flex:none!important;position:static!important;transform:none!important}
+.poolish-theme-stack>.poolish-lang-row{display:flex!important;align-items:center!important;gap:4px!important}
+#poolishThemeToggle{position:static!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:96px!important;min-width:96px!important;max-width:96px!important;height:32px!important;min-height:32px!important;margin:0!important;padding:4px 6px!important;border-radius:999px!important;font-size:11px!important;flex:none!important}
+#poolishLang,#langseg{gap:1px!important;padding:2px!important;flex:none!important}
+#poolishLang button,#langseg button{min-width:0!important;min-height:28px!important;height:28px!important;padding:2px 6px!important;font-size:10.5px!important;line-height:1!important;white-space:nowrap!important}
+@media(max-width:430px){
+ #poolishThemeToggle{width:88px!important;min-width:88px!important;max-width:88px!important;font-size:10.5px!important;padding:4px 4px!important}
+ #poolishLang button,#langseg button{padding:2px 5px!important;font-size:10px!important}
+}
+@media(max-width:380px){
+ #poolishThemeToggle{width:82px!important;min-width:82px!important;max-width:82px!important}
+ #poolishLang button,#langseg button{padding:2px 4px!important}
+}
+</style>
+
+<style id="poolish-theme-button-20261231">
+/* Founder: one-tap theme button beside language, no dropdown. */
+#poolishThemeToggle{display:none!important}
+#poolishThemeBtn{position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:96px!important;min-width:96px!important;max-width:96px!important;height:32px!important;min-height:32px!important;margin:0!important;padding:4px 6px!important;border-radius:999px!important;border:1px solid var(--line,var(--border,#B9D6F2))!important;background:var(--card,var(--surface,#fff))!important;color:var(--ink,#102A43)!important;font:600 11px Inter,system-ui,sans-serif!important;box-shadow:0 4px 14px rgba(8,40,74,.12)!important;cursor:pointer!important;flex:none!important;white-space:nowrap!important}
+html[data-theme="dark"] #poolishThemeBtn{background:var(--input,#0E2438)!important;color:var(--ink,#EAF4FF)!important;border-color:var(--line,#2A4A66)!important}
+html[data-theme="amoled"] #poolishThemeBtn{background:#050505!important;color:#F2F8FF!important;border-color:#243242!important}
+@media(max-width:430px){#poolishThemeBtn{width:88px!important;min-width:88px!important;max-width:88px!important;font-size:10.5px!important;padding:4px 4px!important}}
+@media(max-width:380px){#poolishThemeBtn{width:82px!important;min-width:82px!important;max-width:82px!important}}
+</style>
+<script id="poolish-theme-button-js-20261231">
+(function(){
+ var ORDER=['light','dark','amoled'];
+ var LABEL={light:'\u2600 Light',dark:'\uD83C\uDF19 Dark',amoled:'\u2B1B AMOLED'};
+ function current(){
+  var t=document.documentElement.getAttribute('data-theme');
+  if(ORDER.indexOf(t)>-1)return t;
+  var sel=document.getElementById('poolishThemeToggle');
+  if(sel&&ORDER.indexOf(sel.value)>-1)return sel.value;
+  try{t=localStorage.getItem('poolish-theme-v1')}catch(e){}
+  return ORDER.indexOf(t)>-1?t:'light';
+ }
+ function paint(btn){var t=current();btn.textContent=LABEL[t];
+  btn.setAttribute('aria-label','Theme: '+t+'. Tap to change theme');
+  btn.title='Theme: '+t+' — tap to change';}
+ function apply(t){
+  document.documentElement.setAttribute('data-theme',t);
+  try{localStorage.setItem('poolish-theme-v1',t)}catch(e){}
+  if(window.S)S.theme=t;
+  var img=document.getElementById('poolishSplashLogo');
+  if(img&&img.src)img.src=img.src.replace(/-(light|dark)-lane-nopin\.png/,'-'+(t==='light'?'light':'dark')+'-lane-nopin.png');
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute('content',t==='amoled'?'#000000':t==='dark'?'#0B2239':'#dff1fd');
+  var sel=document.getElementById('poolishThemeToggle');
+  if(sel&&sel.value!==t){sel.value=t;sel.dispatchEvent(new Event('change',{bubbles:true}));}
+ }
+ function ensure(){
+  var stack=document.querySelector('.poolish-theme-stack');
+  if(!stack)return;
+  var sel=document.getElementById('poolishThemeToggle');
+  if(sel){sel.hidden=true;sel.setAttribute('aria-hidden','true');sel.tabIndex=-1;sel.style.display='none';}
+  var btn=document.getElementById('poolishThemeBtn');
+  if(!btn){
+   btn=document.createElement('button');btn.type='button';btn.id='poolishThemeBtn';
+   btn.addEventListener('click',function(){
+    var next=ORDER[(ORDER.indexOf(current())+1)%ORDER.length];
+    apply(next);paint(btn);
+   });
+  }
+  if(btn.parentNode!==stack)stack.appendChild(btn);
+  paint(btn);
+ }
+ var t;function queue(){clearTimeout(t);t=setTimeout(ensure,40)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensure);else ensure();
+ new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true});
+ window.addEventListener('storage',queue);
+ document.addEventListener('change',function(e){
+  if(e.target&&e.target.id==='poolishThemeToggle')queue();
+ });
+})();
+</script>
+</body>
+</html>
